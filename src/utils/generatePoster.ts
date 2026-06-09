@@ -415,10 +415,11 @@ export function downloadImage(dataUrl: string, filename: string) {
 
 export async function copyShareLink(fortune: Fortune): Promise<boolean> {
   try {
+    const shareUrl = window.location.href;
     const shareData = {
       title: `我的今日${fortune.level}`,
       text: `${fortune.fortune} - ${fortune.poem}`,
-      url: window.location.href,
+      url: shareUrl,
     };
     
     if (navigator.share) {
@@ -427,7 +428,7 @@ export async function copyShareLink(fortune: Fortune): Promise<boolean> {
     }
     
     if (navigator.clipboard) {
-      const text = `【${fortune.level}】${fortune.fortune}\n「${fortune.poem}」\n—— ${fortune.poemAuthor}\n\n幸运数字：${fortune.luckyNumber}\n幸运颜色：${fortune.luckyColor}`;
+      const text = `【${fortune.level}】${fortune.fortune}\n「${fortune.poem}」\n—— ${fortune.poemAuthor}\n\n幸运数字：${fortune.luckyNumber}\n幸运颜色：${fortune.luckyColor}\n\n${shareUrl}`;
       await navigator.clipboard.writeText(text);
       return true;
     }
