@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import useFortuneStore from '../stores/useFortuneStore';
 import FortuneTube from '../components/FortuneTube';
 import FortuneCard from '../components/FortuneCard';
-import { RefreshCw } from 'lucide-react';
+import PosterModal from '../components/PosterModal';
+import { RefreshCw, Share2 } from 'lucide-react';
 
 export default function Home() {
   const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites } = useFortuneStore();
   const [showCard, setShowCard] = useState(false);
+  const [showPoster, setShowPoster] = useState(false);
 
   useEffect(() => {
     loadFavorites();
@@ -76,13 +78,13 @@ export default function Home() {
           )}
 
           {showCard && (
-            <div className="mt-6 flex justify-center gap-4 animate-fade-in">
+            <div className="mt-6 flex justify-center gap-3 animate-fade-in">
               <button
                 onClick={handleRedraw}
                 className="
-                  flex items-center gap-2 px-6 py-3
+                  flex items-center gap-2 px-5 py-3
                   bg-white border-2 border-gold-400 text-gold-600
-                  rounded-full font-serif
+                  rounded-full font-serif text-sm
                   hover:bg-gold-50 hover:border-gold-500
                   transition-all duration-300
                   active:scale-95
@@ -90,6 +92,20 @@ export default function Home() {
               >
                 <RefreshCw className="w-4 h-4" />
                 再抽一次
+              </button>
+              <button
+                onClick={() => setShowPoster(true)}
+                className="
+                  flex items-center gap-2 px-5 py-3
+                  bg-gradient-to-r from-vermilion-500 to-vermilion-600
+                  text-white rounded-full font-serif text-sm
+                  shadow-md hover:shadow-lg
+                  transition-all duration-300
+                  active:scale-95
+                "
+              >
+                <Share2 className="w-4 h-4" />
+                分享海报
               </button>
             </div>
           )}
@@ -107,6 +123,14 @@ export default function Home() {
         <p>心诚则灵，每日一签</p>
         <p className="mt-1">愿你今日诸事顺遂</p>
       </div>
+
+      {currentFortune && (
+        <PosterModal
+          fortune={currentFortune}
+          isOpen={showPoster}
+          onClose={() => setShowPoster(false)}
+        />
+      )}
     </div>
   );
 }

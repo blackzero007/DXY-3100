@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import useFortuneStore from '../stores/useFortuneStore';
-import { Trash2, Calendar } from 'lucide-react';
+import { Trash2, Calendar, Share2 } from 'lucide-react';
 import type { Favorite } from '../../shared/types';
+import PosterModal from '../components/PosterModal';
 
 const levelColors: Record<string, string> = {
   '上上签': 'bg-amber-100 text-amber-800 border-amber-300',
@@ -12,6 +13,8 @@ const levelColors: Record<string, string> = {
 
 export default function Favorites() {
   const { favorites, removeFavorite, loadFavorites } = useFortuneStore();
+  const [selectedFortune, setSelectedFortune] = useState<Favorite | null>(null);
+  const [showPoster, setShowPoster] = useState(false);
 
   useEffect(() => {
     loadFavorites();
@@ -22,6 +25,12 @@ export default function Favorites() {
     if (window.confirm('确定要删除这条收藏吗？')) {
       removeFavorite(fav.id);
     }
+  };
+
+  const handleShare = (e: React.MouseEvent, fav: Favorite) => {
+    e.stopPropagation();
+    setSelectedFortune(fav);
+    setShowPoster(true);
   };
 
   return (
@@ -79,16 +88,28 @@ export default function Favorites() {
                     <span className="text-vermilion-500">忌: {fav.fortune.bad.split('、')[0]}</span>
                   </div>
 
-                  <button
-                    onClick={(e) => handleDelete(e, fav)}
-                    className="
-                      p-2 text-ink-300 hover:text-vermilion-500
-                      transition-colors duration-200
-                      hover:bg-vermilion-50 rounded-full
-                    "
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={(e) => handleShare(e, fav)}
+                      className="
+                        p-2 text-ink-300 hover:text-gold-500
+                        transition-colors duration-200
+                        hover:bg-gold-50 rounded-full
+                      "
+                    >
+                      <Share2 className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={(e) => handleDelete(e, fav)}
+                      className="
+                        p-2 text-ink-300 hover:text-vermilion-500
+                        transition-colors duration-200
+                        hover:bg-vermilion-50 rounded-full
+                      "
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}
@@ -101,6 +122,14 @@ export default function Favorites() {
           </p>
         )}
       </div>
+
+      {selectedFortune && (
+        <PosterModal
+          fortune={selectedFortune.fortune}
+          isOpen={showPoster}
+          onClose={() => setShowPoster(false)}
+        />
+      )}
     </div>
   );
 }
