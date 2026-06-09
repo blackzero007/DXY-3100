@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useWishingPoolStore from '../stores/useWishingPoolStore';
 import { Heart, ArrowLeft, Sparkles, Coins, Clock } from 'lucide-react';
@@ -21,14 +21,11 @@ function formatTime(dateStr: string): string {
   return date.toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' });
 }
 
-function WishCard({ wish, onBless }: { wish: Wish; onBless: () => void }) {
-  const [blessed, setBlessed] = useState(false);
+function WishCard({ wish, isBlessed, onBless }: { wish: Wish; isBlessed: boolean; onBless: () => void }) {
   const [animating, setAnimating] = useState(false);
-  const cardRef = useRef<HTMLDivElement>(null);
 
   const handleBless = () => {
-    if (blessed) return;
-    setBlessed(true);
+    if (isBlessed) return;
     setAnimating(true);
     onBless();
     setTimeout(() => setAnimating(false), 600);
@@ -36,7 +33,6 @@ function WishCard({ wish, onBless }: { wish: Wish; onBless: () => void }) {
 
   return (
     <div
-      ref={cardRef}
       className="
         relative bg-white/80 backdrop-blur-sm rounded-2xl p-5
         border-2 border-gold-200/60
@@ -81,15 +77,15 @@ function WishCard({ wish, onBless }: { wish: Wish; onBless: () => void }) {
           className={`
             flex items-center gap-1 px-3 py-1.5 rounded-full
             transition-all duration-300
-            ${blessed
+            ${isBlessed
               ? 'bg-vermilion-500 text-white scale-105'
               : 'bg-vermilion-50 text-vermilion-500 hover:bg-vermilion-100'
             }
             ${animating ? 'animate-bounce' : ''}
           `}
         >
-          <Heart className={`w-4 h-4 ${blessed ? 'fill-current' : ''}`} />
-          <span className="text-xs font-serif">{wish.blessings + (blessed ? 1 : 0)}</span>
+          <Heart className={`w-4 h-4 ${isBlessed ? 'fill-current' : ''}`} />
+          <span className="text-xs font-serif">{wish.blessings}</span>
         </button>
       </div>
     </div>
@@ -182,6 +178,7 @@ export default function WishWall() {
               <WishCard
                 key={wish.id}
                 wish={wish}
+                isBlessed={blessedIds.has(wish.id)}
                 onBless={() => handleBless(wish.id)}
               />
             ))}

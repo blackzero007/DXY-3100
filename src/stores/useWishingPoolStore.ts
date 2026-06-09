@@ -73,6 +73,15 @@ const useWishingPoolStore = create<WishingPoolState>((set, get) => ({
   },
 
   addBlessing: async (wishId: string) => {
+    const currentWish = get().wishes.find(w => w.id === wishId);
+    if (!currentWish) return false;
+
+    set((state) => ({
+      wishes: state.wishes.map((w) =>
+        w.id === wishId ? { ...w, blessings: w.blessings + 1 } : w
+      ),
+    }));
+
     try {
       const response = await fetch(`/api/wishing-pool/wish/${wishId}/blessing`, {
         method: 'POST',
@@ -87,9 +96,19 @@ const useWishingPoolStore = create<WishingPoolState>((set, get) => ({
         }));
         return true;
       }
+      set((state) => ({
+        wishes: state.wishes.map((w) =>
+          w.id === wishId ? { ...w, blessings: w.blessings - 1 } : w
+        ),
+      }));
       return false;
     } catch (error) {
       console.error('Failed to add blessing:', error);
+      set((state) => ({
+        wishes: state.wishes.map((w) =>
+          w.id === wishId ? { ...w, blessings: w.blessings - 1 } : w
+        ),
+      }));
       return false;
     }
   },
