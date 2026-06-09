@@ -9,14 +9,15 @@ import { RefreshCw, Share2, Sparkles, ScrollText } from 'lucide-react';
 
 export default function Home() {
   const navigate = useNavigate();
-  const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites } = useFortuneStore();
+  const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites, loadDrawHistory } = useFortuneStore();
   const [showCard, setShowCard] = useState(false);
   const [showPoster, setShowPoster] = useState(false);
   const [showInterpretation, setShowInterpretation] = useState(false);
 
   useEffect(() => {
     loadFavorites();
-  }, [loadFavorites]);
+    loadDrawHistory();
+  }, [loadFavorites, loadDrawHistory]);
 
   useEffect(() => {
     if (currentFortune && !isDrawing) {

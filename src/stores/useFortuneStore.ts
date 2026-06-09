@@ -119,13 +119,22 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
   },
 
   addDrawHistory: (fortune: Fortune) => {
-    const { drawHistory } = get();
+    let history: DrawHistoryItem[] = [];
+    try {
+      const stored = localStorage.getItem(DRAW_HISTORY_KEY);
+      if (stored) {
+        history = JSON.parse(stored);
+      }
+    } catch (error) {
+      console.error('Failed to read draw history from localStorage:', error);
+    }
+
     const newItem: DrawHistoryItem = {
       id: `${fortune.id}-${Date.now()}`,
       fortune,
       date: getTodayString(),
     };
-    const updated = [newItem, ...drawHistory];
+    const updated = [newItem, ...history];
     set({ drawHistory: updated });
     localStorage.setItem(DRAW_HISTORY_KEY, JSON.stringify(updated));
   },
