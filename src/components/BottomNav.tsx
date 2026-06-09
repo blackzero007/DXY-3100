@@ -1,8 +1,9 @@
-import { Home, Heart, BarChart3 } from 'lucide-react';
+import { Home, Heart, BarChart3, Sparkles } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
   { path: '/', icon: Home, label: '求签' },
+  { path: '/wishing-pool', icon: Sparkles, label: '许愿' },
   { path: '/favorites', icon: Heart, label: '收藏' },
   { path: '/stats', icon: BarChart3, label: '统计' },
 ];

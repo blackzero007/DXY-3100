@@ -11,6 +11,7 @@ import cors from 'cors'
 import dotenv from 'dotenv'
 import authRoutes from './routes/auth.js'
 import fortuneRoutes from './routes/fortune.js'
+import wishingPoolRoutes from './routes/wishingPool.js'
 
 // load env
 dotenv.config()
@@ -26,6 +27,7 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }))
  */
 app.use('/api/auth', authRoutes)
 app.use('/api/fortune', fortuneRoutes)
+app.use('/api/wishing-pool', wishingPoolRoutes)
 
 /**
  * health

@@ -29,3 +29,27 @@ export interface StatsResponse {
   totalDraws: number;
   distribution: DistributionItem[];
 }
+
+export interface Wish {
+  id: string;
+  content: string;
+  fortuneLevel?: FortuneLevel;
+  coinAmount: number;
+  blessings: number;
+  createdAt: string;
+  color: string;
+}
+
+export interface WishingPoolStats {
+  totalWishes: number;
+  totalCoins: number;
+  totalBlessings: number;
+  todayWishes: number;
+}
+
+export interface SubmitWishRequest {
+  content: string;
+  coinAmount: number;
+  fortuneLevel?: FortuneLevel;
+  color?: string;
+}

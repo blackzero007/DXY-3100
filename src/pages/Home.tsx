@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import useFortuneStore from '../stores/useFortuneStore';
 import FortuneTube from '../components/FortuneTube';
 import FortuneCard from '../components/FortuneCard';
 import PosterModal from '../components/PosterModal';
 import InterpretationModal from '../components/InterpretationModal';
-import { RefreshCw, Share2 } from 'lucide-react';
+import { RefreshCw, Share2, Sparkles } from 'lucide-react';
 
 export default function Home() {
+  const navigate = useNavigate();
   const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites } = useFortuneStore();
   const [showCard, setShowCard] = useState(false);
   const [showPoster, setShowPoster] = useState(false);
@@ -81,34 +83,50 @@ export default function Home() {
           )}
 
           {showCard && (
-            <div className="mt-6 flex justify-center gap-3 animate-fade-in">
+            <div className="mt-6 flex flex-col items-center gap-3 animate-fade-in">
+              <div className="flex justify-center gap-3">
+                <button
+                  onClick={handleRedraw}
+                  className="
+                    flex items-center gap-2 px-5 py-3
+                    bg-white border-2 border-gold-400 text-gold-600
+                    rounded-full font-serif text-sm
+                    hover:bg-gold-50 hover:border-gold-500
+                    transition-all duration-300
+                    active:scale-95
+                  "
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  再抽一次
+                </button>
+                <button
+                  onClick={() => setShowPoster(true)}
+                  className="
+                    flex items-center gap-2 px-5 py-3
+                    bg-gradient-to-r from-vermilion-500 to-vermilion-600
+                    text-white rounded-full font-serif text-sm
+                    shadow-md hover:shadow-lg
+                    transition-all duration-300
+                    active:scale-95
+                  "
+                >
+                  <Share2 className="w-4 h-4" />
+                  分享海报
+                </button>
+              </div>
               <button
-                onClick={handleRedraw}
+                onClick={() => navigate('/wishing-pool', { state: { fromFortune: true } })}
                 className="
-                  flex items-center gap-2 px-5 py-3
-                  bg-white border-2 border-gold-400 text-gold-600
-                  rounded-full font-serif text-sm
-                  hover:bg-gold-50 hover:border-gold-500
-                  transition-all duration-300
-                  active:scale-95
-                "
-              >
-                <RefreshCw className="w-4 h-4" />
-                再抽一次
-              </button>
-              <button
-                onClick={() => setShowPoster(true)}
-                className="
-                  flex items-center gap-2 px-5 py-3
-                  bg-gradient-to-r from-vermilion-500 to-vermilion-600
+                  flex items-center gap-2 px-6 py-3
+                  bg-gradient-to-r from-gold-400 to-gold-500
                   text-white rounded-full font-serif text-sm
                   shadow-md hover:shadow-lg
                   transition-all duration-300
                   active:scale-95
                 "
               >
-                <Share2 className="w-4 h-4" />
-                分享海报
+                <Sparkles className="w-4 h-4" />
+                去许愿池许愿
               </button>
             </div>
           )}

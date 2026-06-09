@@ -2,6 +2,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "@/pages/Home";
 import Favorites from "@/pages/Favorites";
 import Stats from "@/pages/Stats";
+import WishingPool from "@/pages/WishingPool";
+import WishWall from "@/pages/WishWall";
 import BottomNav from "@/components/BottomNav";
 
 export default function App() {
@@ -12,6 +14,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/stats" element={<Stats />} />
+          <Route path="/wishing-pool" element={<WishingPool />} />
+          <Route path="/wish-wall" element={<WishWall />} />
         </Routes>
         <BottomNav />
       </div>

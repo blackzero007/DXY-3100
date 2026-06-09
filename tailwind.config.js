@@ -65,6 +65,9 @@ export default {
         'pulse-slow': 'pulse 3s ease-in-out infinite',
         'fade-in': 'fadeIn 0.6s ease-out forwards',
         'slide-up': 'slideUp 0.5s ease-out forwards',
+        'lantern-float': 'lanternFloat linear forwards',
+        'twinkle': 'twinkle 2s ease-in-out infinite',
+        'sway': 'sway 3s ease-in-out infinite',
       },
       keyframes: {
         shake: {
@@ -87,6 +90,21 @@ export default {
         slideUp: {
           '0%': { opacity: '0', transform: 'translateY(20px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        lanternFloat: {
+          '0%': { transform: 'translateY(100vh) translateX(0)', opacity: '0' },
+          '10%': { opacity: '0.9' },
+          '50%': { transform: 'translateY(50vh) translateX(20px)', opacity: '0.8' },
+          '90%': { opacity: '0.6' },
+          '100%': { transform: 'translateY(-20vh) translateX(-20px)', opacity: '0' },
+        },
+        twinkle: {
+          '0%, 100%': { opacity: '0.3', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.2)' },
+        },
+        sway: {
+          '0%, 100%': { transform: 'rotate(-2deg)' },
+          '50%': { transform: 'rotate(2deg)' },
         },
       },
       boxShadow: {
