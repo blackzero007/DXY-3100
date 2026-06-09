@@ -111,12 +111,18 @@ export default function WishWall() {
   const handleBless = async (wishId: string) => {
     if (blessedIds.has(wishId)) return;
     
+    const prevBlessed = new Set(blessedIds);
     const newBlessed = new Set(blessedIds);
     newBlessed.add(wishId);
     setBlessedIds(newBlessed);
-    localStorage.setItem('blessed_wishes', JSON.stringify([...newBlessed]));
     
-    await addBlessing(wishId);
+    const success = await addBlessing(wishId);
+    
+    if (success) {
+      localStorage.setItem('blessed_wishes', JSON.stringify([...newBlessed]));
+    } else {
+      setBlessedIds(prevBlessed);
+    }
   };
 
   return (
