@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { Fortune, Favorite, StatsResponse, DrawHistoryItem } from '../../shared/types';
+import { getLocalDateString } from '../lib/utils';
 
 interface FortuneState {
   currentFortune: Fortune | null;
@@ -25,7 +26,7 @@ const TODAY_DRAWN_KEY = 'fortune_today_drawn';
 const DRAW_HISTORY_KEY = 'fortune_draw_history';
 
 function getTodayString(): string {
-  return new Date().toISOString().split('T')[0];
+  return getLocalDateString();
 }
 
 const useFortuneStore = create<FortuneState>((set, get) => ({

@@ -8,6 +8,7 @@ import InterpretationModal from '../components/InterpretationModal';
 import DailyFortuneCalendar from '../components/DailyFortuneCalendar';
 import { RefreshCw, Share2, Sparkles, ScrollText, X, Calendar } from 'lucide-react';
 import type { DrawHistoryItem } from '../../shared/types';
+import { getLocalDateString } from '../lib/utils';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -65,7 +66,8 @@ export default function Home() {
   };
 
   const formatDateDisplay = (dateStr: string) => {
-    const date = new Date(dateStr);
+    const [year, month, day] = dateStr.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
     return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
   };
 

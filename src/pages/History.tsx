@@ -6,6 +6,11 @@ import type { DrawHistoryItem } from '../../shared/types';
 import FortuneCard from '../components/FortuneCard';
 import InterpretationModal from '../components/InterpretationModal';
 
+function parseDateStr(dateStr: string): Date {
+  const [year, month, day] = dateStr.split('-').map(Number);
+  return new Date(year, month - 1, day);
+}
+
 const levelColors: Record<string, string> = {
   '上上签': 'bg-amber-100 text-amber-800 border-amber-300',
   '上签': 'bg-rose-100 text-rose-800 border-rose-300',
@@ -23,7 +28,7 @@ function groupByMonth(items: DrawHistoryItem[]): MonthGroup[] {
   const groups: Record<string, MonthGroup> = {};
 
   items.forEach((item) => {
-    const date = new Date(item.date);
+    const date = parseDateStr(item.date);
     const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
     const monthLabel = date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long' });
 
@@ -37,7 +42,7 @@ function groupByMonth(items: DrawHistoryItem[]): MonthGroup[] {
 }
 
 function formatDate(dateStr: string): string {
-  const date = new Date(dateStr);
+  const date = parseDateStr(dateStr);
   const month = date.getMonth() + 1;
   const day = date.getDate();
   const weekDay = date.toLocaleDateString('zh-CN', { weekday: 'short' });

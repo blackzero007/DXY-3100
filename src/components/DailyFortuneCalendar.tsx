@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { DrawHistoryItem, FortuneLevel } from '../../shared/types';
+import { getLocalDateString, formatLocalDate } from '../lib/utils';
 
 interface DailyFortuneCalendarProps {
   drawHistory: DrawHistoryItem[];
@@ -35,7 +36,7 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
   const startDayOfWeek = firstDayOfMonth.getDay();
 
   const today = new Date();
-  const todayStr = today.toISOString().split('T')[0];
+  const todayStr = getLocalDateString(today);
 
   const fortuneMap = useMemo(() => {
     const map = new Map<string, DrawHistoryItem>();
@@ -55,9 +56,9 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
       '中签': 0,
       '下签': 0,
     };
+    const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
     fortuneMap.forEach((item) => {
-      const itemDate = new Date(item.date);
-      if (itemDate.getFullYear() === year && itemDate.getMonth() === month) {
+      if (item.date.startsWith(monthPrefix)) {
         total++;
         levelCounts[item.fortune.level]++;
       }
@@ -74,7 +75,7 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
   };
 
   const handleDateClick = (day: number) => {
-    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const dateStr = formatLocalDate(year, month, day);
     const item = fortuneMap.get(dateStr) || null;
     onSelectDate?.(item, dateStr);
   };
@@ -87,10 +88,10 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
     }
 
     for (let day = 1; day <= daysInMonth; day++) {
-      const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const dateStr = formatLocalDate(year, month, day);
       const fortuneItem = fortuneMap.get(dateStr);
       const isToday = dateStr === todayStr;
-      const isFuture = new Date(dateStr) > today;
+      const isFuture = dateStr > todayStr;
 
       if (fortuneItem) {
         const colors = levelColors[fortuneItem.fortune.level];
