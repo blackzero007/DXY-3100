@@ -5,7 +5,9 @@ import FortuneTube from '../components/FortuneTube';
 import FortuneCard from '../components/FortuneCard';
 import PosterModal from '../components/PosterModal';
 import InterpretationModal from '../components/InterpretationModal';
-import { RefreshCw, Share2, Sparkles, ScrollText } from 'lucide-react';
+import DailyFortuneCalendar from '../components/DailyFortuneCalendar';
+import { RefreshCw, Share2, Sparkles, ScrollText, X, Calendar } from 'lucide-react';
+import type { DrawHistoryItem } from '../../shared/types';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -13,6 +15,11 @@ export default function Home() {
   const [showCard, setShowCard] = useState(false);
   const [showPoster, setShowPoster] = useState(false);
   const [showInterpretation, setShowInterpretation] = useState(false);
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [selectedDateFortune, setSelectedDateFortune] = useState<DrawHistoryItem | null>(null);
+  const [selectedDate, setSelectedDate] = useState('');
+
+  const { drawHistory } = useFortuneStore();
 
   useEffect(() => {
     loadFavorites();
@@ -52,11 +59,32 @@ export default function Home() {
     }
   };
 
+  const handleSelectDate = (item: DrawHistoryItem | null, date: string) => {
+    setSelectedDateFortune(item);
+    setSelectedDate(date);
+  };
+
+  const formatDateDisplay = (dateStr: string) => {
+    const date = new Date(dateStr);
+    return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+  };
+
   return (
     <div className="min-h-screen pb-20 flex flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-md mb-8 animate-fade-in">
         <div className="flex items-center justify-between mb-2">
-          <div className="w-10" />
+          <button
+            onClick={() => setShowCalendar(true)}
+            className="
+              p-2 rounded-full bg-white/60 backdrop-blur-sm
+              text-ink-500 hover:text-vermilion-500 hover:bg-white/80
+              transition-all duration-300
+              shadow-sm hover:shadow
+            "
+            title="运势日历"
+          >
+            <Calendar className="w-5 h-5" />
+          </button>
           <h1 className="font-display text-4xl md:text-5xl text-vermilion-600">
             每日幸运签
           </h1>
@@ -175,6 +203,87 @@ export default function Home() {
           isOpen={showInterpretation}
           onClose={() => setShowInterpretation(false)}
         />
+      )}
+
+      {showCalendar && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+          <div className="relative w-full max-w-md animate-slide-up">
+            <button
+              onClick={() => setShowCalendar(false)}
+              className="
+                absolute -top-2 -right-2 z-10
+                w-8 h-8 flex items-center justify-center
+                bg-white rounded-full shadow-md
+                text-ink-500 hover:text-vermilion-500
+                transition-all duration-300
+                hover:scale-110 active:scale-95
+              "
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="mb-4 text-center">
+              <h2 className="font-display text-3xl text-vermilion-600">
+                运势日历
+              </h2>
+              <p className="text-ink-400 text-sm mt-1">回顾你的每日运势</p>
+            </div>
+            <DailyFortuneCalendar
+              drawHistory={drawHistory}
+              onSelectDate={handleSelectDate}
+            />
+          </div>
+        </div>
+      )}
+
+      {selectedDate && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
+          <div className="relative w-full max-w-md animate-slide-up">
+            <button
+              onClick={() => {
+                setSelectedDate('');
+                setSelectedDateFortune(null);
+              }}
+              className="
+                absolute -top-2 -right-2 z-10
+                w-8 h-8 flex items-center justify-center
+                bg-white rounded-full shadow-md
+                text-ink-500 hover:text-vermilion-500
+                transition-all duration-300
+                hover:scale-110 active:scale-95
+              "
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <div className="mb-4 text-center">
+              <h2 className="font-display text-2xl text-vermilion-600">
+                {formatDateDisplay(selectedDate)}
+              </h2>
+            </div>
+            {selectedDateFortune ? (
+              <FortuneCard
+                fortune={selectedDateFortune.fortune}
+                isFavorited={isFavorited(selectedDateFortune.fortune.id)}
+                onToggleFavorite={() => {
+                  if (isFavorited(selectedDateFortune.fortune.id)) {
+                    const fav = useFortuneStore.getState().favorites.find(f => f.fortune.id === selectedDateFortune.fortune.id);
+                    if (fav) {
+                      removeFavorite(fav.id);
+                    }
+                  } else {
+                    addFavorite(selectedDateFortune.fortune);
+                  }
+                }}
+                showAnimation={false}
+              />
+            ) : (
+              <div className="paper-texture gold-border rounded-xl p-8 text-center">
+                <div className="text-6xl mb-4">📜</div>
+                <p className="text-ink-500 font-serif">当日未抽签</p>
+                <p className="text-ink-400 text-sm mt-2">心诚则灵，每日一签</p>
+              </div>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );
