@@ -1,0 +1,112 @@
+import { useEffect, useState } from 'react';
+import useFortuneStore from '../stores/useFortuneStore';
+import FortuneTube from '../components/FortuneTube';
+import FortuneCard from '../components/FortuneCard';
+import { RefreshCw } from 'lucide-react';
+
+export default function Home() {
+  const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites } = useFortuneStore();
+  const [showCard, setShowCard] = useState(false);
+
+  useEffect(() => {
+    loadFavorites();
+  }, [loadFavorites]);
+
+  useEffect(() => {
+    if (currentFortune && !isDrawing) {
+      const timer = setTimeout(() => setShowCard(true), 800);
+      return () => clearTimeout(timer);
+    }
+  }, [currentFortune, isDrawing]);
+
+  const handleDraw = () => {
+    setShowCard(false);
+    drawFortune();
+  };
+
+  const handleToggleFavorite = () => {
+    if (!currentFortune) return;
+    if (isFavorited(currentFortune.id)) {
+      const fav = useFortuneStore.getState().favorites.find(f => f.fortune.id === currentFortune.id);
+      if (fav) {
+        removeFavorite(fav.id);
+      }
+    } else {
+      addFavorite(currentFortune);
+    }
+  };
+
+  const handleRedraw = () => {
+    if (window.confirm('确定要重新抽取吗？今日的签文将会替换。')) {
+      localStorage.removeItem('fortune_today_drawn');
+      setShowCard(false);
+      useFortuneStore.setState({ todayDrawn: false, currentFortune: null });
+      drawFortune();
+    }
+  };
+
+  return (
+    <div className="min-h-screen pb-20 flex flex-col items-center justify-center px-4 py-8">
+      <div className="text-center mb-8 animate-fade-in">
+        <h1 className="font-display text-4xl md:text-5xl text-vermilion-600 mb-2">
+          每日幸运签
+        </h1>
+        <p className="text-ink-500 font-serif">
+          {new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}
+        </p>
+      </div>
+
+      {!currentFortune ? (
+        <div className="animate-fade-in">
+          <FortuneTube
+            onDraw={handleDraw}
+            isDrawing={isDrawing}
+            disabled={false}
+          />
+        </div>
+      ) : (
+        <div className="w-full max-w-md">
+          {showCard && (
+            <FortuneCard
+              fortune={currentFortune}
+              isFavorited={isFavorited(currentFortune.id)}
+              onToggleFavorite={handleToggleFavorite}
+              showAnimation={true}
+            />
+          )}
+
+          {showCard && (
+            <div className="mt-6 flex justify-center gap-4 animate-fade-in">
+              <button
+                onClick={handleRedraw}
+                className="
+                  flex items-center gap-2 px-6 py-3
+                  bg-white border-2 border-gold-400 text-gold-600
+                  rounded-full font-serif
+                  hover:bg-gold-50 hover:border-gold-500
+                  transition-all duration-300
+                  active:scale-95
+                "
+              >
+                <RefreshCw className="w-4 h-4" />
+                再抽一次
+              </button>
+            </div>
+          )}
+
+          {!showCard && isDrawing && (
+            <div className="text-center py-20">
+              <div className="animate-spin w-12 h-12 border-4 border-gold-300 border-t-vermilion-500 rounded-full mx-auto mb-4" />
+              <p className="text-ink-500 font-serif">正在求签...</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="mt-12 text-center text-ink-400 text-sm max-w-xs">
+        <p>心诚则灵，每日一签</p>
+        <p className="mt-1">愿你今日诸事顺遂</p>
+      </div>
+    </div>
+  );
+}

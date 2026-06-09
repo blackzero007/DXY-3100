@@ -1,0 +1,31 @@
+export type FortuneLevel = '上上签' | '上签' | '中签' | '下签';
+
+export interface Fortune {
+  id: number;
+  level: FortuneLevel;
+  fortune: string;
+  good: string;
+  bad: string;
+  poem: string;
+  poemAuthor: string;
+  luckyNumber: number;
+  luckyColor: string;
+  luckyColorHex: string;
+}
+
+export interface Favorite {
+  id: string;
+  fortune: Fortune;
+  date: string;
+}
+
+export interface DistributionItem {
+  level: FortuneLevel;
+  count: number;
+  percentage: number;
+}
+
+export interface StatsResponse {
+  totalDraws: number;
+  distribution: DistributionItem[];
+}

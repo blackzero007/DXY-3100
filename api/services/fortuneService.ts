@@ -1,0 +1,118 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import type { Fortune, FortuneLevel, StatsResponse } from '../../shared/types.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const dataPath = path.join(__dirname, '../data/fortunes.json');
+
+let fortunes: Fortune[] = [];
+let dailyStats: {
+  date: string;
+  totalDraws: number;
+  distribution: Record<string, number>;
+} = {
+  date: getTodayString(),
+  totalDraws: 0,
+  distribution: {
+    '上上签': 0,
+    '上签': 0,
+    '中签': 0,
+    '下签': 0,
+  },
+};
+
+function getTodayString(): string {
+  return new Date().toISOString().split('T')[0];
+}
+
+function checkAndResetDaily() {
+  const today = getTodayString();
+  if (dailyStats.date !== today) {
+    dailyStats = {
+      date: today,
+      totalDraws: 0,
+      distribution: {
+        '上上签': 0,
+        '上签': 0,
+        '中签': 0,
+        '下签': 0,
+      },
+    };
+  }
+}
+
+function loadFortunes() {
+  try {
+    const data = fs.readFileSync(dataPath, 'utf-8');
+    fortunes = JSON.parse(data) as Fortune[];
+  } catch (error) {
+    console.error('Failed to load fortunes:', error);
+    fortunes = [];
+  }
+}
+
+loadFortunes();
+
+function getRandomFortune(): Fortune {
+  if (fortunes.length === 0) {
+    throw new Error('No fortunes available');
+  }
+  const randomIndex = Math.floor(Math.random() * fortunes.length);
+  return fortunes[randomIndex];
+}
+
+function recordDraw(level: FortuneLevel) {
+  checkAndResetDaily();
+  dailyStats.totalDraws++;
+  if (dailyStats.distribution[level] !== undefined) {
+    dailyStats.distribution[level]++;
+  }
+}
+
+function getStats(): StatsResponse {
+  checkAndResetDaily();
+  
+  const levels: FortuneLevel[] = ['上上签', '上签', '中签', '下签'];
+  const distribution = levels.map((level) => {
+    const count = dailyStats.distribution[level] || 0;
+    const percentage = dailyStats.totalDraws > 0
+      ? Math.round((count / dailyStats.totalDraws) * 100)
+      : 0;
+    return { level, count, percentage };
+  });
+
+  return {
+    totalDraws: dailyStats.totalDraws,
+    distribution,
+  };
+}
+
+function simulateInitialStats() {
+  const baseDraws = Math.floor(Math.random() * 500) + 200;
+  
+  const weights: Record<FortuneLevel, number> = {
+    '上上签': 10,
+    '上签': 30,
+    '中签': 45,
+    '下签': 15,
+  };
+  
+  const levels: FortuneLevel[] = ['上上签', '上签', '中签', '下签'];
+  const totalWeight = Object.values(weights).reduce((a, b) => a + b, 0);
+  
+  dailyStats.totalDraws = baseDraws;
+  levels.forEach((level) => {
+    dailyStats.distribution[level] = Math.floor((weights[level] / totalWeight) * baseDraws);
+  });
+}
+
+simulateInitialStats();
+
+export {
+  getRandomFortune,
+  recordDraw,
+  getStats,
+};

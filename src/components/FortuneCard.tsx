@@ -1,0 +1,149 @@
+import { useState, useEffect } from 'react';
+import type { Fortune } from '../../shared/types';
+import { Heart, Sparkles } from 'lucide-react';
+
+interface FortuneCardProps {
+  fortune: Fortune;
+  isFavorited: boolean;
+  onToggleFavorite: () => void;
+  showAnimation?: boolean;
+}
+
+const levelColors: Record<string, { bg: string; text: string; border: string }> = {
+  '上上签': { bg: 'from-yellow-100 to-amber-200', text: 'text-amber-800', border: 'border-amber-400' },
+  '上签': { bg: 'from-rose-100 to-pink-200', text: 'text-rose-800', border: 'border-rose-400' },
+  '中签': { bg: 'from-green-100 to-emerald-200', text: 'text-emerald-800', border: 'border-emerald-400' },
+  '下签': { bg: 'from-gray-100 to-slate-200', text: 'text-slate-800', border: 'border-slate-400' },
+};
+
+export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, showAnimation = true }: FortuneCardProps) {
+  const [showContent, setShowContent] = useState(false);
+  const [displayNumber, setDisplayNumber] = useState(0);
+  const colors = levelColors[fortune.level] || levelColors['中签'];
+
+  useEffect(() => {
+    if (showAnimation) {
+      const timer = setTimeout(() => setShowContent(true), 100);
+      return () => clearTimeout(timer);
+    } else {
+      setShowContent(true);
+      setDisplayNumber(fortune.luckyNumber);
+    }
+  }, [showAnimation, fortune.luckyNumber]);
+
+  useEffect(() => {
+    if (showContent && showAnimation) {
+      const start = 0;
+      const end = fortune.luckyNumber;
+      const duration = 1000;
+      const startTime = Date.now();
+
+      const animate = () => {
+        const elapsed = Date.now() - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        setDisplayNumber(Math.floor(start + (end - start) * easeOut));
+
+        if (progress < 1) {
+          requestAnimationFrame(animate);
+        }
+      };
+
+      requestAnimationFrame(animate);
+    }
+  }, [showContent, showAnimation, fortune.luckyNumber]);
+
+  return (
+    <div
+      className={`
+        relative w-full max-w-md mx-auto
+        paper-texture gold-border rounded-lg scroll-shadow
+        overflow-hidden
+        ${showAnimation && showContent ? 'animate-unfurl origin-top' : ''}
+        ${!showContent && showAnimation ? 'opacity-0 scale-y-0' : ''}
+        transition-all duration-500
+      `}
+    >
+      <div className="absolute top-0 left-0 right-0 h-3 gold-gradient" />
+      <div className="absolute bottom-0 left-0 right-0 h-3 gold-gradient" />
+
+      <div className="p-6 md:p-8 pt-8 pb-8">
+        <div className="flex items-center justify-between mb-6">
+          <div
+            className={`
+              px-4 py-2 rounded-full font-display text-lg
+              bg-gradient-to-r ${colors.bg} ${colors.text}
+              border ${colors.border}
+              shadow-sm
+            `}
+          >
+            <Sparkles className="inline-block w-4 h-4 mr-1" />
+            {fortune.level}
+          </div>
+
+          <button
+            onClick={onToggleFavorite}
+            className={`
+              p-2 rounded-full transition-all duration-300
+              hover:scale-110 active:scale-95
+              ${isFavorited ? 'text-vermilion-500' : 'text-ink-300 hover:text-vermilion-400'}
+            `}
+          >
+            <Heart
+              className={`w-6 h-6 transition-all duration-300 ${isFavorited ? 'fill-current scale-110' : ''}`}
+            />
+          </button>
+        </div>
+
+        <h2 className="font-display text-2xl md:text-3xl text-center text-ink-800 mb-6">
+          {fortune.fortune}
+        </h2>
+
+        <div className="flex justify-center gap-8 mb-6">
+          <div className="text-center">
+            <div className="text-green-600 font-display text-lg mb-1">宜</div>
+            <div className="text-ink-600 text-sm">{fortune.good}</div>
+          </div>
+          <div className="w-px bg-gold-300" />
+          <div className="text-center">
+            <div className="text-vermilion-500 font-display text-lg mb-1">忌</div>
+            <div className="text-ink-600 text-sm">{fortune.bad}</div>
+          </div>
+        </div>
+
+        <div className="my-6 border-t border-gold-200 border-dashed" />
+
+        <div className="text-center mb-6">
+          <p className="text-ink-700 font-serif text-lg leading-relaxed mb-2">
+            「{fortune.poem}」
+          </p>
+          <p className="text-ink-500 text-sm">—— {fortune.poemAuthor}</p>
+        </div>
+
+        <div className="my-6 border-t border-gold-200 border-dashed" />
+
+        <div className="flex justify-around items-center">
+          <div className="text-center">
+            <div className="text-ink-500 text-sm mb-1">幸运数字</div>
+            <div
+              className="font-display text-3xl"
+              style={{ color: fortune.luckyColorHex }}
+            >
+              {displayNumber}
+            </div>
+          </div>
+          <div className="text-center">
+            <div className="text-ink-500 text-sm mb-1">幸运颜色</div>
+            <div className="flex items-center gap-2">
+              <div
+                className="w-8 h-8 rounded-full border-2 border-white shadow-md"
+                style={{ backgroundColor: fortune.luckyColorHex }}
+              />
+              <span className="text-ink-700">{fortune.luckyColor}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
