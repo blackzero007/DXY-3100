@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import type { Fortune } from '../../shared/types';
-import { Heart, Sparkles } from 'lucide-react';
+import { Heart, Sparkles, BookOpen } from 'lucide-react';
 
 interface FortuneCardProps {
   fortune: Fortune;
   isFavorited: boolean;
   onToggleFavorite: () => void;
+  onInterpret?: () => void;
   showAnimation?: boolean;
 }
 
@@ -16,7 +17,7 @@ const levelColors: Record<string, { bg: string; text: string; border: string }> 
   '下签': { bg: 'from-gray-100 to-slate-200', text: 'text-slate-800', border: 'border-slate-400' },
 };
 
-export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, showAnimation = true }: FortuneCardProps) {
+export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, onInterpret, showAnimation = true }: FortuneCardProps) {
   const [showContent, setShowContent] = useState(false);
   const [displayNumber, setDisplayNumber] = useState(0);
   const colors = levelColors[fortune.level] || levelColors['中签'];
@@ -143,6 +144,27 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, sh
             </div>
           </div>
         </div>
+
+        {onInterpret && (
+          <div className="mt-6 pt-4 border-t border-gold-200 border-dashed">
+            <button
+              onClick={onInterpret}
+              className="
+                w-full flex items-center justify-center gap-2
+                py-2.5 px-4 rounded-full
+                bg-gradient-to-r from-vermilion-500/10 to-amber-500/10
+                border border-vermilion-300/50
+                text-vermilion-600 font-serif text-sm
+                hover:from-vermilion-500/20 hover:to-amber-500/20
+                transition-all duration-300
+                active:scale-[0.98]
+              "
+            >
+              <BookOpen className="w-4 h-4" />
+              AI 解签
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -3,12 +3,14 @@ import useFortuneStore from '../stores/useFortuneStore';
 import FortuneTube from '../components/FortuneTube';
 import FortuneCard from '../components/FortuneCard';
 import PosterModal from '../components/PosterModal';
+import InterpretationModal from '../components/InterpretationModal';
 import { RefreshCw, Share2 } from 'lucide-react';
 
 export default function Home() {
   const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites } = useFortuneStore();
   const [showCard, setShowCard] = useState(false);
   const [showPoster, setShowPoster] = useState(false);
+  const [showInterpretation, setShowInterpretation] = useState(false);
 
   useEffect(() => {
     loadFavorites();
@@ -73,6 +75,7 @@ export default function Home() {
               fortune={currentFortune}
               isFavorited={isFavorited(currentFortune.id)}
               onToggleFavorite={handleToggleFavorite}
+              onInterpret={() => setShowInterpretation(true)}
               showAnimation={true}
             />
           )}
@@ -129,6 +132,14 @@ export default function Home() {
           fortune={currentFortune}
           isOpen={showPoster}
           onClose={() => setShowPoster(false)}
+        />
+      )}
+
+      {currentFortune && (
+        <InterpretationModal
+          fortune={currentFortune}
+          isOpen={showInterpretation}
+          onClose={() => setShowInterpretation(false)}
         />
       )}
     </div>

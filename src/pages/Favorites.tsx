@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import useFortuneStore from '../stores/useFortuneStore';
-import { Trash2, Calendar, Share2 } from 'lucide-react';
+import { Trash2, Calendar, Share2, BookOpen } from 'lucide-react';
 import type { Favorite } from '../../shared/types';
 import PosterModal from '../components/PosterModal';
+import InterpretationModal from '../components/InterpretationModal';
 
 const levelColors: Record<string, string> = {
   '上上签': 'bg-amber-100 text-amber-800 border-amber-300',
@@ -15,6 +16,7 @@ export default function Favorites() {
   const { favorites, removeFavorite, loadFavorites } = useFortuneStore();
   const [selectedFortune, setSelectedFortune] = useState<Favorite | null>(null);
   const [showPoster, setShowPoster] = useState(false);
+  const [showInterpretation, setShowInterpretation] = useState(false);
 
   useEffect(() => {
     loadFavorites();
@@ -31,6 +33,12 @@ export default function Favorites() {
     e.stopPropagation();
     setSelectedFortune(fav);
     setShowPoster(true);
+  };
+
+  const handleInterpret = (e: React.MouseEvent, fav: Favorite) => {
+    e.stopPropagation();
+    setSelectedFortune(fav);
+    setShowInterpretation(true);
   };
 
   return (
@@ -90,6 +98,17 @@ export default function Favorites() {
 
                   <div className="flex items-center gap-1">
                     <button
+                      onClick={(e) => handleInterpret(e, fav)}
+                      className="
+                        p-2 text-ink-300 hover:text-vermilion-500
+                        transition-colors duration-200
+                        hover:bg-vermilion-50 rounded-full
+                      "
+                      title="AI解签"
+                    >
+                      <BookOpen className="w-4 h-4" />
+                    </button>
+                    <button
                       onClick={(e) => handleShare(e, fav)}
                       className="
                         p-2 text-ink-300 hover:text-gold-500
@@ -128,6 +147,14 @@ export default function Favorites() {
           fortune={selectedFortune.fortune}
           isOpen={showPoster}
           onClose={() => setShowPoster(false)}
+        />
+      )}
+
+      {selectedFortune && (
+        <InterpretationModal
+          fortune={selectedFortune.fortune}
+          isOpen={showInterpretation}
+          onClose={() => setShowInterpretation(false)}
         />
       )}
     </div>
