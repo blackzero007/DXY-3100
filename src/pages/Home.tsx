@@ -5,7 +5,7 @@ import FortuneTube from '../components/FortuneTube';
 import FortuneCard from '../components/FortuneCard';
 import PosterModal from '../components/PosterModal';
 import InterpretationModal from '../components/InterpretationModal';
-import { RefreshCw, Share2, Sparkles } from 'lucide-react';
+import { RefreshCw, Share2, Sparkles, ScrollText } from 'lucide-react';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -53,11 +53,26 @@ export default function Home() {
 
   return (
     <div className="min-h-screen pb-20 flex flex-col items-center justify-center px-4 py-8">
-      <div className="text-center mb-8 animate-fade-in">
-        <h1 className="font-display text-4xl md:text-5xl text-vermilion-600 mb-2">
-          每日幸运签
-        </h1>
-        <p className="text-ink-500 font-serif">
+      <div className="w-full max-w-md mb-8 animate-fade-in">
+        <div className="flex items-center justify-between mb-2">
+          <div className="w-10" />
+          <h1 className="font-display text-4xl md:text-5xl text-vermilion-600">
+            每日幸运签
+          </h1>
+          <button
+            onClick={() => navigate('/history')}
+            className="
+              p-2 rounded-full bg-white/60 backdrop-blur-sm
+              text-ink-500 hover:text-vermilion-500 hover:bg-white/80
+              transition-all duration-300
+              shadow-sm hover:shadow
+            "
+            title="我的签筒"
+          >
+            <ScrollText className="w-5 h-5" />
+          </button>
+        </div>
+        <p className="text-ink-500 font-serif text-center">
           {new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}
         </p>
       </div>

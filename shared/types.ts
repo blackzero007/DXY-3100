@@ -19,6 +19,12 @@ export interface Favorite {
   date: string;
 }
 
+export interface DrawHistoryItem {
+  id: string;
+  fortune: Fortune;
+  date: string;
+}
+
 export interface DistributionItem {
   level: FortuneLevel;
   count: number;

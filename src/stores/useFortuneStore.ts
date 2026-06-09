@@ -1,9 +1,10 @@
 import { create } from 'zustand';
-import type { Fortune, Favorite, StatsResponse } from '../../shared/types';
+import type { Fortune, Favorite, StatsResponse, DrawHistoryItem } from '../../shared/types';
 
 interface FortuneState {
   currentFortune: Fortune | null;
   favorites: Favorite[];
+  drawHistory: DrawHistoryItem[];
   stats: StatsResponse | null;
   isDrawing: boolean;
   todayDrawn: boolean;
@@ -14,10 +15,14 @@ interface FortuneState {
   removeFavorite: (id: string) => void;
   isFavorited: (fortuneId: number) => boolean;
   loadFavorites: () => void;
+  loadDrawHistory: () => void;
+  addDrawHistory: (fortune: Fortune) => void;
+  clearDrawHistory: () => void;
 }
 
 const FAVORITES_KEY = 'fortune_favorites';
 const TODAY_DRAWN_KEY = 'fortune_today_drawn';
+const DRAW_HISTORY_KEY = 'fortune_draw_history';
 
 function getTodayString(): string {
   return new Date().toISOString().split('T')[0];
@@ -26,6 +31,7 @@ function getTodayString(): string {
 const useFortuneStore = create<FortuneState>((set, get) => ({
   currentFortune: null,
   favorites: [],
+  drawHistory: [],
   stats: null,
   isDrawing: false,
   todayDrawn: false,
@@ -42,6 +48,7 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
           todayDrawn: true,
         });
         localStorage.setItem(TODAY_DRAWN_KEY, getTodayString());
+        get().addDrawHistory(result.data);
       }
     } catch (error) {
       console.error('Failed to draw fortune:', error);
@@ -98,6 +105,34 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
     } catch (error) {
       console.error('Failed to load favorites:', error);
     }
+  },
+
+  loadDrawHistory: () => {
+    try {
+      const stored = localStorage.getItem(DRAW_HISTORY_KEY);
+      if (stored) {
+        set({ drawHistory: JSON.parse(stored) });
+      }
+    } catch (error) {
+      console.error('Failed to load draw history:', error);
+    }
+  },
+
+  addDrawHistory: (fortune: Fortune) => {
+    const { drawHistory } = get();
+    const newItem: DrawHistoryItem = {
+      id: `${fortune.id}-${Date.now()}`,
+      fortune,
+      date: getTodayString(),
+    };
+    const updated = [newItem, ...drawHistory];
+    set({ drawHistory: updated });
+    localStorage.setItem(DRAW_HISTORY_KEY, JSON.stringify(updated));
+  },
+
+  clearDrawHistory: () => {
+    set({ drawHistory: [] });
+    localStorage.removeItem(DRAW_HISTORY_KEY);
   },
 }));
 
