@@ -27,6 +27,7 @@ interface FortuneState {
   fetchStatsHistory: () => Promise<void>;
   addFavorite: (fortune: Fortune) => void;
   removeFavorite: (id: string) => void;
+  removeFavorites: (ids: string[]) => void;
   isFavorited: (fortuneId: number) => boolean;
   loadFavorites: () => void;
   loadDrawHistory: () => void;
@@ -195,6 +196,14 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
   removeFavorite: (id: string) => {
     const { favorites } = get();
     const updated = favorites.filter((f) => f.id !== id);
+    set({ favorites: updated });
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
+  },
+
+  removeFavorites: (ids: string[]) => {
+    const { favorites } = get();
+    const idSet = new Set(ids);
+    const updated = favorites.filter((f) => !idSet.has(f.id));
     set({ favorites: updated });
     localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
   },
