@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import type { Fortune } from '../../shared/types';
 import { Heart, Sparkles, BookOpen, RotateCcw } from 'lucide-react';
 import useSoundStore from '../stores/useSoundStore';
+import useToastStore from '../stores/useToastStore';
+import { formatFortuneText, copyToClipboard, cn } from '../lib/utils';
 
 interface FortuneCardProps {
   fortune: Fortune;
@@ -20,11 +22,15 @@ const levelColors: Record<string, { bg: string; text: string; border: string }> 
 
 export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, onInterpret, showAnimation = true }: FortuneCardProps) {
   const { playClick } = useSoundStore();
+  const { showToast } = useToastStore();
   const [showContent, setShowContent] = useState(false);
   const [displayNumber, setDisplayNumber] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
   const [cardHeight, setCardHeight] = useState<number | null>(null);
+  const [isFlashing, setIsFlashing] = useState(false);
   const frontRef = useRef<HTMLDivElement>(null);
+  const longPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isLongPressRef = useRef(false);
   const colors = levelColors[fortune.level] || levelColors['中签'];
 
   useEffect(() => {
@@ -68,6 +74,58 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
   const handleFlip = () => {
     playClick();
     setIsFlipped(!isFlipped);
+  };
+
+  const triggerFlash = () => {
+    setIsFlashing(true);
+    setTimeout(() => setIsFlashing(false), 600);
+  };
+
+  const handleCopy = async () => {
+    const text = formatFortuneText(fortune);
+    const success = await copyToClipboard(text);
+    if (success) {
+      triggerFlash();
+      showToast('已复制到剪贴板', 'success');
+    } else {
+      showToast('复制失败，请重试', 'error');
+    }
+  };
+
+  const handlePointerDown = () => {
+    isLongPressRef.current = false;
+    longPressTimerRef.current = setTimeout(() => {
+      isLongPressRef.current = true;
+      handleCopy();
+    }, 500);
+  };
+
+  const handlePointerUp = () => {
+    if (longPressTimerRef.current) {
+      clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+  };
+
+  const handlePointerLeave = () => {
+    if (longPressTimerRef.current) {
+      clearTimeout(longPressTimerRef.current);
+      longPressTimerRef.current = null;
+    }
+  };
+
+  const handleClick = (e: React.MouseEvent) => {
+    if (isLongPressRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      isLongPressRef.current = false;
+      return;
+    }
+    handleFlip();
+  };
+
+  const handleContextMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
   };
 
   const cardContent = (
@@ -253,13 +311,21 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
       >
         <div
           ref={frontRef}
-          onClick={handleFlip}
-          className={`
+          onClick={handleClick}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerLeave}
+          onPointerCancel={handlePointerLeave}
+          onContextMenu={handleContextMenu}
+          className={cn(
+            `
             card-3d-front
             relative paper-texture gold-border rounded-lg scroll-shadow
             overflow-hidden card-flip-hint
             transition-transform duration-300
-          `}
+            `,
+            isFlashing && 'animate-border-flash'
+          )}
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',
@@ -271,13 +337,21 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
         </div>
 
         <div
-          onClick={handleFlip}
-          className={`
+          onClick={handleClick}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerLeave}
+          onPointerCancel={handlePointerLeave}
+          onContextMenu={handleContextMenu}
+          className={cn(
+            `
             card-3d-back
             relative paper-texture gold-border rounded-lg scroll-shadow
             overflow-hidden card-flip-hint
             transition-transform duration-300
-          `}
+            `,
+            isFlashing && 'animate-border-flash'
+          )}
           style={{
             backfaceVisibility: 'hidden',
             WebkitBackfaceVisibility: 'hidden',

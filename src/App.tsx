@@ -10,6 +10,7 @@ import Compare from "@/pages/Compare";
 import FortuneEncyclopedia from "@/pages/FortuneEncyclopedia";
 import BottomNav from "@/components/BottomNav";
 import SoundToggle from "@/components/SoundToggle";
+import Toast from "@/components/Toast";
 import useSoundStore from "@/stores/useSoundStore";
 import useFortuneStore from "@/stores/useFortuneStore";
 
@@ -27,6 +28,7 @@ export default function App() {
     <Router>
       <div className="min-h-screen">
         <SoundToggle />
+        <Toast />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/favorites" element={<Favorites />} />
