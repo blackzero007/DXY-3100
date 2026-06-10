@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import type { Fortune } from '../../shared/types';
-import { Heart, Sparkles, BookOpen } from 'lucide-react';
+import { Heart, Sparkles, BookOpen, RotateCcw } from 'lucide-react';
 import useSoundStore from '../stores/useSoundStore';
 
 interface FortuneCardProps {
@@ -22,6 +22,9 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
   const { playClick } = useSoundStore();
   const [showContent, setShowContent] = useState(false);
   const [displayNumber, setDisplayNumber] = useState(0);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [cardHeight, setCardHeight] = useState<number | null>(null);
+  const frontRef = useRef<HTMLDivElement>(null);
   const colors = levelColors[fortune.level] || levelColors['中签'];
 
   useEffect(() => {
@@ -56,125 +59,236 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
     }
   }, [showContent, showAnimation, fortune.luckyNumber]);
 
-  return (
-    <div
-      className={`
-        relative w-full max-w-md mx-auto
-        paper-texture gold-border rounded-lg scroll-shadow
-        overflow-hidden
-        ${showAnimation && showContent ? 'animate-unfurl origin-top' : ''}
-        ${!showContent && showAnimation ? 'opacity-0 scale-y-0' : ''}
-        transition-all duration-500
-      `}
-    >
-      <div className="absolute top-0 left-0 right-0 h-3 gold-gradient" />
-      <div className="absolute bottom-0 left-0 right-0 h-3 gold-gradient" />
+  useEffect(() => {
+    if (frontRef.current && showContent) {
+      setCardHeight(frontRef.current.offsetHeight);
+    }
+  }, [showContent, fortune]);
 
-      <div className="p-6 md:p-8 pt-8 pb-8">
-        <div className="flex items-center justify-between mb-6">
+  const handleFlip = () => {
+    playClick();
+    setIsFlipped(!isFlipped);
+  };
+
+  const cardContent = (
+    <div className="p-6 md:p-8 pt-8 pb-8">
+      <div className="flex items-center justify-between mb-6">
+        <div
+          className={`
+            px-4 py-2 rounded-full font-display text-lg
+            bg-gradient-to-r ${colors.bg} ${colors.text}
+            border ${colors.border}
+            shadow-sm
+          `}
+        >
+          <Sparkles className="inline-block w-4 h-4 mr-1" />
+          {fortune.level}
+        </div>
+
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            playClick();
+            onToggleFavorite();
+          }}
+          className={`
+            p-2 rounded-full transition-all duration-300
+            hover:scale-110 active:scale-95
+            ${isFavorited ? 'text-vermilion-500' : 'text-ink-300 hover:text-vermilion-400'}
+          `}
+        >
+          <Heart
+            className={`w-6 h-6 transition-all duration-300 ${isFavorited ? 'fill-current scale-110' : ''}`}
+          />
+        </button>
+      </div>
+
+      <h2 className="font-display text-2xl md:text-3xl text-center text-ink-800 mb-6">
+        {fortune.fortune}
+      </h2>
+
+      <div className="flex justify-center gap-8 mb-6">
+        <div className="text-center">
+          <div className="text-green-600 font-display text-lg mb-1">宜</div>
+          <div className="text-ink-600 text-sm">{fortune.good}</div>
+        </div>
+        <div className="w-px bg-gold-300" />
+        <div className="text-center">
+          <div className="text-vermilion-500 font-display text-lg mb-1">忌</div>
+          <div className="text-ink-600 text-sm">{fortune.bad}</div>
+        </div>
+      </div>
+
+      <div className="my-6 border-t border-gold-200 border-dashed" />
+
+      <div className="text-center mb-6">
+        <p className="text-ink-700 font-serif text-lg leading-relaxed mb-2">
+          「{fortune.poem}」
+        </p>
+        <p className="text-ink-500 text-sm">—— {fortune.poemAuthor}</p>
+      </div>
+
+      <div className="my-6 border-t border-gold-200 border-dashed" />
+
+      <div className="flex justify-around items-center">
+        <div className="text-center">
+          <div className="text-ink-500 text-sm mb-1">幸运数字</div>
           <div
-            className={`
-              px-4 py-2 rounded-full font-display text-lg
-              bg-gradient-to-r ${colors.bg} ${colors.text}
-              border ${colors.border}
-              shadow-sm
-            `}
+            className="font-display text-3xl"
+            style={{ color: fortune.luckyColorHex }}
           >
-            <Sparkles className="inline-block w-4 h-4 mr-1" />
-            {fortune.level}
+            {displayNumber}
           </div>
-
-          <button
-            onClick={() => {
-              playClick();
-              onToggleFavorite();
-            }}
-            className={`
-              p-2 rounded-full transition-all duration-300
-              hover:scale-110 active:scale-95
-              ${isFavorited ? 'text-vermilion-500' : 'text-ink-300 hover:text-vermilion-400'}
-            `}
-          >
-            <Heart
-              className={`w-6 h-6 transition-all duration-300 ${isFavorited ? 'fill-current scale-110' : ''}`}
+        </div>
+        <div className="text-center">
+          <div className="text-ink-500 text-sm mb-1">幸运颜色</div>
+          <div className="flex items-center gap-2">
+            <div
+              className="w-8 h-8 rounded-full border-2 border-white shadow-md"
+              style={{ backgroundColor: fortune.luckyColorHex }}
             />
+            <span className="text-ink-700">{fortune.luckyColor}</span>
+          </div>
+        </div>
+      </div>
+
+      {onInterpret && (
+        <div className="mt-6 pt-4 border-t border-gold-200 border-dashed">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              playClick();
+              if (onInterpret) {
+                onInterpret();
+              }
+            }}
+            className="
+              w-full flex items-center justify-center gap-2
+              py-2.5 px-4 rounded-full
+              bg-gradient-to-r from-vermilion-500/10 to-amber-500/10
+              border border-vermilion-300/50
+              text-vermilion-600 font-serif text-sm
+              hover:from-vermilion-500/20 hover:to-amber-500/20
+              transition-all duration-300
+              active:scale-[0.98]
+            "
+          >
+            <BookOpen className="w-4 h-4" />
+            AI 解签
           </button>
         </div>
+      )}
 
-        <h2 className="font-display text-2xl md:text-3xl text-center text-ink-800 mb-6">
-          {fortune.fortune}
-        </h2>
+      <div className="mt-4 text-center">
+        <span className="text-ink-400 text-xs inline-flex items-center gap-1">
+          <RotateCcw className="w-3 h-3" />
+          点击卡片翻转查看古人箴言
+        </span>
+      </div>
+    </div>
+  );
 
-        <div className="flex justify-center gap-8 mb-6">
-          <div className="text-center">
-            <div className="text-green-600 font-display text-lg mb-1">宜</div>
-            <div className="text-ink-600 text-sm">{fortune.good}</div>
-          </div>
-          <div className="w-px bg-gold-300" />
-          <div className="text-center">
-            <div className="text-vermilion-500 font-display text-lg mb-1">忌</div>
-            <div className="text-ink-600 text-sm">{fortune.bad}</div>
-          </div>
+  const backContent = (
+    <div className="p-6 md:p-8 h-full flex flex-col justify-center">
+      <div className="text-center">
+        <div className="mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-gold-100 to-amber-100 text-gold-700 font-display text-sm border border-gold-300">
+            古人箴言
+          </span>
         </div>
-
-        <div className="my-6 border-t border-gold-200 border-dashed" />
-
-        <div className="text-center mb-6">
-          <p className="text-ink-700 font-serif text-lg leading-relaxed mb-2">
-            「{fortune.poem}」
+        
+        <div className="my-8">
+          <p className="font-display text-2xl md:text-3xl text-ink-800 leading-relaxed">
+            「{fortune.wisdom}」
           </p>
-          <p className="text-ink-500 text-sm">—— {fortune.poemAuthor}</p>
         </div>
 
         <div className="my-6 border-t border-gold-200 border-dashed" />
 
-        <div className="flex justify-around items-center">
-          <div className="text-center">
-            <div className="text-ink-500 text-sm mb-1">幸运数字</div>
-            <div
-              className="font-display text-3xl"
-              style={{ color: fortune.luckyColorHex }}
-            >
-              {displayNumber}
-            </div>
-          </div>
-          <div className="text-center">
-            <div className="text-ink-500 text-sm mb-1">幸运颜色</div>
-            <div className="flex items-center gap-2">
-              <div
-                className="w-8 h-8 rounded-full border-2 border-white shadow-md"
-                style={{ backgroundColor: fortune.luckyColorHex }}
-              />
-              <span className="text-ink-700">{fortune.luckyColor}</span>
-            </div>
-          </div>
+        <div className="text-ink-500 text-sm mb-4">
+          —— 智慧传承
         </div>
 
-        {onInterpret && (
-          <div className="mt-6 pt-4 border-t border-gold-200 border-dashed">
-            <button
-              onClick={() => {
-                playClick();
-                if (onInterpret) {
-                  onInterpret();
-                }
-              }}
-              className="
-                w-full flex items-center justify-center gap-2
-                py-2.5 px-4 rounded-full
-                bg-gradient-to-r from-vermilion-500/10 to-amber-500/10
-                border border-vermilion-300/50
-                text-vermilion-600 font-serif text-sm
-                hover:from-vermilion-500/20 hover:to-amber-500/20
-                transition-all duration-300
-                active:scale-[0.98]
-              "
-            >
-              <BookOpen className="w-4 h-4" />
-              AI 解签
-            </button>
-          </div>
-        )}
+        <div className="mt-6">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              handleFlip();
+            }}
+            className="
+              inline-flex items-center gap-2
+              py-2 px-4 rounded-full
+              bg-gradient-to-r from-gold-500/10 to-amber-500/10
+              border border-gold-300/50
+              text-gold-700 font-serif text-sm
+              hover:from-gold-500/20 hover:to-amber-500/20
+              transition-all duration-300
+              active:scale-[0.98]
+            "
+          >
+            <RotateCcw className="w-4 h-4" />
+            翻回正面
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div
+      className="card-3d-container w-full max-w-md mx-auto"
+      style={{ height: cardHeight ? `${cardHeight}px` : 'auto' }}
+    >
+      <div
+        className={`
+          card-3d-inner
+          ${isFlipped ? 'flipped' : ''}
+          ${!showContent && showAnimation ? 'opacity-0' : ''}
+          ${showAnimation && showContent ? 'animate-unfurl origin-top' : ''}
+          transition-all duration-500
+        `}
+        style={{
+          transformStyle: 'preserve-3d',
+        }}
+      >
+        <div
+          ref={frontRef}
+          onClick={handleFlip}
+          className={`
+            card-3d-front
+            relative paper-texture gold-border rounded-lg scroll-shadow
+            overflow-hidden card-flip-hint
+            transition-transform duration-300
+          `}
+          style={{
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
+          }}
+        >
+          <div className="absolute top-0 left-0 right-0 h-3 gold-gradient" />
+          <div className="absolute bottom-0 left-0 right-0 h-3 gold-gradient" />
+          {cardContent}
+        </div>
+
+        <div
+          onClick={handleFlip}
+          className={`
+            card-3d-back
+            relative paper-texture gold-border rounded-lg scroll-shadow
+            overflow-hidden card-flip-hint
+            transition-transform duration-300
+          `}
+          style={{
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
+            transform: 'rotateY(180deg)',
+            height: cardHeight ? `${cardHeight}px` : '100%',
+          }}
+        >
+          <div className="absolute top-0 left-0 right-0 h-3 gold-gradient" />
+          <div className="absolute bottom-0 left-0 right-0 h-3 gold-gradient" />
+          {backContent}
+        </div>
       </div>
     </div>
   );

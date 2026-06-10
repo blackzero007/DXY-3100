@@ -14,6 +14,7 @@ export interface Fortune {
   luckyColor: string;
   luckyColorHex: string;
   category: FortuneCategory;
+  wisdom: string;
 }
 
 export interface CompareFortunesResponse {

@@ -10,7 +10,8 @@
     "luckyNumber": 8,
     "luckyColor": "赤金",
     "luckyColorHex": "#D4AF37",
-    "category": "career"
+    "category": "career",
+    "wisdom": "天行健，君子以自强不息"
   },
   {
     "id": 2,
@@ -23,7 +24,8 @@
     "luckyNumber": 6,
     "luckyColor": "桃红",
     "luckyColorHex": "#F5B7B1",
-    "category": "general"
+    "category": "general",
+    "wisdom": "家和万事兴，人和万事顺"
   },
   {
     "id": 3,
@@ -36,7 +38,8 @@
     "luckyNumber": 9,
     "luckyColor": "琥珀",
     "luckyColorHex": "#FFBF00",
-    "category": "career"
+    "category": "career",
+    "wisdom": "君子爱财，取之有道"
   },
   {
     "id": 4,
@@ -49,7 +52,8 @@
     "luckyNumber": 2,
     "luckyColor": "胭脂",
     "luckyColorHex": "#9B2335",
-    "category": "relationship"
+    "category": "relationship",
+    "wisdom": "执子之手，与子偕老"
   },
   {
     "id": 5,
@@ -62,7 +66,8 @@
     "luckyNumber": 7,
     "luckyColor": "藏青",
     "luckyColorHex": "#2E4A62",
-    "category": "career"
+    "category": "career",
+    "wisdom": "欲穷千里目，更上一层楼"
   },
   {
     "id": 6,
@@ -75,7 +80,8 @@
     "luckyNumber": 3,
     "luckyColor": "松绿",
     "luckyColorHex": "#50C878",
-    "category": "general"
+    "category": "general",
+    "wisdom": "身体是革命的本钱"
   },
   {
     "id": 7,
@@ -88,7 +94,8 @@
     "luckyNumber": 5,
     "luckyColor": "月白",
     "luckyColorHex": "#D6ECF0",
-    "category": "general"
+    "category": "general",
+    "wisdom": "多一个朋友多一条路"
   },
   {
     "id": 8,
@@ -101,7 +108,8 @@
     "luckyNumber": 1,
     "luckyColor": "靛蓝",
     "luckyColorHex": "#3F51B5",
-    "category": "career"
+    "category": "career",
+    "wisdom": "学而不思则罔，思而不学则殆"
   },
   {
     "id": 9,
@@ -114,7 +122,8 @@
     "luckyNumber": 18,
     "luckyColor": "天青",
     "luckyColorHex": "#8FD6E1",
-    "category": "general"
+    "category": "general",
+    "wisdom": "顺势而为，事半功倍"
   },
   {
     "id": 10,
@@ -127,7 +136,8 @@
     "luckyNumber": 24,
     "luckyColor": "嫩绿",
     "luckyColorHex": "#90EE90",
-    "category": "general"
+    "category": "general",
+    "wisdom": "塞翁失马，焉知非福"
   },
   {
     "id": 11,
@@ -140,7 +150,8 @@
     "luckyNumber": 12,
     "luckyColor": "藕粉",
     "luckyColorHex": "#E6C1C1",
-    "category": "career"
+    "category": "career",
+    "wisdom": "得人心者得天下"
   },
   {
     "id": 12,
@@ -153,7 +164,8 @@
     "luckyNumber": 33,
     "luckyColor": "青莲",
     "luckyColorHex": "#7FFFD4",
-    "category": "general"
+    "category": "general",
+    "wisdom": "诚以待人，信以立身"
   },
   {
     "id": 13,
@@ -166,7 +178,8 @@
     "luckyNumber": 21,
     "luckyColor": "橘黄",
     "luckyColorHex": "#FFA500",
-    "category": "career"
+    "category": "career",
+    "wisdom": "厚积而薄发"
   },
   {
     "id": 14,
@@ -179,7 +192,8 @@
     "luckyNumber": 15,
     "luckyColor": "米白",
     "luckyColorHex": "#F5F5DC",
-    "category": "relationship"
+    "category": "relationship",
+    "wisdom": "知足常乐，随遇而安"
   },
   {
     "id": 15,
@@ -192,7 +206,8 @@
     "luckyNumber": 27,
     "luckyColor": "银灰",
     "luckyColorHex": "#A9A9A9",
-    "category": "career"
+    "category": "career",
+    "wisdom": "玉不琢不成器"
   },
   {
     "id": 16,
@@ -205,7 +220,8 @@
     "luckyNumber": 36,
     "luckyColor": "曙红",
     "luckyColorHex": "#FFE4E1",
-    "category": "general"
+    "category": "general",
+    "wisdom": "风雨过后见彩虹"
   },
   {
     "id": 17,
@@ -218,7 +234,8 @@
     "luckyNumber": 42,
     "luckyColor": "赭石",
     "luckyColorHex": "#8E4585",
-    "category": "career"
+    "category": "career",
+    "wisdom": "实践是检验真理的唯一标准"
   },
   {
     "id": 18,
@@ -231,7 +248,8 @@
     "luckyNumber": 16,
     "luckyColor": "豆绿",
     "luckyColorHex": "#6B8E23",
-    "category": "general"
+    "category": "general",
+    "wisdom": "知足者常乐，能忍者自安"
   },
   {
     "id": 19,
@@ -244,7 +262,8 @@
     "luckyNumber": 3,
     "luckyColor": "黛蓝",
     "luckyColorHex": "#3A5F8B",
-    "category": "career"
+    "category": "career",
+    "wisdom": "近朱者赤，近墨者黑"
   },
   {
     "id": 20,
@@ -257,7 +276,8 @@
     "luckyNumber": 28,
     "luckyColor": "金黄",
     "luckyColorHex": "#FFD700",
-    "category": "career"
+    "category": "career",
+    "wisdom": "一分耕耘，一分收获"
   },
   {
     "id": 21,
@@ -270,7 +290,8 @@
     "luckyNumber": 45,
     "luckyColor": "素色",
     "luckyColorHex": "#C0C0C0",
-    "category": "general"
+    "category": "general",
+    "wisdom": "淡泊以明志，宁静以致远"
   },
   {
     "id": 22,
@@ -283,7 +304,8 @@
     "luckyNumber": 52,
     "luckyColor": "月灰",
     "luckyColorHex": "#8B8B83",
-    "category": "general"
+    "category": "general",
+    "wisdom": "坚持就是胜利"
   },
   {
     "id": 23,
@@ -296,7 +318,8 @@
     "luckyNumber": 38,
     "luckyColor": "驼色",
     "luckyColorHex": "#C19A6B",
-    "category": "general"
+    "category": "general",
+    "wisdom": "过犹不及，物极必反"
   },
   {
     "id": 24,
@@ -309,7 +332,8 @@
     "luckyNumber": 63,
     "luckyColor": "灰蓝",
     "luckyColorHex": "#6699CC",
-    "category": "general"
+    "category": "general",
+    "wisdom": "福无双至，祸不单行"
   },
   {
     "id": 25,
@@ -322,7 +346,8 @@
     "luckyNumber": 50,
     "luckyColor": "米色",
     "luckyColorHex": "#F5DEB3",
-    "category": "general"
+    "category": "general",
+    "wisdom": "和为贵，善为本"
   },
   {
     "id": 26,
@@ -335,7 +360,8 @@
     "luckyNumber": 34,
     "luckyColor": "墨灰",
     "luckyColorHex": "#5C5C5C",
-    "category": "career"
+    "category": "career",
+    "wisdom": "磨刀不误砍柴工"
   },
   {
     "id": 27,
@@ -348,7 +374,8 @@
     "luckyNumber": 29,
     "luckyColor": "水绿",
     "luckyColorHex": "#A8E6CF",
-    "category": "general"
+    "category": "general",
+    "wisdom": "上善若水，水利万物而不争"
   },
   {
     "id": 28,
@@ -361,7 +388,8 @@
     "luckyNumber": 41,
     "luckyColor": "竹青",
     "luckyColorHex": "#789262",
-    "category": "general"
+    "category": "general",
+    "wisdom": "修身齐家治国平天下"
   },
   {
     "id": 29,
@@ -374,7 +402,8 @@
     "luckyNumber": 55,
     "luckyColor": "茶色",
     "luckyColorHex": "#B5651D",
-    "category": "general"
+    "category": "general",
+    "wisdom": "贪多嚼不烂，欲速则不达"
   },
   {
     "id": 30,
@@ -387,7 +416,8 @@
     "luckyNumber": 17,
     "luckyColor": "云白",
     "luckyColorHex": "#F0F8FF",
-    "category": "general"
+    "category": "general",
+    "wisdom": "命里有时终须有，命里无时莫强求"
   },
   {
     "id": 31,
@@ -400,7 +430,8 @@
     "luckyNumber": 66,
     "luckyColor": "瓦灰",
     "luckyColorHex": "#757575",
-    "category": "general"
+    "category": "general",
+    "wisdom": "真水无香，大音希声"
   },
   {
     "id": 32,
@@ -413,7 +444,8 @@
     "luckyNumber": 11,
     "luckyColor": "冰蓝",
     "luckyColorHex": "#87CEEB",
-    "category": "relationship"
+    "category": "relationship",
+    "wisdom": "君子淡以亲，小人甘以绝"
   },
   {
     "id": 33,
@@ -426,7 +458,8 @@
     "luckyNumber": 77,
     "luckyColor": "月白",
     "luckyColorHex": "#E6E6FA",
-    "category": "general"
+    "category": "general",
+    "wisdom": "静而后能安，安而后能虑"
   },
   {
     "id": 34,
@@ -439,7 +472,8 @@
     "luckyNumber": 37,
     "luckyColor": "晚霞橙",
     "luckyColorHex": "#FF8C00",
-    "category": "general"
+    "category": "general",
+    "wisdom": "上帝为你关上一扇门，必为你打开一扇窗"
   },
   {
     "id": 35,
@@ -452,7 +486,8 @@
     "luckyNumber": 49,
     "luckyColor": "土黄",
     "luckyColorHex": "#C9B37B",
-    "category": "career"
+    "category": "career",
+    "wisdom": "勤能补拙是良训，一分辛苦一分才"
   },
   {
     "id": 36,
@@ -465,7 +500,8 @@
     "luckyNumber": 13,
     "luckyColor": "铅灰",
     "luckyColorHex": "#606060",
-    "category": "general"
+    "category": "general",
+    "wisdom": "未雨绸缪，居安思危"
   },
   {
     "id": 37,
@@ -478,7 +514,8 @@
     "luckyNumber": 58,
     "luckyColor": "深蓝灰",
     "luckyColorHex": "#2C3E50",
-    "category": "career"
+    "category": "career",
+    "wisdom": "学如逆水行舟，不进则退"
   },
   {
     "id": 38,
@@ -491,7 +528,8 @@
     "luckyNumber": 69,
     "luckyColor": "雾灰",
     "luckyColorHex": "#808080",
-    "category": "general"
+    "category": "general",
+    "wisdom": "拨开云雾见青天"
   },
   {
     "id": 39,
@@ -504,7 +542,8 @@
     "luckyNumber": 72,
     "luckyColor": "暗褐",
     "luckyColorHex": "#3D2914",
-    "category": "general"
+    "category": "general",
+    "wisdom": "小不忍则乱大谋"
   },
   {
     "id": 40,
@@ -517,7 +556,8 @@
     "luckyNumber": 81,
     "luckyColor": "土褐",
     "luckyColorHex": "#8B4513",
-    "category": "career"
+    "category": "career",
+    "wisdom": "心急吃不了热豆腐"
   },
   {
     "id": 41,
@@ -530,7 +570,8 @@
     "luckyNumber": 47,
     "luckyColor": "墨色",
     "luckyColorHex": "#1A1A1A",
-    "category": "general"
+    "category": "general",
+    "wisdom": "沉默是金，言多必失"
   },
   {
     "id": 42,
@@ -543,7 +584,8 @@
     "luckyNumber": 53,
     "luckyColor": "深灰",
     "luckyColorHex": "#4A4A4A",
-    "category": "general"
+    "category": "general",
+    "wisdom": "害人之心不可有，防人之心不可无"
   },
   {
     "id": 43,
@@ -556,7 +598,8 @@
     "luckyNumber": 94,
     "luckyColor": "暗金",
     "luckyColorHex": "#B8860B",
-    "category": "general"
+    "category": "general",
+    "wisdom": "留得青山在，不怕没柴烧"
   },
   {
     "id": 44,
@@ -569,7 +612,8 @@
     "luckyNumber": 22,
     "luckyColor": "灰紫",
     "luckyColorHex": "#8B7D8B",
-    "category": "relationship"
+    "category": "relationship",
+    "wisdom": "当断不断，反受其乱"
   },
   {
     "id": 45,
@@ -582,7 +626,8 @@
     "luckyNumber": 65,
     "luckyColor": "病色黄",
     "luckyColorHex": "#BDB76B",
-    "category": "general"
+    "category": "general",
+    "wisdom": "健康是最大的财富"
   },
   {
     "id": 46,
@@ -595,7 +640,8 @@
     "luckyNumber": 7,
     "luckyColor": "桃粉",
     "luckyColorHex": "#FFC0CB",
-    "category": "career"
+    "category": "career",
+    "wisdom": "身教重于言教"
   },
   {
     "id": 47,
@@ -608,7 +654,8 @@
     "luckyNumber": 19,
     "luckyColor": "秋香色",
     "luckyColorHex": "#B6B448",
-    "category": "career"
+    "category": "career",
+    "wisdom": "学无止境，艺不压身"
   },
   {
     "id": 48,
@@ -621,7 +668,8 @@
     "luckyNumber": 1,
     "luckyColor": "朝霞红",
     "luckyColorHex": "#FF6347",
-    "category": "career"
+    "category": "career",
+    "wisdom": "早起的鸟儿有虫吃"
   },
   {
     "id": 49,
@@ -634,7 +682,8 @@
     "luckyNumber": 31,
     "luckyColor": "雪青",
     "luckyColorHex": "#B0A8E0",
-    "category": "general"
+    "category": "general",
+    "wisdom": "金无足赤，人无完人"
   },
   {
     "id": 50,
@@ -647,7 +696,8 @@
     "luckyNumber": 10,
     "luckyColor": "石青",
     "luckyColorHex": "#4682B4",
-    "category": "career"
+    "category": "career",
+    "wisdom": "只要功夫深，铁杵磨成针"
   },
   {
     "id": 51,
@@ -660,7 +710,8 @@
     "luckyNumber": 9,
     "luckyColor": "天蓝色",
     "luckyColorHex": "#1E90FF",
-    "category": "career"
+    "category": "career",
+    "wisdom": "海阔凭鱼跃，天高任鸟飞"
   },
   {
     "id": 52,
@@ -673,7 +724,8 @@
     "luckyNumber": 57,
     "luckyColor": "深青",
     "luckyColorHex": "#003366",
-    "category": "career"
+    "category": "career",
+    "wisdom": "居安思危，思则有备"
   },
   {
     "id": 53,
@@ -686,7 +738,8 @@
     "luckyNumber": 23,
     "luckyColor": "绛红",
     "luckyColorHex": "#8B0000",
-    "category": "general"
+    "category": "general",
+    "wisdom": "知错能改，善莫大焉"
   },
   {
     "id": 54,
@@ -699,7 +752,8 @@
     "luckyNumber": 88,
     "luckyColor": "暗紫",
     "luckyColorHex": "#4B0082",
-    "category": "general"
+    "category": "general",
+    "wisdom": "善有善报，恶有恶报"
   },
   {
     "id": 55,
@@ -712,7 +766,8 @@
     "luckyNumber": 6,
     "luckyColor": "赤红",
     "luckyColorHex": "#DC143C",
-    "category": "career"
+    "category": "career",
+    "wisdom": "志当存高远"
   },
   {
     "id": 56,
@@ -725,6 +780,7 @@
     "luckyNumber": 44,
     "luckyColor": "柔粉",
     "luckyColorHex": "#E8B4B8",
-    "category": "relationship"
+    "category": "relationship",
+    "wisdom": "将心比心，推己及人"
   }
 ]

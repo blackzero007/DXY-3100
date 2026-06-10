@@ -105,3 +105,46 @@ body::before {
   opacity: 0.1;
   font-size: 4rem;
 }
+
+.card-3d-container {
+  perspective: 1000px;
+}
+
+.card-3d-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.card-3d-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-3d-front,
+.card-3d-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  top: 0;
+  left: 0;
+}
+
+.card-3d-back {
+  transform: rotateY(180deg);
+}
+
+.card-flip-hint {
+  cursor: pointer;
+}
+
+.card-flip-hint:hover {
+  transform: scale(1.02);
+}
+
+.card-flip-hint:active {
+  transform: scale(0.98);
+}
