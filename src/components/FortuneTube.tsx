@@ -1,15 +1,38 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import useSoundStore from '../stores/useSoundStore';
 
 interface FortuneTubeProps {
   onDraw: () => void;
   isDrawing: boolean;
   disabled?: boolean;
+  isFirstDrawToday?: boolean;
 }
 
-export default function FortuneTube({ onDraw, isDrawing, disabled }: FortuneTubeProps) {
+interface Particle {
+  id: number;
+  left: number;
+  delay: number;
+  duration: number;
+  size: number;
+  type: 'dot' | 'star';
+}
+
+export default function FortuneTube({ onDraw, isDrawing, disabled, isFirstDrawToday }: FortuneTubeProps) {
   const [isHovered, setIsHovered] = useState(false);
   const { playShake, stopShake, playStickDraw, playClick } = useSoundStore();
+
+  const particles = useMemo<Particle[]>(() => {
+    if (!isFirstDrawToday || !isDrawing) return [];
+    const count = 30;
+    return Array.from({ length: count }, (_, i) => ({
+      id: i,
+      left: Math.random() * 100,
+      delay: Math.random() * 2,
+      duration: 3 + Math.random() * 4,
+      size: 4 + Math.random() * 8,
+      type: Math.random() > 0.7 ? 'star' : 'dot',
+    }));
+  }, [isFirstDrawToday, isDrawing]);
 
   useEffect(() => {
     if (isDrawing) {
@@ -35,7 +58,25 @@ export default function FortuneTube({ onDraw, isDrawing, disabled }: FortuneTube
   };
 
   return (
-    <div className="flex flex-col items-center">
+    <div className="flex flex-col items-center relative">
+      {isFirstDrawToday && isDrawing && (
+        <div className="gold-particles-container">
+          {particles.map((p) => (
+            <div
+              key={p.id}
+              className={`gold-particle ${p.type === 'star' ? 'star' : ''}`}
+              style={{
+                left: `${p.left}%`,
+                width: `${p.size}px`,
+                height: `${p.size}px`,
+                animationDelay: `${p.delay}s`,
+                animationDuration: `${p.duration}s`,
+              }}
+            />
+          ))}
+        </div>
+      )}
+
       <div
         onClick={handleClick}
         onMouseEnter={() => setIsHovered(true)}
@@ -48,6 +89,13 @@ export default function FortuneTube({ onDraw, isDrawing, disabled }: FortuneTube
           ${disabled ? 'opacity-60 cursor-not-allowed' : ''}
         `}
       >
+        {isFirstDrawToday && (
+          <div className="first-draw-badge">
+            <div className="first-draw-glow" />
+            <span className="first-draw-text relative z-10">今日首签</span>
+          </div>
+        )}
+
         <div className="relative w-48 h-64 md:w-56 md:h-72">
           <div
             className="absolute inset-0 rounded-t-3xl rounded-b-[60%] overflow-hidden"

@@ -17,6 +17,7 @@ interface FortuneState {
   isTodayFortuneLoaded: boolean;
   unreadFavoriteCount: number;
   showStatsNewTip: boolean;
+  isFirstDrawToday: boolean;
 
   drawFortune: () => Promise<void>;
   compareFortunesDraw: () => Promise<void>;
@@ -35,6 +36,8 @@ interface FortuneState {
   clearUnreadFavorites: () => void;
   markStatsVisited: () => void;
   checkStatsNewTip: () => void;
+  checkIsFirstDrawToday: () => void;
+  checkIsFirstDrawTodayInternal: () => boolean;
 }
 
 const FAVORITES_KEY = 'fortune_favorites';
@@ -42,6 +45,7 @@ const TODAY_DRAWN_KEY = 'fortune_today_drawn';
 const DRAW_HISTORY_KEY = 'fortune_draw_history';
 const UNREAD_FAVORITES_KEY = 'fortune_unread_favorites';
 const LAST_STATS_VISIT_KEY = 'fortune_last_stats_visit';
+const FIRST_DRAW_KEY = 'fortune_first_draw';
 
 function getTodayString(): string {
   return getLocalDateString();
@@ -62,6 +66,7 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
   isTodayFortuneLoaded: false,
   unreadFavoriteCount: 0,
   showStatsNewTip: false,
+  isFirstDrawToday: false,
 
   drawFortune: async () => {
     set({ isDrawing: true });
@@ -73,14 +78,19 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
       const result = await response.json();
       if (result.success) {
         const now = new Date().toISOString();
+        const wasFirstDraw = get().checkIsFirstDrawTodayInternal();
         set({
           currentFortune: result.data,
           isDrawing: false,
           todayDrawn: true,
           todayDrawTime: now,
           isTodayFortuneLoaded: true,
+          isFirstDrawToday: wasFirstDraw,
         });
         localStorage.setItem(TODAY_DRAWN_KEY, getTodayString());
+        if (wasFirstDraw) {
+          localStorage.setItem(FIRST_DRAW_KEY, getTodayString());
+        }
         get().addDrawHistory(result.data, now);
       } else {
         set({ isDrawing: false });
@@ -293,6 +303,27 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
       }
     } catch (error) {
       console.error('Failed to check stats new tip:', error);
+    }
+  },
+
+  checkIsFirstDrawTodayInternal: (): boolean => {
+    try {
+      const firstDrawDate = localStorage.getItem(FIRST_DRAW_KEY);
+      const today = getTodayString();
+      return firstDrawDate !== today;
+    } catch {
+      return true;
+    }
+  },
+
+  checkIsFirstDrawToday: () => {
+    try {
+      const firstDrawDate = localStorage.getItem(FIRST_DRAW_KEY);
+      const today = getTodayString();
+      const isFirst = firstDrawDate !== today;
+      set({ isFirstDrawToday: isFirst });
+    } catch (error) {
+      console.error('Failed to check first draw:', error);
     }
   },
 }));

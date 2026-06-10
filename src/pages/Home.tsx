@@ -14,7 +14,7 @@ import type { DrawHistoryItem } from '../../shared/types';
 
 export default function Home() {
   const navigate = useNavigate();
-  const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites, loadDrawHistory, loadTodayFortuneFromHistory, todayDrawTime, isTodayFortuneLoaded, todayDrawn } = useFortuneStore();
+  const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites, loadDrawHistory, loadTodayFortuneFromHistory, todayDrawTime, isTodayFortuneLoaded, isFirstDrawToday, checkIsFirstDrawToday } = useFortuneStore();
   const { playFortuneResult, playClick } = useSoundStore();
   const [showCard, setShowCard] = useState(false);
   const [showPoster, setShowPoster] = useState(false);
@@ -30,6 +30,7 @@ export default function Home() {
   useEffect(() => {
     loadFavorites();
     loadDrawHistory();
+    checkIsFirstDrawToday();
 
     const state = useFortuneStore.getState();
     if (state.todayDrawn && state.drawHistory.length > 0) {
@@ -37,7 +38,7 @@ export default function Home() {
     } else {
       useFortuneStore.setState({ isTodayFortuneLoaded: true });
     }
-  }, [loadFavorites, loadDrawHistory, loadTodayFortuneFromHistory]);
+  }, [loadFavorites, loadDrawHistory, loadTodayFortuneFromHistory, checkIsFirstDrawToday]);
 
   useEffect(() => {
     if (currentFortune && !isDrawing && isNewlyDrawn) {
@@ -155,6 +156,7 @@ export default function Home() {
             onDraw={handleDraw}
             isDrawing={isDrawing}
             disabled={false}
+            isFirstDrawToday={isFirstDrawToday}
           />
           <div className="mt-8 text-center">
             <button
