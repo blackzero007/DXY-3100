@@ -55,6 +55,17 @@ export interface StatsHistoryResponse {
   dailyStats: DailyStatsItem[];
 }
 
+export interface HotFortuneItem {
+  rank: number;
+  fortune: Fortune;
+  drawCount: number;
+}
+
+export interface HotFortunesResponse {
+  list: HotFortuneItem[];
+  date: string;
+}
+
 export interface Wish {
   id: string;
   content: string;

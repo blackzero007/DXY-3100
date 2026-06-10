@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import useFortuneStore from '../stores/useFortuneStore';
-import { Users, TrendingUp, RefreshCw } from 'lucide-react';
-import type { DistributionItem, DailyStatsItem } from '../../shared/types';
+import { Users, TrendingUp, RefreshCw, Trophy, Medal } from 'lucide-react';
+import type { DistributionItem, DailyStatsItem, HotFortuneItem } from '../../shared/types';
 
 const levelColors: Record<string, { fill: string; text: string; bg: string }> = {
   '上上签': { fill: '#F59E0B', text: 'text-amber-600', bg: 'bg-amber-100' },
@@ -202,15 +202,146 @@ function LineChart({ data }: { data: DailyStatsItem[] }) {
   );
 }
 
+const rankStyles: Record<number, { bg: string; border: string; iconBg: string; iconColor: string; rankBadge: string }> = {
+  1: {
+    bg: 'bg-gradient-to-br from-amber-50 to-yellow-50',
+    border: 'border-amber-300',
+    iconBg: 'bg-gradient-to-br from-amber-400 to-yellow-500',
+    iconColor: 'text-white',
+    rankBadge: 'bg-amber-500 text-white',
+  },
+  2: {
+    bg: 'bg-gradient-to-br from-slate-50 to-gray-100',
+    border: 'border-slate-300',
+    iconBg: 'bg-gradient-to-br from-slate-400 to-gray-500',
+    iconColor: 'text-white',
+    rankBadge: 'bg-slate-500 text-white',
+  },
+  3: {
+    bg: 'bg-gradient-to-br from-orange-50 to-amber-50',
+    border: 'border-orange-300',
+    iconBg: 'bg-gradient-to-br from-orange-400 to-amber-600',
+    iconColor: 'text-white',
+    rankBadge: 'bg-orange-500 text-white',
+  },
+};
+
+function HotFortuneRank({ item }: { item: HotFortuneItem }) {
+  const isTop3 = item.rank <= 3;
+  const style = rankStyles[item.rank] || {
+    bg: 'bg-white',
+    border: 'border-gray-200',
+    iconBg: 'bg-gray-200',
+    iconColor: 'text-gray-600',
+    rankBadge: 'bg-gray-400 text-white',
+  };
+  const colors = levelColors[item.fortune.level] || levelColors['中签'];
+
+  if (isTop3) {
+    return (
+      <div
+        className={`relative p-4 rounded-lg border-2 ${style.bg} ${style.border} animate-slide-up`}
+        style={{ animationDelay: `${(item.rank - 1) * 0.1}s`, opacity: 0 }}
+      >
+        <div className="flex items-start gap-3">
+          <div className={`w-12 h-12 rounded-full ${style.iconBg} flex items-center justify-center shadow-md flex-shrink-0`}>
+            {item.rank === 1 ? (
+              <Trophy className={`w-6 h-6 ${style.iconColor}`} />
+            ) : (
+              <Medal className={`w-6 h-6 ${style.iconColor}`} />
+            )}
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <span className={`px-2 py-0.5 rounded-full text-xs font-display ${style.rankBadge}`}>
+                No.{item.rank}
+              </span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-xs font-display ${colors.bg} ${colors.text}`}
+              >
+                {item.fortune.level}
+              </span>
+            </div>
+            <h3 className="font-display text-lg text-ink-800 truncate">
+              {item.fortune.fortune}
+            </h3>
+            <p className="text-xs text-ink-500 mt-1 line-clamp-1">
+              {item.fortune.poem}
+            </p>
+          </div>
+        </div>
+        <div className="mt-3 pt-3 border-t border-black/5 flex items-center justify-between">
+          <span className="text-xs text-ink-500">今日被抽中</span>
+          <span className="font-display text-xl text-vermilion-600">
+            {item.drawCount.toLocaleString()}
+            <span className="text-sm text-ink-500 ml-1">次</span>
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`relative p-3 rounded-lg border ${style.bg} ${style.border} flex items-center gap-3 animate-slide-up`}
+      style={{ animationDelay: `${(item.rank - 1) * 0.1}s`, opacity: 0 }}
+    >
+      <div className={`w-8 h-8 rounded-full ${style.rankBadge} flex items-center justify-center flex-shrink-0 font-display text-sm`}>
+        {item.rank}
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2">
+          <span
+            className={`px-1.5 py-0.5 rounded text-xs ${colors.bg} ${colors.text}`}
+          >
+            {item.fortune.level}
+          </span>
+          <span className="font-display text-ink-800 truncate">
+            {item.fortune.fortune}
+          </span>
+        </div>
+      </div>
+      <div className="text-right flex-shrink-0">
+        <span className="font-display text-vermilion-600">
+          {item.drawCount.toLocaleString()}
+        </span>
+        <span className="text-xs text-ink-500 ml-0.5">次</span>
+      </div>
+    </div>
+  );
+}
+
+function HotFortunesBoard({ list }: { list: HotFortuneItem[] }) {
+  if (!list || list.length === 0) return null;
+
+  const top3 = list.filter(item => item.rank <= 3);
+  const rest = list.filter(item => item.rank > 3);
+
+  return (
+    <div className="space-y-3">
+      {top3.map(item => (
+        <HotFortuneRank key={item.fortune.id} item={item} />
+      ))}
+      {rest.length > 0 && (
+        <div className="space-y-2 mt-4 pt-4 border-t border-gold-200">
+          {rest.map(item => (
+            <HotFortuneRank key={item.fortune.id} item={item} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Stats() {
-  const { stats, statsHistory, fetchStats, fetchStatsHistory, markStatsVisited } = useFortuneStore();
+  const { stats, statsHistory, hotFortunes, fetchStats, fetchStatsHistory, fetchHotFortunes, markStatsVisited } = useFortuneStore();
   const [isLoading, setIsLoading] = useState(true);
 
   const loadStats = useCallback(async () => {
     setIsLoading(true);
-    await Promise.all([fetchStats(), fetchStatsHistory()]);
+    await Promise.all([fetchStats(), fetchStatsHistory(), fetchHotFortunes()]);
     setIsLoading(false);
-  }, [fetchStats, fetchStatsHistory]);
+  }, [fetchStats, fetchStatsHistory, fetchHotFortunes]);
 
   useEffect(() => {
     loadStats();
@@ -299,6 +430,21 @@ export default function Stats() {
                   每日抽签总人数变化
                 </p>
                 <LineChart data={statsHistory.dailyStats} />
+              </div>
+            )}
+
+            {hotFortunes && hotFortunes.list.length > 0 && (
+              <div className="paper-texture gold-border rounded-lg p-6">
+                <div className="flex items-center justify-center gap-2 mb-2">
+                  <Trophy className="w-5 h-5 text-amber-500" />
+                  <h2 className="font-display text-xl text-center text-ink-800">
+                    热门签文 Top 5
+                  </h2>
+                </div>
+                <p className="text-center text-ink-500 text-sm mb-6">
+                  今日被抽中次数最多的签文
+                </p>
+                <HotFortunesBoard list={hotFortunes.list} />
               </div>
             )}
 

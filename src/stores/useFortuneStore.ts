@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { Fortune, Favorite, StatsResponse, StatsHistoryResponse, DrawHistoryItem, CompareFortunesResponse } from '../../shared/types';
+import type { Fortune, Favorite, StatsResponse, StatsHistoryResponse, DrawHistoryItem, CompareFortunesResponse, HotFortunesResponse } from '../../shared/types';
 import { getLocalDateString } from '../lib/utils';
 
 interface FortuneState {
@@ -10,6 +10,7 @@ interface FortuneState {
   drawHistory: DrawHistoryItem[];
   stats: StatsResponse | null;
   statsHistory: StatsHistoryResponse | null;
+  hotFortunes: HotFortunesResponse | null;
   isDrawing: boolean;
   isComparing: boolean;
   todayDrawn: boolean;
@@ -25,6 +26,7 @@ interface FortuneState {
   clearCompareError: () => void;
   fetchStats: () => Promise<void>;
   fetchStatsHistory: () => Promise<void>;
+  fetchHotFortunes: () => Promise<void>;
   addFavorite: (fortune: Fortune) => void;
   removeFavorite: (id: string) => void;
   removeFavorites: (ids: string[]) => void;
@@ -60,6 +62,7 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
   drawHistory: [],
   stats: null,
   statsHistory: null,
+  hotFortunes: null,
   isDrawing: false,
   isComparing: false,
   todayDrawn: false,
@@ -176,6 +179,18 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
       }
     } catch (error) {
       console.error('Failed to fetch stats history:', error);
+    }
+  },
+
+  fetchHotFortunes: async () => {
+    try {
+      const response = await fetch('/api/fortune/stats/hot');
+      const result = await response.json();
+      if (result.success) {
+        set({ hotFortunes: result.data });
+      }
+    } catch (error) {
+      console.error('Failed to fetch hot fortunes:', error);
     }
   },
 

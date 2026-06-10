@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import type { Fortune, FortuneLevel, StatsResponse, StatsHistoryResponse, DailyStatsItem, FortuneCategory, CompareFortunesResponse } from '../../shared/types.js';
+import type { Fortune, FortuneLevel, StatsResponse, StatsHistoryResponse, DailyStatsItem, FortuneCategory, CompareFortunesResponse, HotFortunesResponse, HotFortuneItem } from '../../shared/types.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,6 +13,7 @@ let dailyStats: {
   date: string;
   totalDraws: number;
   distribution: Record<string, number>;
+  fortuneDrawCounts: Record<number, number>;
 } = {
   date: getTodayString(),
   totalDraws: 0,
@@ -22,6 +23,7 @@ let dailyStats: {
     '中签': 0,
     '下签': 0,
   },
+  fortuneDrawCounts: {},
 };
 
 let historyStats: DailyStatsItem[] = [];
@@ -56,6 +58,7 @@ function checkAndResetDaily() {
         '中签': 0,
         '下签': 0,
       },
+      fortuneDrawCounts: {},
     };
   }
 }
@@ -124,8 +127,8 @@ function compareFortunes(): CompareFortunesResponse {
   const careerFortune = getRandomFortuneByCategory('career');
   const relationshipFortune = getRandomFortuneByCategory('relationship');
   
-  recordDraw(careerFortune.level as FortuneLevel);
-  recordDraw(relationshipFortune.level as FortuneLevel);
+  recordDraw(careerFortune.level as FortuneLevel, careerFortune.id);
+  recordDraw(relationshipFortune.level as FortuneLevel, relationshipFortune.id);
   
   return {
     career: careerFortune,
@@ -133,11 +136,14 @@ function compareFortunes(): CompareFortunesResponse {
   };
 }
 
-function recordDraw(level: FortuneLevel) {
+function recordDraw(level: FortuneLevel, fortuneId?: number) {
   checkAndResetDaily();
   dailyStats.totalDraws++;
   if (dailyStats.distribution[level] !== undefined) {
     dailyStats.distribution[level]++;
+  }
+  if (fortuneId !== undefined) {
+    dailyStats.fortuneDrawCounts[fortuneId] = (dailyStats.fortuneDrawCounts[fortuneId] || 0) + 1;
   }
 }
 
@@ -176,6 +182,16 @@ function simulateInitialStats() {
   levels.forEach((level) => {
     dailyStats.distribution[level] = Math.floor((weights[level] / totalWeight) * baseDraws);
   });
+
+  dailyStats.fortuneDrawCounts = {};
+  const shuffled = [...fortunes].sort(() => Math.random() - 0.5);
+  const topCount = Math.min(20, shuffled.length);
+  let remaining = baseDraws;
+  for (let i = 0; i < topCount; i++) {
+    const share = i < topCount - 1 ? Math.floor(remaining * (Math.random() * 0.3 + 0.05)) : remaining;
+    dailyStats.fortuneDrawCounts[shuffled[i].id] = share;
+    remaining -= share;
+  }
   
   historyStats = [];
   for (let i = 6; i >= 1; i--) {
@@ -187,6 +203,29 @@ function simulateInitialStats() {
       totalDraws: Math.max(50, historicalDraws),
     });
   }
+}
+
+function getHotFortunes(limit: number = 5): HotFortunesResponse {
+  checkAndResetDaily();
+
+  const entries = Object.entries(dailyStats.fortuneDrawCounts)
+    .map(([idStr, count]) => ({ id: parseInt(idStr, 10), count }))
+    .sort((a, b) => b.count - a.count)
+    .slice(0, limit);
+
+  const list: HotFortuneItem[] = entries.map((entry, index) => {
+    const fortune = fortunes.find(f => f.id === entry.id);
+    return {
+      rank: index + 1,
+      fortune: fortune!,
+      drawCount: entry.count,
+    };
+  }).filter(item => item.fortune);
+
+  return {
+    list,
+    date: dailyStats.date,
+  };
 }
 
 simulateInitialStats();
@@ -236,6 +275,7 @@ export {
   recordDraw,
   getStats,
   getStatsHistory,
+  getHotFortunes,
   getAllFortunes,
   getFortuneById,
   searchFortunes,
