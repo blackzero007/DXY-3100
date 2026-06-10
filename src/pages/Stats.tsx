@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import useFortuneStore from '../stores/useFortuneStore';
 import { Users, TrendingUp, RefreshCw } from 'lucide-react';
 import type { DistributionItem, DailyStatsItem } from '../../shared/types';
@@ -206,11 +206,11 @@ export default function Stats() {
   const { stats, statsHistory, fetchStats, fetchStatsHistory, markStatsVisited } = useFortuneStore();
   const [isLoading, setIsLoading] = useState(true);
 
-  const loadStats = async () => {
+  const loadStats = useCallback(async () => {
     setIsLoading(true);
     await Promise.all([fetchStats(), fetchStatsHistory()]);
     setIsLoading(false);
-  };
+  }, [fetchStats, fetchStatsHistory]);
 
   useEffect(() => {
     loadStats();
