@@ -69,7 +69,8 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
   isFirstDrawToday: false,
 
   drawFortune: async () => {
-    set({ isDrawing: true });
+    const wasFirstDraw = get().checkIsFirstDrawTodayInternal();
+    set({ isDrawing: true, isFirstDrawToday: wasFirstDraw });
     try {
       const response = await fetch('/api/fortune/draw');
       if (!response.ok) {
@@ -78,14 +79,12 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
       const result = await response.json();
       if (result.success) {
         const now = new Date().toISOString();
-        const wasFirstDraw = get().checkIsFirstDrawTodayInternal();
         set({
           currentFortune: result.data,
           isDrawing: false,
           todayDrawn: true,
           todayDrawTime: now,
           isTodayFortuneLoaded: true,
-          isFirstDrawToday: wasFirstDraw,
         });
         localStorage.setItem(TODAY_DRAWN_KEY, getTodayString());
         if (wasFirstDraw) {
