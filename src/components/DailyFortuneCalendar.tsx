@@ -110,7 +110,7 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
               active:scale-95
               ${colors.bg} ${colors.text}
               shadow-md hover:shadow-lg ${colors.glow}
-              ring-2 ${colors.ring} ring-offset-2 ring-offset-paper-50
+              ring-2 ${colors.ring} ring-offset-2 ring-offset-paper-50 dark:ring-offset-paper-700
               ${isToday ? 'ring-vermilion-500 ring-offset-2' : ''}
             `}
             style={{ opacity: 0.5 + (intensity / 200) }}
@@ -133,8 +133,8 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
               flex items-center justify-center
               font-serif text-sm
               transition-all duration-300
-              ${isFuture ? 'text-ink-200 cursor-default' : 'text-ink-500 hover:bg-paper-100 hover:text-ink-700 cursor-pointer'}
-              ${isToday ? 'bg-vermilion-50 text-vermilion-600 font-bold ring-2 ring-vermilion-300' : ''}
+              ${isFuture ? 'text-ink-200 dark:text-ink-600 cursor-default' : 'text-ink-500 dark:text-ink-300 hover:bg-paper-100 dark:hover:bg-paper-600 hover:text-ink-700 dark:hover:text-ink-950 cursor-pointer'}
+              ${isToday ? 'bg-vermilion-50 dark:bg-vermilion-900/30 text-vermilion-600 dark:text-vermilion-400 font-bold ring-2 ring-vermilion-300 dark:ring-vermilion-700' : ''}
             `}
           >
             {day}
@@ -164,7 +164,7 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
               onClick={handlePrevMonth}
               className="
                 p-2 rounded-full
-                text-ink-500 hover:text-vermilion-600 hover:bg-paper-100
+                text-ink-500 dark:text-ink-300 hover:text-vermilion-600 dark:hover:text-gold-400 hover:bg-paper-100 dark:hover:bg-paper-600
                 transition-all duration-300
                 active:scale-95
               "
@@ -176,7 +176,7 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
               <h3 className="font-display text-2xl text-vermilion-600">
                 {formatMonth()}
               </h3>
-              <p className="text-xs text-ink-400 mt-0.5">
+              <p className="text-xs text-ink-400 dark:text-ink-400 mt-0.5">
                 本月已抽 {monthStats.total} 签
               </p>
             </div>
@@ -185,7 +185,7 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
               onClick={handleNextMonth}
               className="
                 p-2 rounded-full
-                text-ink-500 hover:text-vermilion-600 hover:bg-paper-100
+                text-ink-500 dark:text-ink-300 hover:text-vermilion-600 dark:hover:text-gold-400 hover:bg-paper-100 dark:hover:bg-paper-600
                 transition-all duration-300
                 active:scale-95
               "
@@ -200,7 +200,7 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
                 key={day}
                 className={`
                   text-center py-2 text-sm font-serif
-                  ${index === 0 || index === 6 ? 'text-vermilion-400' : 'text-ink-400'}
+                  ${index === 0 || index === 6 ? 'text-vermilion-400 dark:text-vermilion-500' : 'text-ink-400 dark:text-ink-400'}
                 `}
               >
                 {day}
@@ -212,7 +212,7 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
             {renderCalendarDays()}
           </div>
 
-          <div className="mt-5 pt-4 border-t border-gold-200 border-dashed">
+          <div className="mt-5 pt-4 border-t border-gold-200 dark:border-gold-800 border-dashed">
             <p className="text-xs text-ink-400 text-center mb-3">运势等级</p>
             <div className="flex justify-center gap-4">
               {(['上上签', '上签', '中签', '下签'] as FortuneLevel[]).map((level) => {
@@ -220,7 +220,7 @@ export default function DailyFortuneCalendar({ drawHistory, onSelectDate }: Dail
                 return (
                   <div key={level} className="flex items-center gap-1.5">
                     <div className={`w-3 h-3 rounded-full ${colors.bg} shadow-sm`} />
-                    <span className="text-xs text-ink-500">{level}</span>
+                    <span className="text-xs text-ink-500 dark:text-ink-300">{level}</span>
                   </div>
                 );
               })}

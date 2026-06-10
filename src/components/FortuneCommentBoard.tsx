@@ -112,13 +112,13 @@ export default function FortuneCommentBoard({ fortune }: FortuneCommentBoardProp
   return (
     <div className="mt-6 w-full max-w-md mx-auto animate-fade-in">
       <div className="paper-texture rounded-xl border border-gold-200 shadow-sm overflow-hidden">
-        <div className="px-5 py-4 bg-gradient-to-r from-gold-50 to-amber-50 border-b border-gold-200">
+        <div className="px-5 py-4 bg-gradient-to-r from-gold-50 to-amber-50 dark:from-gold-900/30 dark:to-amber-900/30 border-b border-gold-200 dark:border-gold-800">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <MessageCircle className="w-5 h-5 text-vermilion-500" />
-              <h3 className="font-display text-lg text-ink-800">签文留言板</h3>
+              <h3 className="font-display text-lg text-ink-800 dark:text-ink-950">签文留言板</h3>
             </div>
-            <span className="text-ink-500 text-sm font-serif">
+            <span className="text-ink-500 dark:text-ink-300 text-sm font-serif">
               共 <span className="text-vermilion-600 font-bold">{totalCount}</span> 条感言
             </span>
           </div>
@@ -137,11 +137,11 @@ export default function FortuneCommentBoard({ fortune }: FortuneCommentBoardProp
                   maxLength={12}
                   className="
                     w-full pl-9 pr-3 py-2
-                    bg-white/80
-                    border border-gold-200 rounded-lg
-                    text-ink-700 text-sm font-serif
-                    placeholder:text-ink-300
-                    focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-100
+                    bg-white/80 dark:bg-paper-600/80
+                    border border-gold-200 dark:border-gold-700 rounded-lg
+                    text-ink-700 dark:text-ink-950 text-sm font-serif
+                    placeholder:text-ink-300 dark:placeholder:text-ink-400
+                    focus:outline-none focus:border-gold-400 dark:focus:border-gold-500 focus:ring-2 focus:ring-gold-100 dark:focus:ring-gold-900
                     transition-all duration-200
                   "
                 />
@@ -152,9 +152,9 @@ export default function FortuneCommentBoard({ fortune }: FortuneCommentBoardProp
                   onClick={() => { playClick(); setShowEmojiPicker(!showEmojiPicker); }}
                   className="
                     h-full px-3 py-2
-                    bg-white/80
+                    bg-white/80 dark:bg-paper-600/80
                     border border-gold-200 rounded-lg
-                    hover:bg-gold-50 hover:border-gold-300
+                    hover:bg-gold-50 dark:hover:bg-gold-900/30 hover:border-gold-300
                     transition-all duration-200
                     flex items-center gap-1.5
                   "
@@ -165,7 +165,7 @@ export default function FortuneCommentBoard({ fortune }: FortuneCommentBoardProp
                 {showEmojiPicker && (
                   <div className="
                     absolute bottom-full right-0 mb-2
-                    bg-white border border-gold-200 rounded-xl
+                    bg-white dark:bg-paper-700 border border-gold-200 rounded-xl
                     shadow-lg p-2 z-10
                     animate-slide-up
                   " style={{ width: '180px' }}>
@@ -183,7 +183,7 @@ export default function FortuneCommentBoard({ fortune }: FortuneCommentBoardProp
                             w-10 h-10 flex items-center justify-center
                             text-xl rounded-lg
                             transition-all duration-200
-                            hover:bg-gold-50
+                            hover:bg-gold-50 dark:hover:bg-gold-900/30
                             ${selectedEmoji === emoji ? 'bg-gold-100 ring-2 ring-gold-400' : ''}
                           `}
                         >
@@ -204,11 +204,11 @@ export default function FortuneCommentBoard({ fortune }: FortuneCommentBoardProp
               rows={3}
               className="
                 w-full px-3 py-2.5
-                bg-white/80
-                border border-gold-200 rounded-lg
-                text-ink-700 text-sm font-serif
-                placeholder:text-ink-300
-                focus:outline-none focus:border-gold-400 focus:ring-2 focus:ring-gold-100
+                bg-white/80 dark:bg-paper-600/80
+                border border-gold-200 dark:border-gold-700 rounded-lg
+                text-ink-700 dark:text-ink-950 text-sm font-serif
+                placeholder:text-ink-300 dark:placeholder:text-ink-400
+                focus:outline-none focus:border-gold-400 dark:focus:border-gold-500 focus:ring-2 focus:ring-gold-100 dark:focus:ring-gold-900
                 transition-all duration-200
                 resize-none
               "
@@ -254,7 +254,7 @@ export default function FortuneCommentBoard({ fortune }: FortuneCommentBoardProp
             </button>
           </div>
 
-          <div className="border-t border-gold-200 border-dashed pt-4">
+          <div className="border-t border-gold-200 dark:border-gold-800 border-dashed pt-4">
             {loading ? (
               <div className="text-center py-8">
                 <div className="animate-spin w-6 h-6 border-2 border-gold-300 border-t-vermilion-500 rounded-full mx-auto mb-3" />
@@ -273,8 +273,8 @@ export default function FortuneCommentBoard({ fortune }: FortuneCommentBoardProp
                     key={comment.id}
                     className="
                       p-3 rounded-lg
-                      bg-gradient-to-br from-white/60 to-gold-50/40
-                      border border-gold-100
+                      bg-gradient-to-br from-white/60 to-gold-50/40 dark:from-paper-600/60 dark:to-gold-900/20
+                      border border-gold-100 dark:border-gold-800/50
                       animate-fade-in
                     "
                     style={{ animationDelay: `${index * 0.03}s` }}
@@ -282,8 +282,8 @@ export default function FortuneCommentBoard({ fortune }: FortuneCommentBoardProp
                     <div className="flex items-start gap-3">
                       <div className="
                         w-9 h-9 rounded-full flex items-center justify-center
-                        bg-gradient-to-br from-gold-100 to-amber-100
-                        border border-gold-200
+                        bg-gradient-to-br from-gold-100 to-amber-100 dark:from-gold-900/50 dark:to-amber-900/50
+                        border border-gold-200 dark:border-gold-700
                         flex-shrink-0
                         text-lg
                       ">
@@ -294,12 +294,12 @@ export default function FortuneCommentBoard({ fortune }: FortuneCommentBoardProp
                           <span className="font-display text-sm text-ink-700 truncate">
                             {comment.nickname}
                           </span>
-                          <span className="flex items-center gap-1 text-ink-400 text-xs flex-shrink-0 ml-2">
+                          <span className="flex items-center gap-1 text-ink-400 dark:text-ink-400 text-xs flex-shrink-0 ml-2">
                             <Clock className="w-3 h-3" />
                             {formatTime(comment.createdAt)}
                           </span>
                         </div>
-                        <p className="text-ink-600 text-sm font-serif leading-relaxed break-words">
+                        <p className="text-ink-600 dark:text-ink-300 text-sm font-serif leading-relaxed break-words">
                           {comment.content}
                         </p>
                       </div>

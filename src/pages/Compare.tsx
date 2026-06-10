@@ -114,6 +114,7 @@ export default function Compare() {
             className="
               p-2 rounded-full bg-white/60 backdrop-blur-sm
               text-ink-500 hover:text-vermilion-500 hover:bg-white/80
+              dark:bg-paper-600/60 dark:text-ink-300 dark:hover:text-gold-400 dark:hover:bg-paper-500/80
               transition-all duration-300
               shadow-sm hover:shadow
             "
@@ -121,13 +122,13 @@ export default function Compare() {
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="font-display text-4xl md:text-5xl text-vermilion-600 flex items-center gap-3">
+          <h1 className="font-display text-4xl md:text-5xl text-vermilion-600 dark:text-vermilion-400 flex items-center gap-3">
             <Scale className="w-10 h-10" />
             签文对比
           </h1>
           <div className="w-9" />
         </div>
-        <p className="text-ink-500 font-serif text-center">
+        <p className="text-ink-500 dark:text-ink-300 font-serif text-center">
           同时抽取事业签与感情签，直观对比运势差异
         </p>
       </div>
@@ -136,21 +137,21 @@ export default function Compare() {
         <div className="flex-1 flex flex-col items-center justify-center animate-fade-in">
           {compareError && (
             <div className="w-full max-w-md mb-6 animate-fade-in">
-              <div className="bg-red-50 border border-red-200 rounded-xl p-4 shadow-sm">
+              <div className="bg-red-50 border border-red-200 dark:bg-red-900/30 dark:border-red-800 rounded-xl p-4 shadow-sm">
                 <div className="flex items-start gap-3">
                   <div className="flex-shrink-0 mt-0.5">
                     <AlertTriangle className="w-5 h-5 text-red-500" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-serif text-red-800 font-medium mb-1">抽取失败</h3>
-                    <p className="text-red-600 text-sm">{compareError}</p>
+                    <h3 className="font-serif text-red-800 dark:text-red-300 font-medium mb-1">抽取失败</h3>
+                    <p className="text-red-600 dark:text-red-400 text-sm">{compareError}</p>
                   </div>
                   <button
                     onClick={clearCompareError}
-                    className="flex-shrink-0 p-1 rounded-full hover:bg-red-100 transition-colors"
+                    className="flex-shrink-0 p-1 rounded-full hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors"
                     title="关闭提示"
                   >
-                    <X className="w-4 h-4 text-red-400" />
+                    <X className="w-4 h-4 text-red-400 dark:text-red-500" />
                   </button>
                 </div>
               </div>
@@ -161,22 +162,22 @@ export default function Compare() {
             <div className="text-center mb-8">
               <div className="flex justify-center gap-8 mb-6">
                 <div className="text-center">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900/40 dark:to-blue-800/40 flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <Briefcase className="w-10 h-10 text-blue-600" />
                   </div>
-                  <p className="font-serif text-ink-700">事业运势</p>
+                  <p className="font-serif text-ink-700 dark:text-ink-300">事业运势</p>
                 </div>
                 <div className="flex items-center">
                   <Sparkles className="w-8 h-8 text-gold-500 animate-pulse" />
                 </div>
                 <div className="text-center">
-                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mx-auto mb-3 shadow-lg">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-pink-100 to-pink-200 dark:from-pink-900/40 dark:to-pink-800/40 flex items-center justify-center mx-auto mb-3 shadow-lg">
                     <Heart className="w-10 h-10 text-pink-600" />
                   </div>
-                  <p className="font-serif text-ink-700">感情运势</p>
+                  <p className="font-serif text-ink-700 dark:text-ink-300">感情运势</p>
                 </div>
               </div>
-              <p className="text-ink-500 font-serif max-w-md mx-auto">
+              <p className="text-ink-500 dark:text-ink-300 font-serif max-w-md mx-auto">
                 心诚则灵，点击下方按钮同时抽取两支签文，
                 <br />
                 对比今日事业与感情的运势差异
@@ -187,7 +188,7 @@ export default function Compare() {
           {isComparing ? (
             <div className="text-center py-12">
               <div className="animate-spin w-12 h-12 border-4 border-gold-300 border-t-vermilion-500 rounded-full mx-auto mb-4" />
-              <p className="text-ink-500 font-serif">正在求签...</p>
+              <p className="text-ink-500 dark:text-ink-300 font-serif">正在求签...</p>
             </div>
           ) : (
             <button
@@ -219,9 +220,9 @@ export default function Compare() {
         <div className="w-full max-w-6xl mx-auto flex-1">
           {comparisonResult && showCards && (
             <div className="text-center mb-6 animate-fade-in">
-              <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gold-100 to-amber-100 rounded-full border border-gold-300">
+              <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gold-100 to-amber-100 dark:from-gold-900/30 dark:to-amber-900/30 rounded-full border border-gold-300 dark:border-gold-700">
                 <Sparkles className="w-5 h-5 text-gold-600" />
-                <span className="font-serif text-gold-800">
+                <span className="font-serif text-gold-800 dark:text-gold-300">
                   {comparisonResult === 'equal'
                     ? '今日事业与感情运势旗鼓相当！'
                     : comparisonResult === 'career'
@@ -235,9 +236,9 @@ export default function Compare() {
           <div className="grid md:grid-cols-2 gap-6 md:gap-8">
             <div className={`transition-all duration-700 ${showCards ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
               <div className="text-center mb-4">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 rounded-full">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 dark:bg-blue-900/30 rounded-full">
                   <Briefcase className="w-4 h-4 text-blue-600" />
-                  <span className="font-serif text-blue-700 font-medium">事业运势</span>
+                  <span className="font-serif text-blue-700 dark:text-blue-300 font-medium">事业运势</span>
                   {comparisonResult === 'career' && (
                     <span className="ml-1 text-xs bg-gold-400 text-white px-2 py-0.5 rounded-full">更优</span>
                   )}
@@ -254,9 +255,9 @@ export default function Compare() {
 
             <div className={`transition-all duration-700 delay-150 ${showCards ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}>
               <div className="text-center mb-4">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-pink-100 rounded-full">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-pink-100 dark:bg-pink-900/30 rounded-full">
                   <Heart className="w-4 h-4 text-pink-600" />
-                  <span className="font-serif text-pink-700 font-medium">感情运势</span>
+                  <span className="font-serif text-pink-700 dark:text-pink-300 font-medium">感情运势</span>
                   {comparisonResult === 'relationship' && (
                     <span className="ml-1 text-xs bg-gold-400 text-white px-2 py-0.5 rounded-full">更优</span>
                   )}
@@ -275,7 +276,7 @@ export default function Compare() {
           {isComparing ? (
             <div className="text-center py-20">
               <div className="animate-spin w-12 h-12 border-4 border-gold-300 border-t-vermilion-500 rounded-full mx-auto mb-4" />
-              <p className="text-ink-500 font-serif">正在求签...</p>
+              <p className="text-ink-500 dark:text-ink-300 font-serif">正在求签...</p>
             </div>
           ) : (
             showCards && (
@@ -300,7 +301,7 @@ export default function Compare() {
         </div>
       )}
 
-      <div className="mt-12 text-center text-ink-400 text-sm max-w-xs mx-auto">
+      <div className="mt-12 text-center text-ink-400 dark:text-ink-400 text-sm max-w-xs mx-auto">
         <p>签文对比仅供娱乐参考</p>
         <p className="mt-1">事在人为，境由心造</p>
       </div>

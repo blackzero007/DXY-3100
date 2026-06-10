@@ -181,7 +181,7 @@ export default function FortuneTube({ onDraw, isDrawing, disabled, isFirstDrawTo
         )}
       </div>
 
-      <p className="mt-6 text-ink-600 font-display text-lg">
+      <p className="mt-6 text-ink-600 dark:text-ink-300 font-display text-lg">
         {disabled ? '今日已抽签' : isDrawing ? '正在求签...' : '点击签筒抽取今日运势'}
       </p>
     </div>

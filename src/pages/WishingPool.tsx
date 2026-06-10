@@ -152,29 +152,29 @@ export default function WishingPool() {
         <div className="flex items-center justify-between px-4 py-4">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 rounded-full bg-white/20 backdrop-blur-sm text-ink-700 hover:bg-white/30 transition-colors"
+            className="p-2 rounded-full bg-white/20 backdrop-blur-sm text-ink-700 hover:bg-white/30 dark:bg-paper-600/30 dark:text-ink-300 dark:hover:bg-paper-500/40 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <h1 className="font-display text-2xl text-vermilion-600">许愿池</h1>
+          <h1 className="font-display text-2xl text-vermilion-600 dark:text-vermilion-400">许愿池</h1>
           <div className="w-9" />
         </div>
 
         {stats && (
           <div className="px-4 mb-6">
-            <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-4 gold-border">
+            <div className="bg-white/60 backdrop-blur-sm dark:bg-paper-600/60 rounded-2xl p-4 gold-border">
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div>
-                  <p className="text-2xl font-display text-vermilion-600">{stats.totalWishes}</p>
-                  <p className="text-xs text-ink-500 font-serif">心愿总数</p>
+                  <p className="text-2xl font-display text-vermilion-600 dark:text-vermilion-400">{stats.totalWishes}</p>
+                  <p className="text-xs text-ink-500 dark:text-ink-300 font-serif">心愿总数</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-display text-gold-600">{stats.totalCoins}</p>
-                  <p className="text-xs text-ink-500 font-serif">祈福金币</p>
+                  <p className="text-2xl font-display text-gold-600 dark:text-gold-400">{stats.totalCoins}</p>
+                  <p className="text-xs text-ink-500 dark:text-ink-300 font-serif">祈福金币</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-display text-ink-600">{stats.totalBlessings}</p>
-                  <p className="text-xs text-ink-500 font-serif">祝福次数</p>
+                  <p className="text-2xl font-display text-ink-600 dark:text-ink-950">{stats.totalBlessings}</p>
+                  <p className="text-xs text-ink-500 dark:text-ink-300 font-serif">祝福次数</p>
                 </div>
               </div>
             </div>
@@ -182,18 +182,18 @@ export default function WishingPool() {
         )}
 
         <div className="px-4 mb-6">
-          <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 gold-border shadow-paper">
+          <div className="bg-white/80 backdrop-blur-sm dark:bg-paper-600/80 rounded-2xl p-6 gold-border shadow-paper">
             <div className="text-center mb-6">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-gold-50 rounded-full mb-4">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-gold-50 dark:bg-gold-900/30 rounded-full mb-4">
                 <Sparkles className="w-4 h-4 text-gold-500" />
-                <span className="text-sm font-serif text-gold-700">
+                <span className="text-sm font-serif text-gold-700 dark:text-gold-300">
                   {fromFortune && currentFortune
                     ? `今日抽到${currentFortune.level}，许下心愿更灵验`
                     : '心诚则灵，有愿必成'}
                 </span>
               </div>
-              <h2 className="font-display text-xl text-ink-700 mb-2">写下你的心愿</h2>
-              <p className="text-sm text-ink-400 font-serif">让孔明灯带着你的心愿飞向远方</p>
+              <h2 className="font-display text-xl text-ink-700 dark:text-ink-950 mb-2">写下你的心愿</h2>
+              <p className="text-sm text-ink-400 dark:text-ink-400 font-serif">让孔明灯带着你的心愿飞向远方</p>
             </div>
 
             <div className="mb-6">
@@ -204,20 +204,21 @@ export default function WishingPool() {
                 className="
                   w-full h-32 px-4 py-3
                   bg-paper-50 border-2 border-gold-200
+                  dark:bg-paper-700 dark:border-gold-700
                   rounded-xl resize-none
-                  font-serif text-ink-700 text-base
-                  placeholder:text-ink-300
-                  focus:outline-none focus:border-gold-400
+                  font-serif text-ink-700 dark:text-ink-950 text-base
+                  placeholder:text-ink-300 dark:placeholder:text-ink-400
+                  focus:outline-none focus:border-gold-400 dark:focus:border-gold-500
                   transition-colors
                 "
               />
-              <p className="text-right text-xs text-ink-400 mt-1">
+              <p className="text-right text-xs text-ink-400 dark:text-ink-400 mt-1">
                 {wishContent.length}/100
               </p>
             </div>
 
             <div className="mb-6">
-              <p className="text-sm text-ink-600 font-serif mb-3">选择孔明灯颜色</p>
+              <p className="text-sm text-ink-600 dark:text-ink-300 font-serif mb-3">选择孔明灯颜色</p>
               <div className="flex flex-wrap gap-3 justify-center">
                 {lanternColors.map((color) => (
                   <button
@@ -241,7 +242,7 @@ export default function WishingPool() {
             </div>
 
             <div className="mb-8">
-              <p className="text-sm text-ink-600 font-serif mb-3">
+              <p className="text-sm text-ink-600 dark:text-ink-300 font-serif mb-3">
                 <Coins className="w-4 h-4 inline mr-1 text-gold-500" />
                 投币祈福
               </p>
@@ -251,26 +252,28 @@ export default function WishingPool() {
                   className="
                     w-10 h-10 rounded-full
                     bg-gold-100 text-gold-700
+                    dark:bg-gold-900/30 dark:text-gold-300
                     flex items-center justify-center
-                    hover:bg-gold-200 transition-colors
+                    hover:bg-gold-200 dark:hover:bg-gold-900/50 transition-colors
                     font-bold text-lg
                   "
                 >
                   -
                 </button>
                 <div className="relative">
-                  <span className="text-4xl font-display text-vermilion-600">
+                  <span className="text-4xl font-display text-vermilion-600 dark:text-vermilion-400">
                     {coinAmount}
                   </span>
-                  <span className="absolute -right-6 top-1 text-sm text-gold-600">枚</span>
+                  <span className="absolute -right-6 top-1 text-sm text-gold-600 dark:text-gold-400">枚</span>
                 </div>
                 <button
                   onClick={() => handleCoinChange(1)}
                   className="
                     w-10 h-10 rounded-full
                     bg-gold-100 text-gold-700
+                    dark:bg-gold-900/30 dark:text-gold-300
                     flex items-center justify-center
-                    hover:bg-gold-200 transition-colors
+                    hover:bg-gold-200 dark:hover:bg-gold-900/50 transition-colors
                     font-bold text-lg
                   "
                 >
@@ -286,8 +289,8 @@ export default function WishingPool() {
                       px-3 py-1 rounded-full text-sm font-serif
                       transition-all duration-300
                       ${coinAmount === num
-                        ? 'bg-gold-500 text-white'
-                        : 'bg-gold-50 text-gold-700 hover:bg-gold-100'}
+                        ? 'bg-gold-500 text-white dark:bg-gold-600'
+                        : 'bg-gold-50 text-gold-700 hover:bg-gold-100 dark:bg-gold-900/30 dark:text-gold-300 dark:hover:bg-gold-900/50'}
                     `}
                   >
                     {num}枚
@@ -305,7 +308,7 @@ export default function WishingPool() {
                 font-serif text-lg
                 transition-all duration-300
                 ${!wishContent.trim() || isSubmitting
-                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                  ? 'bg-gray-200 text-gray-400 cursor-not-allowed dark:bg-gray-700 dark:text-gray-500'
                   : 'vermilion-gradient text-white shadow-lg hover:shadow-xl active:scale-98'
                 }
               `}
@@ -331,10 +334,11 @@ export default function WishingPool() {
             className="
               w-full py-4 rounded-xl
               bg-white/60 backdrop-blur-sm
-              border-2 border-gold-300
-              text-ink-600 font-serif
+              dark:bg-paper-600/60
+              border-2 border-gold-300 dark:border-gold-600
+              text-ink-600 dark:text-ink-300 font-serif
               flex items-center justify-center gap-2
-              hover:bg-white/80 transition-all
+              hover:bg-white/80 dark:hover:bg-paper-500/80 transition-all
             "
           >
             <Sparkles className="w-5 h-5 text-gold-500" />
@@ -345,11 +349,11 @@ export default function WishingPool() {
 
       {showSuccess && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-2xl p-8 mx-6 text-center animate-slide-up shadow-2xl max-w-sm w-full">
+          <div className="bg-white dark:bg-paper-700 rounded-2xl p-8 mx-6 text-center animate-slide-up shadow-2xl max-w-sm w-full">
             <div className="text-6xl mb-4">🏮</div>
-            <h3 className="font-display text-2xl text-vermilion-600 mb-2">心愿已送达</h3>
-            <p className="text-ink-500 font-serif">孔明灯已带着你的心愿飞向远方</p>
-            <p className="text-sm text-gold-600 font-serif mt-3">
+            <h3 className="font-display text-2xl text-vermilion-600 dark:text-vermilion-400 mb-2">心愿已送达</h3>
+            <p className="text-ink-500 dark:text-ink-300 font-serif">孔明灯已带着你的心愿飞向远方</p>
+            <p className="text-sm text-gold-600 dark:text-gold-400 font-serif mt-3">
               投币 <span className="font-bold">{coinAmount}</span> 枚，功德 +{coinAmount}
             </p>
           </div>

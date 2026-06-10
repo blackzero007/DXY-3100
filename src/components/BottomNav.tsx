@@ -34,7 +34,7 @@ function Badge({ type }: { type: 'favorites' | 'stats' }) {
 
 export default function BottomNav() {
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-paper-50/95 backdrop-blur-sm border-t border-gold-300/50 shadow-lg">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-paper-50/95 dark:bg-paper-800/95 backdrop-blur-sm border-t border-gold-300/50 dark:border-gold-700/50 shadow-lg">
       <div className="max-w-lg mx-auto flex justify-around items-center h-16 px-2">
         {navItems.map((item) => (
           <NavLink
@@ -45,8 +45,8 @@ export default function BottomNav() {
               flex flex-col items-center justify-center gap-1 px-3 py-2 flex-1 relative
               transition-all duration-300
               ${isActive
-                ? 'text-vermilion-500 scale-105'
-                : 'text-ink-400 hover:text-ink-600'
+                ? 'text-vermilion-500 dark:text-gold-400 scale-105'
+                : 'text-ink-400 dark:text-ink-300 hover:text-ink-600 dark:hover:text-ink-200'
               }
             `}
           >

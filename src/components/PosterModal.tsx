@@ -67,9 +67,9 @@ export default function PosterModal({ fortune, isOpen, onClose }: PosterModalPro
           onClick={onClose}
           className="
             absolute -top-2 -right-2 z-10
-            w-10 h-10 rounded-full bg-white shadow-lg
+            w-10 h-10 rounded-full bg-white dark:bg-paper-700 shadow-lg
             flex items-center justify-center
-            text-ink-600 hover:text-vermilion-500
+            text-ink-600 dark:text-ink-300 hover:text-vermilion-500
             transition-all duration-200 hover:scale-110
           "
         >
@@ -77,23 +77,23 @@ export default function PosterModal({ fortune, isOpen, onClose }: PosterModalPro
         </button>
 
         <div className="paper-texture gold-border rounded-2xl overflow-hidden scroll-shadow">
-          <div className="p-4 border-b border-gold-200">
-            <h3 className="font-display text-xl text-center text-vermilion-600">
+          <div className="p-4 border-b border-gold-200 dark:border-gold-800">
+            <h3 className="font-display text-xl text-center text-vermilion-600 dark:text-vermilion-400">
               分享海报
             </h3>
           </div>
 
           <div className="p-4">
-            <div className="relative aspect-[5/8] bg-paper-100 rounded-lg overflow-hidden border border-gold-200">
+            <div className="relative aspect-[5/8] bg-paper-100 dark:bg-paper-700 rounded-lg overflow-hidden border border-gold-200 dark:border-gold-700">
               {isGenerating ? (
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
                   <div className="animate-spin w-10 h-10 border-4 border-gold-300 border-t-vermilion-500 rounded-full mb-3" />
-                  <p className="text-ink-500 text-sm font-serif">正在生成海报...</p>
+                  <p className="text-ink-500 dark:text-ink-300 text-sm font-serif">正在生成海报...</p>
                 </div>
               ) : error ? (
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
                   <ImageIcon className="w-12 h-12 text-ink-300 mb-3" />
-                  <p className="text-ink-500 text-sm text-center mb-3">{error}</p>
+                  <p className="text-ink-500 dark:text-ink-300 text-sm text-center mb-3">{error}</p>
                   <button
                     onClick={generatePosterImage}
                     className="
@@ -144,6 +144,7 @@ export default function PosterModal({ fortune, isOpen, onClose }: PosterModalPro
                 bg-white border-2 border-gold-400
                 text-gold-600 font-serif
                 hover:bg-gold-50 hover:border-gold-500
+                dark:bg-paper-600 dark:border-gold-600 dark:text-gold-300 dark:hover:bg-paper-500 dark:hover:border-gold-500
                 transition-all duration-300
                 hover:scale-[1.02] active:scale-[0.98]
                 disabled:opacity-50 disabled:cursor-not-allowed
@@ -165,7 +166,7 @@ export default function PosterModal({ fortune, isOpen, onClose }: PosterModalPro
           </div>
 
           <div className="px-4 pb-4">
-            <p className="text-center text-ink-400 text-xs">
+            <p className="text-center text-ink-400 dark:text-ink-400 text-xs">
               长按图片可保存或分享给好友
             </p>
           </div>

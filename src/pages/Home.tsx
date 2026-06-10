@@ -114,8 +114,8 @@ export default function Home() {
             <button
               onClick={() => { playClick(); setShowCalendar(true); }}
               className="
-                p-2 rounded-full bg-white/60 backdrop-blur-sm
-                text-ink-500 hover:text-vermilion-500 hover:bg-white/80
+                p-2 rounded-full bg-white/60 backdrop-blur-sm dark:bg-paper-600/60
+                text-ink-500 hover:text-vermilion-500 hover:bg-white/80 dark:text-ink-300 dark:hover:text-gold-400 dark:hover:bg-paper-500/80
                 transition-all duration-300
                 shadow-sm hover:shadow
               "
@@ -125,14 +125,14 @@ export default function Home() {
             </button>
             <DailyReminder />
           </div>
-          <h1 className="font-display text-4xl md:text-5xl text-vermilion-600">
+          <h1 className="font-display text-4xl md:text-5xl text-vermilion-600 dark:text-vermilion-400">
             每日幸运签
           </h1>
           <button
             onClick={() => { playClick(); navigate('/history'); }}
             className="
-              p-2 rounded-full bg-white/60 backdrop-blur-sm
-              text-ink-500 hover:text-vermilion-500 hover:bg-white/80
+              p-2 rounded-full bg-white/60 backdrop-blur-sm dark:bg-paper-600/60
+              text-ink-500 hover:text-vermilion-500 hover:bg-white/80 dark:text-ink-300 dark:hover:text-gold-400 dark:hover:bg-paper-500/80
               transition-all duration-300
               shadow-sm hover:shadow
             "
@@ -141,7 +141,7 @@ export default function Home() {
             <ScrollText className="w-5 h-5" />
           </button>
         </div>
-        <p className="text-ink-500 font-serif text-center">
+        <p className="text-ink-500 dark:text-ink-300 font-serif text-center">
           {new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}
         </p>
       </div>
@@ -163,9 +163,9 @@ export default function Home() {
               onClick={() => { playClick(); navigate('/compare'); }}
               className="
                 inline-flex items-center gap-2 px-6 py-3
-                bg-white border-2 border-gold-300 text-gold-600
+                bg-white border-2 border-gold-300 text-gold-600 dark:bg-paper-600 dark:border-gold-600 dark:text-gold-300
                 rounded-full font-serif text-sm
-                hover:bg-gold-50 hover:border-gold-400
+                hover:bg-gold-50 hover:border-gold-400 dark:hover:bg-paper-500 dark:hover:border-gold-500
                 transition-all duration-300
                 active:scale-95
               "
@@ -180,7 +180,7 @@ export default function Home() {
           {!isNewlyDrawn && currentFortune && (
             <div className="animate-fade-in">
               {todayDrawTime && (
-                <div className="flex items-center justify-center gap-2 mb-4 text-ink-500 text-sm font-serif">
+                <div className="flex items-center justify-center gap-2 mb-4 text-ink-500 dark:text-ink-300 text-sm font-serif">
                   <Clock className="w-4 h-4" />
                   <span>今日 {formatDrawTime(todayDrawTime)} 已抽签</span>
                 </div>
@@ -212,9 +212,9 @@ export default function Home() {
                   onClick={handleRedraw}
                   className="
                     flex items-center gap-2 px-5 py-3
-                    bg-white border-2 border-gold-400 text-gold-600
+                    bg-white border-2 border-gold-400 text-gold-600 dark:bg-paper-600 dark:border-gold-600 dark:text-gold-300
                     rounded-full font-serif text-sm
-                    hover:bg-gold-50 hover:border-gold-500
+                    hover:bg-gold-50 hover:border-gold-500 dark:hover:bg-paper-500 dark:hover:border-gold-500
                     transition-all duration-300
                     active:scale-95
                   "
@@ -261,13 +261,13 @@ export default function Home() {
           {isNewlyDrawn && !showCard && isDrawing && (
             <div className="text-center py-20">
               <div className="animate-spin w-12 h-12 border-4 border-gold-300 border-t-vermilion-500 rounded-full mx-auto mb-4" />
-              <p className="text-ink-500 font-serif">正在求签...</p>
+              <p className="text-ink-500 dark:text-ink-300 font-serif">正在求签...</p>
             </div>
           )}
         </div>
       )}
 
-      <div className="mt-12 text-center text-ink-400 text-sm max-w-xs">
+      <div className="mt-12 text-center text-ink-400 dark:text-ink-400 text-sm max-w-xs">
         <p>心诚则灵，每日一签</p>
         <p className="mt-1">愿你今日诸事顺遂</p>
       </div>
@@ -296,8 +296,8 @@ export default function Home() {
               className="
                 absolute -top-2 -right-2 z-10
                 w-8 h-8 flex items-center justify-center
-                bg-white rounded-full shadow-md
-                text-ink-500 hover:text-vermilion-500
+                bg-white dark:bg-paper-700 rounded-full shadow-md
+                text-ink-500 dark:text-ink-300 hover:text-vermilion-500
                 transition-all duration-300
                 hover:scale-110 active:scale-95
               "
@@ -330,8 +330,8 @@ export default function Home() {
               className="
                 absolute -top-2 -right-2 z-10
                 w-8 h-8 flex items-center justify-center
-                bg-white rounded-full shadow-md
-                text-ink-500 hover:text-vermilion-500
+                bg-white dark:bg-paper-700 rounded-full shadow-md
+                text-ink-500 dark:text-ink-300 hover:text-vermilion-500
                 transition-all duration-300
                 hover:scale-110 active:scale-95
               "
@@ -363,8 +363,8 @@ export default function Home() {
             ) : (
               <div className="paper-texture gold-border rounded-xl p-8 text-center">
                 <div className="text-6xl mb-4">📜</div>
-                <p className="text-ink-500 font-serif">当日未抽签</p>
-                <p className="text-ink-400 text-sm mt-2">心诚则灵，每日一签</p>
+                <p className="text-ink-500 dark:text-ink-300 font-serif">当日未抽签</p>
+                <p className="text-ink-400 dark:text-ink-400 text-sm mt-2">心诚则灵，每日一签</p>
               </div>
             )}
           </div>

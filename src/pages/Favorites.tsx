@@ -6,10 +6,10 @@ import PosterModal from '../components/PosterModal';
 import InterpretationModal from '../components/InterpretationModal';
 
 const levelColors: Record<string, string> = {
-  '上上签': 'bg-amber-100 text-amber-800 border-amber-300',
-  '上签': 'bg-rose-100 text-rose-800 border-rose-300',
-  '中签': 'bg-emerald-100 text-emerald-800 border-emerald-300',
-  '下签': 'bg-gray-100 text-gray-800 border-gray-300',
+  '上上签': 'bg-amber-100 text-amber-800 border-amber-300 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-700',
+  '上签': 'bg-rose-100 text-rose-800 border-rose-300 dark:bg-rose-900/30 dark:text-rose-300 dark:border-rose-700',
+  '中签': 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-700',
+  '下签': 'bg-gray-100 text-gray-800 border-gray-300 dark:bg-gray-800/30 dark:text-gray-300 dark:border-gray-600',
 };
 
 const levelActiveColors: Record<string, string> = {
@@ -118,7 +118,7 @@ export default function Favorites() {
       <div className="max-w-md mx-auto px-4">
         <div className="flex items-center justify-between mb-4">
           <div className="w-12" />
-          <h1 className="font-display text-3xl text-vermilion-600 text-center">
+          <h1 className="font-display text-3xl text-vermilion-600 dark:text-vermilion-400 text-center">
             我的收藏
           </h1>
           {favorites.length > 0 ? (
@@ -126,7 +126,7 @@ export default function Favorites() {
               onClick={() => setIsEditMode(!isEditMode)}
               className={`
                 w-12 text-sm font-serif transition-colors duration-200 text-right
-                ${isEditMode ? 'text-vermilion-600' : 'text-ink-500 hover:text-vermilion-500'}
+                ${isEditMode ? 'text-vermilion-600 dark:text-gold-400' : 'text-ink-500 hover:text-vermilion-500 dark:text-ink-300 dark:hover:text-gold-400'}
               `}
             >
               {isEditMode ? '完成' : '编辑'}
@@ -153,14 +153,14 @@ export default function Favorites() {
                       border whitespace-nowrap transition-all duration-200
                       ${isActive
                         ? levelActiveColors[level]
-                        : 'bg-white text-ink-600 border-ink-200 hover:border-ink-300 hover:bg-ink-50'
+                        : 'bg-white text-ink-600 border-ink-200 hover:border-ink-300 hover:bg-ink-50 dark:bg-paper-600 dark:text-ink-300 dark:border-ink-600 dark:hover:border-ink-500 dark:hover:bg-paper-500'
                       }
                     `}
                   >
                     <span>{level}</span>
                     <span className={`
                       px-1.5 py-0.5 rounded-full text-xs min-w-[1.25rem] text-center
-                      ${isActive ? 'bg-white/25 text-white' : 'bg-ink-100 text-ink-500'}
+                      ${isActive ? 'bg-white/25 text-white' : 'bg-ink-100 text-ink-500 dark:bg-ink-700 dark:text-ink-300'}
                     `}>
                       {count}
                     </span>
@@ -174,10 +174,10 @@ export default function Favorites() {
         {filteredFavorites.length === 0 ? (
           <div className="text-center py-20">
             <div className="text-6xl mb-4">📜</div>
-            <p className="text-ink-500 font-serif mb-2">
+            <p className="text-ink-500 dark:text-ink-300 font-serif mb-2">
               {selectedLevel === '全部' ? '还没有收藏的签文' : `没有${selectedLevel}的收藏`}
             </p>
-            <p className="text-ink-400 text-sm">
+            <p className="text-ink-400 dark:text-ink-400 text-sm">
               {selectedLevel === '全部' ? '去首页抽取你的今日幸运签吧' : '换个等级看看吧'}
             </p>
           </div>
@@ -197,8 +197,8 @@ export default function Favorites() {
                     flex gap-3
                     ${isEditMode ? 'cursor-pointer' : ''}
                     ${isSelected
-                      ? 'border-vermilion-400 bg-vermilion-50/50 shadow-vermilion-100'
-                      : 'border-gold-200 hover:shadow-md'
+                      ? 'border-vermilion-400 bg-vermilion-50/50 shadow-vermilion-100 dark:border-vermilion-600 dark:bg-vermilion-900/20 dark:shadow-vermilion-900/20'
+                      : 'border-gold-200 dark:border-gold-800 hover:shadow-md'
                     }
                   `}
                   style={{ animationDelay: `${index * 0.05}s` }}
@@ -229,17 +229,17 @@ export default function Favorites() {
                       >
                         {fav.fortune.level}
                       </span>
-                      <div className="flex items-center gap-2 text-ink-400 text-sm">
+                      <div className="flex items-center gap-2 text-ink-400 dark:text-ink-400 text-sm">
                         <Calendar className="w-3 h-3" />
                         {fav.date}
                       </div>
                     </div>
 
-                    <h3 className="font-display text-xl text-ink-800 mb-2">
+                    <h3 className="font-display text-xl text-ink-800 dark:text-ink-950 mb-2">
                       {fav.fortune.fortune}
                     </h3>
 
-                    <p className="text-ink-600 text-sm line-clamp-1 mb-3">
+                    <p className="text-ink-600 dark:text-ink-300 text-sm line-clamp-1 mb-3">
                       「{fav.fortune.poem}」
                     </p>
 
@@ -254,9 +254,9 @@ export default function Favorites() {
                           <button
                             onClick={(e) => handleInterpret(e, fav)}
                             className="
-                              p-2 text-ink-300 hover:text-vermilion-500
+                              p-2 text-ink-300 dark:text-ink-400 hover:text-vermilion-500
                               transition-colors duration-200
-                              hover:bg-vermilion-50 rounded-full
+                              hover:bg-vermilion-50 dark:hover:bg-vermilion-900/30 rounded-full
                             "
                             title="AI解签"
                           >
@@ -265,9 +265,9 @@ export default function Favorites() {
                           <button
                             onClick={(e) => handleShare(e, fav)}
                             className="
-                              p-2 text-ink-300 hover:text-gold-500
+                              p-2 text-ink-300 dark:text-ink-400 hover:text-gold-500
                               transition-colors duration-200
-                              hover:bg-gold-50 rounded-full
+                              hover:bg-gold-50 dark:hover:bg-gold-900/30 rounded-full
                             "
                           >
                             <Share2 className="w-4 h-4" />
@@ -275,9 +275,9 @@ export default function Favorites() {
                           <button
                             onClick={(e) => handleDelete(e, fav)}
                             className="
-                              p-2 text-ink-300 hover:text-vermilion-500
+                              p-2 text-ink-300 dark:text-ink-400 hover:text-vermilion-500
                               transition-colors duration-200
-                              hover:bg-vermilion-50 rounded-full
+                              hover:bg-vermilion-50 dark:hover:bg-vermilion-900/30 rounded-full
                             "
                           >
                             <Trash2 className="w-4 h-4" />
@@ -293,7 +293,7 @@ export default function Favorites() {
         )}
 
         {filteredFavorites.length > 0 && !isEditMode && (
-          <p className="text-center text-ink-400 text-sm mt-6">
+          <p className="text-center text-ink-400 dark:text-ink-400 text-sm mt-6">
             {selectedLevel === '全部'
               ? `共收藏了 ${favorites.length} 支签文`
               : `${selectedLevel}共 ${filteredFavorites.length} 支（总计 ${favorites.length} 支）`
@@ -304,7 +304,7 @@ export default function Favorites() {
 
       {isEditMode && filteredFavorites.length > 0 && (
         <div className="fixed bottom-0 left-0 right-0 z-40">
-          <div className="max-w-md mx-auto px-4 pb-4 pt-3 bg-white/95 backdrop-blur-sm border-t border-ink-100 shadow-lg">
+          <div className="max-w-md mx-auto px-4 pb-4 pt-3 bg-white/95 dark:bg-paper-700/95 backdrop-blur-sm border-t border-ink-100 dark:border-ink-700 shadow-lg">
             <div className="flex items-center justify-between">
               <button
                 onClick={toggleSelectAll}
@@ -313,7 +313,7 @@ export default function Favorites() {
                   text-sm font-serif transition-all duration-200
                   ${allSelected
                     ? 'bg-vermilion-500 text-white'
-                    : 'bg-ink-50 text-ink-600 border border-ink-200 hover:bg-ink-100'
+                    : 'bg-ink-50 text-ink-600 border border-ink-200 hover:bg-ink-100 dark:bg-ink-800 dark:text-ink-300 dark:border-ink-600 dark:hover:bg-ink-700'
                   }
                 "
               >
@@ -333,7 +333,7 @@ export default function Favorites() {
                   text-sm font-serif transition-all duration-200
                   ${selectedCount > 0
                     ? 'bg-vermilion-500 text-white hover:bg-vermilion-600 active:scale-95 shadow-md shadow-vermilion-200'
-                    : 'bg-ink-100 text-ink-400 cursor-not-allowed'
+                    : 'bg-ink-100 text-ink-400 dark:bg-ink-800 dark:text-ink-500 cursor-not-allowed'
                   }
                 `}
               >

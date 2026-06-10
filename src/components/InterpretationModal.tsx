@@ -48,9 +48,9 @@ export default function InterpretationModal({ fortune, isOpen, onClose }: Interp
           onClick={onClose}
           className="
             absolute -top-2 -right-2 z-10
-            w-10 h-10 rounded-full bg-white shadow-lg
+            w-10 h-10 rounded-full bg-white dark:bg-paper-700 shadow-lg
             flex items-center justify-center
-            text-ink-600 hover:text-vermilion-500
+            text-ink-600 dark:text-ink-300 hover:text-vermilion-500
             transition-all duration-200 hover:scale-110
           "
         >
@@ -58,13 +58,13 @@ export default function InterpretationModal({ fortune, isOpen, onClose }: Interp
         </button>
 
         <div className="paper-texture gold-border rounded-2xl overflow-hidden scroll-shadow max-h-[80vh] flex flex-col">
-          <div className="p-4 border-b border-gold-200 flex-shrink-0">
-            <h3 className="font-display text-xl text-center text-vermilion-600 flex items-center justify-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-500" />
+          <div className="p-4 border-b border-gold-200 dark:border-gold-800 flex-shrink-0">
+            <h3 className="font-display text-xl text-center text-vermilion-600 dark:text-vermilion-400 flex items-center justify-center gap-2">
+              <Sparkles className="w-5 h-5 text-amber-500 dark:text-amber-400" />
               AI 解签
-              <Sparkles className="w-5 h-5 text-amber-500" />
+              <Sparkles className="w-5 h-5 text-amber-500 dark:text-amber-400" />
             </h3>
-            <p className="text-center text-ink-500 text-sm mt-1 font-serif">
+            <p className="text-center text-ink-500 dark:text-ink-300 text-sm mt-1 font-serif">
               {getInterpretationTitle(fortune)}
             </p>
           </div>
@@ -73,12 +73,12 @@ export default function InterpretationModal({ fortune, isOpen, onClose }: Interp
             {isLoading ? (
               <div className="flex flex-col items-center justify-center py-12">
                 <div className="relative">
-                  <div className="w-16 h-16 border-4 border-gold-200 border-t-vermilion-500 rounded-full animate-spin" />
+                  <div className="w-16 h-16 border-4 border-gold-300 dark:border-gold-700 border-t-vermilion-500 dark:border-t-vermilion-400 rounded-full animate-spin" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="font-display text-lg text-vermilion-600">解</span>
+                    <span className="font-display text-lg text-vermilion-600 dark:text-vermilion-400">解</span>
                   </div>
                 </div>
-                <p className="text-ink-500 text-sm font-serif mt-4">正在解读签文...</p>
+                <p className="text-ink-500 dark:text-ink-300 text-sm font-serif mt-4">正在解读签文...</p>
               </div>
             ) : interpretation ? (
               <div className="space-y-4">
@@ -86,18 +86,18 @@ export default function InterpretationModal({ fortune, isOpen, onClose }: Interp
                   <div
                     key={key}
                     className="
-                      bg-white/60 rounded-xl p-4
-                      border border-gold-200/50
+                      bg-white/60 dark:bg-paper-600/60 rounded-xl p-4
+                      border border-gold-200/50 dark:border-gold-700/50
                       shadow-sm
                     "
                   >
                     <div className="flex items-center gap-2 mb-2">
-                      <div className={`p-1.5 rounded-lg bg-white shadow-sm ${color}`}>
+                      <div className={`p-1.5 rounded-lg bg-white dark:bg-paper-500 shadow-sm ${color}`}>
                         <Icon className="w-4 h-4" />
                       </div>
-                      <span className="font-display text-base text-ink-800">{label}</span>
+                      <span className="font-display text-base text-ink-800 dark:text-ink-950">{label}</span>
                     </div>
-                    <p className="text-ink-600 font-serif text-sm leading-relaxed pl-8">
+                    <p className="text-ink-600 dark:text-ink-300 font-serif text-sm leading-relaxed pl-8">
                       {interpretation[key]}
                     </p>
                   </div>
@@ -106,8 +106,8 @@ export default function InterpretationModal({ fortune, isOpen, onClose }: Interp
             ) : null}
           </div>
 
-          <div className="p-4 pt-0 border-t border-gold-100 flex-shrink-0">
-            <p className="text-center text-ink-400 text-xs font-serif">
+          <div className="p-4 pt-0 border-t border-gold-100 dark:border-gold-800 flex-shrink-0">
+            <p className="text-center text-ink-400 dark:text-ink-400 text-xs font-serif">
               解签仅供娱乐参考，命运掌握在自己手中
             </p>
           </div>

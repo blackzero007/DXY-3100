@@ -10,13 +10,16 @@ import Compare from "@/pages/Compare";
 import FortuneEncyclopedia from "@/pages/FortuneEncyclopedia";
 import BottomNav from "@/components/BottomNav";
 import SoundToggle from "@/components/SoundToggle";
+import ThemeToggle from "@/components/ThemeToggle";
 import Toast from "@/components/Toast";
 import useSoundStore from "@/stores/useSoundStore";
 import useFortuneStore from "@/stores/useFortuneStore";
+import { useTheme } from "@/hooks/useTheme";
 
 export default function App() {
   const { initSound } = useSoundStore();
   const { loadFavorites, checkStatsNewTip } = useFortuneStore();
+  useTheme();
 
   useEffect(() => {
     initSound();
@@ -27,6 +30,7 @@ export default function App() {
   return (
     <Router>
       <div className="min-h-screen">
+        <ThemeToggle />
         <SoundToggle />
         <Toast />
         <Routes>

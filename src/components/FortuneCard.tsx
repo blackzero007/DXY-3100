@@ -14,10 +14,10 @@ interface FortuneCardProps {
 }
 
 const levelColors: Record<string, { bg: string; text: string; border: string }> = {
-  '上上签': { bg: 'from-yellow-100 to-amber-200', text: 'text-amber-800', border: 'border-amber-400' },
-  '上签': { bg: 'from-rose-100 to-pink-200', text: 'text-rose-800', border: 'border-rose-400' },
-  '中签': { bg: 'from-green-100 to-emerald-200', text: 'text-emerald-800', border: 'border-emerald-400' },
-  '下签': { bg: 'from-gray-100 to-slate-200', text: 'text-slate-800', border: 'border-slate-400' },
+  '上上签': { bg: 'from-yellow-100 to-amber-200 dark:from-yellow-900/40 dark:to-amber-900/40', text: 'text-amber-800 dark:text-amber-300', border: 'border-amber-400 dark:border-amber-700' },
+  '上签': { bg: 'from-rose-100 to-pink-200 dark:from-rose-900/40 dark:to-pink-900/40', text: 'text-rose-800 dark:text-rose-300', border: 'border-rose-400 dark:border-rose-700' },
+  '中签': { bg: 'from-green-100 to-emerald-200 dark:from-green-900/40 dark:to-emerald-900/40', text: 'text-emerald-800 dark:text-emerald-300', border: 'border-emerald-400 dark:border-emerald-700' },
+  '下签': { bg: 'from-gray-100 to-slate-200 dark:from-gray-800/40 dark:to-slate-800/40', text: 'text-slate-800 dark:text-slate-300', border: 'border-slate-400 dark:border-slate-600' },
 };
 
 export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, onInterpret, showAnimation = true }: FortuneCardProps) {
@@ -92,7 +92,12 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
     }
   };
 
-  const handlePointerDown = () => {
+  const handlePointerDown = (e: React.PointerEvent) => {
+    const target = e.target as HTMLElement;
+    if (target.closest('button')) {
+      return;
+    }
+
     isLongPressRef.current = false;
     longPressTimerRef.current = setTimeout(() => {
       isLongPressRef.current = true;
@@ -161,36 +166,36 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
         </button>
       </div>
 
-      <h2 className="font-display text-2xl md:text-3xl text-center text-ink-800 mb-6">
+      <h2 className="font-display text-2xl md:text-3xl text-center text-ink-800 dark:text-ink-950 mb-6">
         {fortune.fortune}
       </h2>
 
       <div className="flex justify-center gap-8 mb-6">
         <div className="text-center">
-          <div className="text-green-600 font-display text-lg mb-1">宜</div>
-          <div className="text-ink-600 text-sm">{fortune.good}</div>
+          <div className="text-green-600 dark:text-green-400 font-display text-lg mb-1">宜</div>
+          <div className="text-ink-600 dark:text-ink-300 text-sm">{fortune.good}</div>
         </div>
-        <div className="w-px bg-gold-300" />
+        <div className="w-px bg-gold-300 dark:bg-gold-700" />
         <div className="text-center">
-          <div className="text-vermilion-500 font-display text-lg mb-1">忌</div>
-          <div className="text-ink-600 text-sm">{fortune.bad}</div>
+          <div className="text-vermilion-500 dark:text-vermilion-400 font-display text-lg mb-1">忌</div>
+          <div className="text-ink-600 dark:text-ink-300 text-sm">{fortune.bad}</div>
         </div>
       </div>
 
-      <div className="my-6 border-t border-gold-200 border-dashed" />
+      <div className="my-6 border-t border-gold-200 dark:border-gold-800 border-dashed" />
 
       <div className="text-center mb-6">
-        <p className="text-ink-700 font-serif text-lg leading-relaxed mb-2">
+        <p className="text-ink-700 dark:text-ink-950 font-serif text-lg leading-relaxed mb-2">
           「{fortune.poem}」
         </p>
-        <p className="text-ink-500 text-sm">—— {fortune.poemAuthor}</p>
+        <p className="text-ink-500 dark:text-ink-300 text-sm">—— {fortune.poemAuthor}</p>
       </div>
 
-      <div className="my-6 border-t border-gold-200 border-dashed" />
+      <div className="my-6 border-t border-gold-200 dark:border-gold-800 border-dashed" />
 
       <div className="flex justify-around items-center">
         <div className="text-center">
-          <div className="text-ink-500 text-sm mb-1">幸运数字</div>
+          <div className="text-ink-500 dark:text-ink-300 text-sm mb-1">幸运数字</div>
           <div
             className="font-display text-3xl"
             style={{ color: fortune.luckyColorHex }}
@@ -199,19 +204,19 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
           </div>
         </div>
         <div className="text-center">
-          <div className="text-ink-500 text-sm mb-1">幸运颜色</div>
+          <div className="text-ink-500 dark:text-ink-300 text-sm mb-1">幸运颜色</div>
           <div className="flex items-center gap-2">
             <div
-              className="w-8 h-8 rounded-full border-2 border-white shadow-md"
+              className="w-8 h-8 rounded-full border-2 border-white dark:border-paper-600 shadow-md"
               style={{ backgroundColor: fortune.luckyColorHex }}
             />
-            <span className="text-ink-700">{fortune.luckyColor}</span>
+            <span className="text-ink-700 dark:text-ink-950">{fortune.luckyColor}</span>
           </div>
         </div>
       </div>
 
       {onInterpret && (
-        <div className="mt-6 pt-4 border-t border-gold-200 border-dashed">
+        <div className="mt-6 pt-4 border-t border-gold-200 dark:border-gold-800 border-dashed">
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -224,9 +229,11 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
               w-full flex items-center justify-center gap-2
               py-2.5 px-4 rounded-full
               bg-gradient-to-r from-vermilion-500/10 to-amber-500/10
-              border border-vermilion-300/50
-              text-vermilion-600 font-serif text-sm
+              dark:from-vermilion-400/15 dark:to-amber-400/15
+              border border-vermilion-300/50 dark:border-vermilion-600/50
+              text-vermilion-600 dark:text-vermilion-400 font-serif text-sm
               hover:from-vermilion-500/20 hover:to-amber-500/20
+              dark:hover:from-vermilion-400/25 dark:hover:to-amber-400/25
               transition-all duration-300
               active:scale-[0.98]
             "
@@ -238,7 +245,7 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
       )}
 
       <div className="mt-4 text-center">
-        <span className="text-ink-400 text-xs inline-flex items-center gap-1">
+        <span className="text-ink-400 dark:text-ink-400 text-xs inline-flex items-center gap-1">
           <RotateCcw className="w-3 h-3" />
           点击卡片翻转查看古人箴言
         </span>
@@ -250,20 +257,20 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
     <div className="p-6 md:p-8 h-full flex flex-col justify-center">
       <div className="text-center">
         <div className="mb-4">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-gold-100 to-amber-100 text-gold-700 font-display text-sm border border-gold-300">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-gradient-to-r from-gold-100 to-amber-100 dark:from-gold-900/40 dark:to-amber-900/40 text-gold-700 dark:text-gold-300 font-display text-sm border border-gold-300 dark:border-gold-700">
             古人箴言
           </span>
         </div>
         
         <div className="my-8">
-          <p className="font-display text-2xl md:text-3xl text-ink-800 leading-relaxed">
+          <p className="font-display text-2xl md:text-3xl text-ink-800 dark:text-ink-950 leading-relaxed">
             「{fortune.wisdom}」
           </p>
         </div>
 
-        <div className="my-6 border-t border-gold-200 border-dashed" />
+        <div className="my-6 border-t border-gold-200 dark:border-gold-800 border-dashed" />
 
-        <div className="text-ink-500 text-sm mb-4">
+        <div className="text-ink-500 dark:text-ink-300 text-sm mb-4">
           —— 智慧传承
         </div>
 
@@ -277,9 +284,11 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
               inline-flex items-center gap-2
               py-2 px-4 rounded-full
               bg-gradient-to-r from-gold-500/10 to-amber-500/10
-              border border-gold-300/50
-              text-gold-700 font-serif text-sm
+              dark:from-gold-400/15 dark:to-amber-400/15
+              border border-gold-300/50 dark:border-gold-600/50
+              text-gold-700 dark:text-gold-300 font-serif text-sm
               hover:from-gold-500/20 hover:to-amber-500/20
+              dark:hover:from-gold-400/25 dark:hover:to-amber-400/25
               transition-all duration-300
               active:scale-[0.98]
             "

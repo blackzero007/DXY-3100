@@ -34,12 +34,12 @@ export default function Toast() {
           )}
         >
           {iconMap[toast.type]}
-          <span className="text-ink-700 text-sm font-medium flex-1">
+          <span className="text-ink-700 dark:text-ink-950 text-sm font-medium flex-1">
             {toast.message}
           </span>
           <button
             onClick={() => removeToast(toast.id)}
-            className="p-1 rounded-full hover:bg-black/5 transition-colors text-ink-400 hover:text-ink-600"
+            className="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-ink-400 dark:text-ink-300 hover:text-ink-600 dark:hover:text-ink-200"
           >
             <X className="w-4 h-4" />
           </button>
