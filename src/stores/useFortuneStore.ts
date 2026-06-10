@@ -12,6 +12,8 @@ interface FortuneState {
   isDrawing: boolean;
   isComparing: boolean;
   todayDrawn: boolean;
+  todayDrawTime: string | null;
+  isTodayFortuneLoaded: boolean;
 
   drawFortune: () => Promise<void>;
   compareFortunesDraw: () => Promise<void>;
@@ -23,8 +25,9 @@ interface FortuneState {
   isFavorited: (fortuneId: number) => boolean;
   loadFavorites: () => void;
   loadDrawHistory: () => void;
-  addDrawHistory: (fortune: Fortune) => void;
+  addDrawHistory: (fortune: Fortune, drawnAt?: string) => void;
   clearDrawHistory: () => void;
+  loadTodayFortuneFromHistory: () => void;
 }
 
 const FAVORITES_KEY = 'fortune_favorites';
@@ -45,6 +48,8 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
   isDrawing: false,
   isComparing: false,
   todayDrawn: false,
+  todayDrawTime: null,
+  isTodayFortuneLoaded: false,
 
   drawFortune: async () => {
     set({ isDrawing: true });
@@ -55,13 +60,16 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
       }
       const result = await response.json();
       if (result.success) {
+        const now = new Date().toISOString();
         set({
           currentFortune: result.data,
           isDrawing: false,
           todayDrawn: true,
+          todayDrawTime: now,
+          isTodayFortuneLoaded: true,
         });
         localStorage.setItem(TODAY_DRAWN_KEY, getTodayString());
-        get().addDrawHistory(result.data);
+        get().addDrawHistory(result.data, now);
       } else {
         set({ isDrawing: false });
       }
@@ -85,13 +93,14 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
       }
       const result = await response.json();
       if (result.success) {
+        const now = new Date().toISOString();
         set({
           compareFortunes: result.data,
           isComparing: false,
           compareError: null,
         });
-        get().addDrawHistory(result.data.career);
-        get().addDrawHistory(result.data.relationship);
+        get().addDrawHistory(result.data.career, now);
+        get().addDrawHistory(result.data.relationship, now);
       } else {
         set({
           isComparing: false,
@@ -186,7 +195,7 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
     }
   },
 
-  addDrawHistory: (fortune: Fortune) => {
+  addDrawHistory: (fortune: Fortune, drawnAt?: string) => {
     let history: DrawHistoryItem[] = [];
     try {
       const stored = localStorage.getItem(DRAW_HISTORY_KEY);
@@ -197,14 +206,37 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
       console.error('Failed to read draw history from localStorage:', error);
     }
 
+    const now = drawnAt || new Date().toISOString();
     const newItem: DrawHistoryItem = {
       id: `${fortune.id}-${Date.now()}`,
       fortune,
       date: getTodayString(),
+      drawnAt: now,
     };
     const updated = [newItem, ...history];
     set({ drawHistory: updated });
     localStorage.setItem(DRAW_HISTORY_KEY, JSON.stringify(updated));
+  },
+
+  loadTodayFortuneFromHistory: () => {
+    const { drawHistory, todayDrawn } = get();
+    if (!todayDrawn || drawHistory.length === 0) {
+      set({ isTodayFortuneLoaded: true });
+      return;
+    }
+
+    const todayStr = getTodayString();
+    const todayItems = drawHistory.filter(item => item.date === todayStr);
+    if (todayItems.length > 0) {
+      const latestToday = todayItems[0];
+      set({
+        currentFortune: latestToday.fortune,
+        todayDrawTime: latestToday.drawnAt,
+        isTodayFortuneLoaded: true,
+      });
+    } else {
+      set({ isTodayFortuneLoaded: true });
+    }
   },
 
   clearDrawHistory: () => {

@@ -32,6 +32,7 @@ export interface DrawHistoryItem {
   id: string;
   fortune: Fortune;
   date: string;
+  drawnAt?: string;
 }
 
 export interface DistributionItem {

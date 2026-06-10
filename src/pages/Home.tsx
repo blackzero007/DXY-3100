@@ -9,12 +9,12 @@ import DailyFortuneCalendar from '../components/DailyFortuneCalendar';
 import DailyReminder from '../components/DailyReminder';
 import FortuneCommentBoard from '../components/FortuneCommentBoard';
 import useSoundStore from '../stores/useSoundStore';
-import { RefreshCw, Share2, Sparkles, ScrollText, X, Calendar, Scale } from 'lucide-react';
+import { RefreshCw, Share2, Sparkles, ScrollText, X, Calendar, Scale, Clock } from 'lucide-react';
 import type { DrawHistoryItem } from '../../shared/types';
 
 export default function Home() {
   const navigate = useNavigate();
-  const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites, loadDrawHistory } = useFortuneStore();
+  const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites, loadDrawHistory, loadTodayFortuneFromHistory, todayDrawTime, isTodayFortuneLoaded, todayDrawn } = useFortuneStore();
   const { playFortuneResult, playClick } = useSoundStore();
   const [showCard, setShowCard] = useState(false);
   const [showPoster, setShowPoster] = useState(false);
@@ -22,6 +22,7 @@ export default function Home() {
   const [showCalendar, setShowCalendar] = useState(false);
   const [selectedDateFortune, setSelectedDateFortune] = useState<DrawHistoryItem | null>(null);
   const [selectedDate, setSelectedDate] = useState('');
+  const [isNewlyDrawn, setIsNewlyDrawn] = useState(false);
   const playedRef = useRef(false);
 
   const { drawHistory } = useFortuneStore();
@@ -29,17 +30,24 @@ export default function Home() {
   useEffect(() => {
     loadFavorites();
     loadDrawHistory();
-  }, [loadFavorites, loadDrawHistory]);
+
+    const state = useFortuneStore.getState();
+    if (state.todayDrawn && state.drawHistory.length > 0) {
+      state.loadTodayFortuneFromHistory();
+    } else {
+      useFortuneStore.setState({ isTodayFortuneLoaded: true });
+    }
+  }, [loadFavorites, loadDrawHistory, loadTodayFortuneFromHistory]);
 
   useEffect(() => {
-    if (currentFortune && !isDrawing) {
+    if (currentFortune && !isDrawing && isNewlyDrawn) {
       const timer = setTimeout(() => setShowCard(true), 800);
       return () => clearTimeout(timer);
     }
-  }, [currentFortune, isDrawing]);
+  }, [currentFortune, isDrawing, isNewlyDrawn]);
 
   useEffect(() => {
-    if (currentFortune && !isDrawing && !playedRef.current) {
+    if (currentFortune && !isDrawing && isNewlyDrawn && !playedRef.current) {
       playedRef.current = true;
       const resultTimer = setTimeout(() => {
         playFortuneResult(currentFortune.level);
@@ -49,10 +57,11 @@ export default function Home() {
     if (isDrawing) {
       playedRef.current = false;
     }
-  }, [currentFortune, isDrawing, playFortuneResult]);
+  }, [currentFortune, isDrawing, isNewlyDrawn, playFortuneResult]);
 
   const handleDraw = () => {
     setShowCard(false);
+    setIsNewlyDrawn(true);
     drawFortune();
   };
 
@@ -74,7 +83,8 @@ export default function Home() {
     if (window.confirm('确定要重新抽取吗？今日的签文将会替换。')) {
       localStorage.removeItem('fortune_today_drawn');
       setShowCard(false);
-      useFortuneStore.setState({ todayDrawn: false, currentFortune: null });
+      setIsNewlyDrawn(true);
+      useFortuneStore.setState({ todayDrawn: false, currentFortune: null, todayDrawTime: null });
       drawFortune();
     }
   };
@@ -88,6 +98,11 @@ export default function Home() {
     const [year, month, day] = dateStr.split('-').map(Number);
     const date = new Date(year, month - 1, day);
     return date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' });
+  };
+
+  const formatDrawTime = (isoString: string) => {
+    const date = new Date(isoString);
+    return date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
   };
 
   return (
@@ -130,7 +145,11 @@ export default function Home() {
         </p>
       </div>
 
-      {!currentFortune ? (
+      {!isTodayFortuneLoaded ? (
+        <div className="text-center py-20">
+          <div className="animate-spin w-10 h-10 border-4 border-gold-300 border-t-vermilion-500 rounded-full mx-auto mb-4" />
+        </div>
+      ) : !currentFortune ? (
         <div className="animate-fade-in">
           <FortuneTube
             onDraw={handleDraw}
@@ -156,7 +175,25 @@ export default function Home() {
         </div>
       ) : (
         <div className="w-full max-w-md">
-          {showCard && (
+          {!isNewlyDrawn && currentFortune && (
+            <div className="animate-fade-in">
+              {todayDrawTime && (
+                <div className="flex items-center justify-center gap-2 mb-4 text-ink-500 text-sm font-serif">
+                  <Clock className="w-4 h-4" />
+                  <span>今日 {formatDrawTime(todayDrawTime)} 已抽签</span>
+                </div>
+              )}
+              <FortuneCard
+                fortune={currentFortune}
+                isFavorited={isFavorited(currentFortune.id)}
+                onToggleFavorite={handleToggleFavorite}
+                onInterpret={() => setShowInterpretation(true)}
+                showAnimation={false}
+              />
+            </div>
+          )}
+
+          {isNewlyDrawn && showCard && (
             <FortuneCard
               fortune={currentFortune}
               isFavorited={isFavorited(currentFortune.id)}
@@ -166,7 +203,7 @@ export default function Home() {
             />
           )}
 
-          {showCard && (
+          {(showCard || (!isNewlyDrawn && currentFortune)) && (
             <div className="mt-6 flex flex-col items-center gap-3 animate-fade-in">
               <div className="flex justify-center gap-3">
                 <button
@@ -215,11 +252,11 @@ export default function Home() {
             </div>
           )}
 
-          {showCard && currentFortune && (
+          {(showCard || (!isNewlyDrawn && currentFortune)) && currentFortune && (
             <FortuneCommentBoard fortune={currentFortune} />
           )}
 
-          {!showCard && isDrawing && (
+          {isNewlyDrawn && !showCard && isDrawing && (
             <div className="text-center py-20">
               <div className="animate-spin w-12 h-12 border-4 border-gold-300 border-t-vermilion-500 rounded-full mx-auto mb-4" />
               <p className="text-ink-500 font-serif">正在求签...</p>
