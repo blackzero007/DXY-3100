@@ -1,17 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useFortuneStore from '../stores/useFortuneStore';
 import FortuneCard from '../components/FortuneCard';
 import InterpretationModal from '../components/InterpretationModal';
+import useSoundStore from '../stores/useSoundStore';
 import { RefreshCw, Briefcase, Heart, ArrowLeft, Sparkles, Scale, AlertTriangle, X } from 'lucide-react';
 import type { Fortune } from '../../shared/types';
 
 export default function Compare() {
   const navigate = useNavigate();
   const { compareFortunes, isComparing, compareError, compareFortunesDraw, clearCompareFortunes, clearCompareError, isFavorited, addFavorite, removeFavorite, loadFavorites } = useFortuneStore();
+  const { playShake, stopShake, playStickDraw, playFortuneResult, playClick } = useSoundStore();
   const [showCards, setShowCards] = useState(false);
   const [showInterpretation, setShowInterpretation] = useState(false);
   const [interpretationFortune, setInterpretationFortune] = useState<Fortune | null>(null);
+  const playedRef = useRef(false);
 
   useEffect(() => {
     loadFavorites();
@@ -24,7 +27,39 @@ export default function Compare() {
     }
   }, [compareFortunes, isComparing]);
 
+  useEffect(() => {
+    if (isComparing) {
+      playShake();
+      playedRef.current = false;
+      const drawTimer = setTimeout(() => {
+        stopShake();
+        playStickDraw();
+        setTimeout(() => playStickDraw(), 200);
+      }, 1800);
+      return () => {
+        clearTimeout(drawTimer);
+        stopShake();
+      };
+    } else {
+      stopShake();
+    }
+  }, [isComparing, playShake, stopShake, playStickDraw]);
+
+  useEffect(() => {
+    if (compareFortunes && !isComparing && !playedRef.current) {
+      playedRef.current = true;
+      const resultTimer = setTimeout(() => {
+        playFortuneResult(compareFortunes.career.level);
+        setTimeout(() => {
+          playFortuneResult(compareFortunes.relationship.level);
+        }, 800);
+      }, 700);
+      return () => clearTimeout(resultTimer);
+    }
+  }, [compareFortunes, isComparing, playFortuneResult]);
+
   const handleDraw = () => {
+    playClick();
     setShowCards(false);
     clearCompareFortunes();
     clearCompareError();
@@ -32,6 +67,7 @@ export default function Compare() {
   };
 
   const handleToggleFavorite = (fortune: Fortune) => {
+    playClick();
     if (isFavorited(fortune.id)) {
       const fav = useFortuneStore.getState().favorites.find(f => f.fortune.id === fortune.id);
       if (fav) {
@@ -43,6 +79,7 @@ export default function Compare() {
   };
 
   const handleInterpret = (fortune: Fortune) => {
+    playClick();
     setInterpretationFortune(fortune);
     setShowInterpretation(true);
   };

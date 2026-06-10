@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
 import Home from "@/pages/Home";
 import Favorites from "@/pages/Favorites";
 import History from "@/pages/History";
@@ -7,11 +8,20 @@ import WishingPool from "@/pages/WishingPool";
 import WishWall from "@/pages/WishWall";
 import Compare from "@/pages/Compare";
 import BottomNav from "@/components/BottomNav";
+import SoundToggle from "@/components/SoundToggle";
+import useSoundStore from "@/stores/useSoundStore";
 
 export default function App() {
+  const { initSound } = useSoundStore();
+
+  useEffect(() => {
+    initSound();
+  }, [initSound]);
+
   return (
     <Router>
       <div className="min-h-screen">
+        <SoundToggle />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/favorites" element={<Favorites />} />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useFortuneStore from '../stores/useFortuneStore';
 import FortuneTube from '../components/FortuneTube';
@@ -6,18 +6,21 @@ import FortuneCard from '../components/FortuneCard';
 import PosterModal from '../components/PosterModal';
 import InterpretationModal from '../components/InterpretationModal';
 import DailyFortuneCalendar from '../components/DailyFortuneCalendar';
+import useSoundStore from '../stores/useSoundStore';
 import { RefreshCw, Share2, Sparkles, ScrollText, X, Calendar, Scale } from 'lucide-react';
 import type { DrawHistoryItem } from '../../shared/types';
 
 export default function Home() {
   const navigate = useNavigate();
   const { currentFortune, isDrawing, drawFortune, isFavorited, addFavorite, removeFavorite, loadFavorites, loadDrawHistory } = useFortuneStore();
+  const { playFortuneResult, playClick } = useSoundStore();
   const [showCard, setShowCard] = useState(false);
   const [showPoster, setShowPoster] = useState(false);
   const [showInterpretation, setShowInterpretation] = useState(false);
   const [showCalendar, setShowCalendar] = useState(false);
   const [selectedDateFortune, setSelectedDateFortune] = useState<DrawHistoryItem | null>(null);
   const [selectedDate, setSelectedDate] = useState('');
+  const playedRef = useRef(false);
 
   const { drawHistory } = useFortuneStore();
 
@@ -33,12 +36,26 @@ export default function Home() {
     }
   }, [currentFortune, isDrawing]);
 
+  useEffect(() => {
+    if (currentFortune && !isDrawing && !playedRef.current) {
+      playedRef.current = true;
+      const resultTimer = setTimeout(() => {
+        playFortuneResult(currentFortune.level);
+      }, 1000);
+      return () => clearTimeout(resultTimer);
+    }
+    if (isDrawing) {
+      playedRef.current = false;
+    }
+  }, [currentFortune, isDrawing, playFortuneResult]);
+
   const handleDraw = () => {
     setShowCard(false);
     drawFortune();
   };
 
   const handleToggleFavorite = () => {
+    playClick();
     if (!currentFortune) return;
     if (isFavorited(currentFortune.id)) {
       const fav = useFortuneStore.getState().favorites.find(f => f.fortune.id === currentFortune.id);
@@ -51,6 +68,7 @@ export default function Home() {
   };
 
   const handleRedraw = () => {
+    playClick();
     if (window.confirm('确定要重新抽取吗？今日的签文将会替换。')) {
       localStorage.removeItem('fortune_today_drawn');
       setShowCard(false);
@@ -75,7 +93,7 @@ export default function Home() {
       <div className="w-full max-w-md mb-8 animate-fade-in">
         <div className="flex items-center justify-between mb-2">
           <button
-            onClick={() => setShowCalendar(true)}
+            onClick={() => { playClick(); setShowCalendar(true); }}
             className="
               p-2 rounded-full bg-white/60 backdrop-blur-sm
               text-ink-500 hover:text-vermilion-500 hover:bg-white/80
@@ -90,7 +108,7 @@ export default function Home() {
             每日幸运签
           </h1>
           <button
-            onClick={() => navigate('/history')}
+            onClick={() => { playClick(); navigate('/history'); }}
             className="
               p-2 rounded-full bg-white/60 backdrop-blur-sm
               text-ink-500 hover:text-vermilion-500 hover:bg-white/80
@@ -116,7 +134,7 @@ export default function Home() {
           />
           <div className="mt-8 text-center">
             <button
-              onClick={() => navigate('/compare')}
+              onClick={() => { playClick(); navigate('/compare'); }}
               className="
                 inline-flex items-center gap-2 px-6 py-3
                 bg-white border-2 border-gold-300 text-gold-600
@@ -161,7 +179,7 @@ export default function Home() {
                   再抽一次
                 </button>
                 <button
-                  onClick={() => setShowPoster(true)}
+                  onClick={() => { playClick(); setShowPoster(true); }}
                   className="
                     flex items-center gap-2 px-5 py-3
                     bg-gradient-to-r from-vermilion-500 to-vermilion-600
@@ -176,7 +194,7 @@ export default function Home() {
                 </button>
               </div>
               <button
-                onClick={() => navigate('/wishing-pool', { state: { fromFortune: true } })}
+                onClick={() => { playClick(); navigate('/wishing-pool', { state: { fromFortune: true } }); }}
                 className="
                   flex items-center gap-2 px-6 py-3
                   bg-gradient-to-r from-gold-400 to-gold-500
@@ -226,7 +244,7 @@ export default function Home() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
           <div className="relative w-full max-w-md animate-slide-up">
             <button
-              onClick={() => setShowCalendar(false)}
+              onClick={() => { playClick(); setShowCalendar(false); }}
               className="
                 absolute -top-2 -right-2 z-10
                 w-8 h-8 flex items-center justify-center
@@ -257,6 +275,7 @@ export default function Home() {
           <div className="relative w-full max-w-md animate-slide-up">
             <button
               onClick={() => {
+                playClick();
                 setSelectedDate('');
                 setSelectedDateFortune(null);
               }}
@@ -281,6 +300,7 @@ export default function Home() {
                 fortune={selectedDateFortune.fortune}
                 isFavorited={isFavorited(selectedDateFortune.fortune.id)}
                 onToggleFavorite={() => {
+                  playClick();
                   if (isFavorited(selectedDateFortune.fortune.id)) {
                     const fav = useFortuneStore.getState().favorites.find(f => f.fortune.id === selectedDateFortune.fortune.id);
                     if (fav) {

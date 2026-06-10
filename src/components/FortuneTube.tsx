@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import useSoundStore from '../stores/useSoundStore';
 
 interface FortuneTubeProps {
   onDraw: () => void;
@@ -8,9 +9,27 @@ interface FortuneTubeProps {
 
 export default function FortuneTube({ onDraw, isDrawing, disabled }: FortuneTubeProps) {
   const [isHovered, setIsHovered] = useState(false);
+  const { playShake, stopShake, playStickDraw, playClick } = useSoundStore();
+
+  useEffect(() => {
+    if (isDrawing) {
+      playShake();
+      const drawTimer = setTimeout(() => {
+        stopShake();
+        playStickDraw();
+      }, 1400);
+      return () => {
+        clearTimeout(drawTimer);
+        stopShake();
+      };
+    } else {
+      stopShake();
+    }
+  }, [isDrawing, playShake, stopShake, playStickDraw]);
 
   const handleClick = () => {
     if (!isDrawing && !disabled) {
+      playClick();
       onDraw();
     }
   };

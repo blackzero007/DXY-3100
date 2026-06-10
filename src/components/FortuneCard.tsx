@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { Fortune } from '../../shared/types';
 import { Heart, Sparkles, BookOpen } from 'lucide-react';
+import useSoundStore from '../stores/useSoundStore';
 
 interface FortuneCardProps {
   fortune: Fortune;
@@ -18,6 +19,7 @@ const levelColors: Record<string, { bg: string; text: string; border: string }> 
 };
 
 export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, onInterpret, showAnimation = true }: FortuneCardProps) {
+  const { playClick } = useSoundStore();
   const [showContent, setShowContent] = useState(false);
   const [displayNumber, setDisplayNumber] = useState(0);
   const colors = levelColors[fortune.level] || levelColors['中签'];
@@ -83,7 +85,10 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
           </div>
 
           <button
-            onClick={onToggleFavorite}
+            onClick={() => {
+              playClick();
+              onToggleFavorite();
+            }}
             className={`
               p-2 rounded-full transition-all duration-300
               hover:scale-110 active:scale-95
@@ -148,7 +153,12 @@ export default function FortuneCard({ fortune, isFavorited, onToggleFavorite, on
         {onInterpret && (
           <div className="mt-6 pt-4 border-t border-gold-200 border-dashed">
             <button
-              onClick={onInterpret}
+              onClick={() => {
+                playClick();
+                if (onInterpret) {
+                  onInterpret();
+                }
+              }}
               className="
                 w-full flex items-center justify-center gap-2
                 py-2.5 px-4 rounded-full
