@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Search, X, BookOpen, Heart, Sparkles } from 'lucide-react';
 import type { Fortune, FortuneLevel } from '../../shared/types';
 import FortuneCard from '../components/FortuneCard';
+import FortuneCommentBoard from '../components/FortuneCommentBoard';
 import useFortuneStore from '../stores/useFortuneStore';
 import useSoundStore from '../stores/useSoundStore';
 
@@ -290,6 +291,8 @@ export default function FortuneEncyclopedia() {
               onToggleFavorite={() => handleToggleFavorite(selectedFortune)}
               showAnimation={false}
             />
+            <FortuneCommentBoard fortune={selectedFortune} />
+            <div className="h-4" />
           </div>
         </div>
       )}

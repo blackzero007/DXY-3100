@@ -1,6 +1,7 @@
 import express, { type Request, type Response } from 'express';
 import { getRandomFortune, recordDraw, getStats, compareFortunes, getAllFortunes, getFortuneById, searchFortunes } from '../services/fortuneService.js';
-import type { FortuneLevel } from '../../shared/types.js';
+import { submitComment, getCommentsByFortuneId, getCommentCountByFortuneId } from '../services/fortuneCommentService.js';
+import type { FortuneLevel, SubmitFortuneCommentRequest } from '../../shared/types.js';
 
 const router = express.Router();
 
@@ -109,6 +110,67 @@ router.get('/:id', (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to get fortune',
+    });
+  }
+});
+
+router.post('/:id/comment', (req: Request, res: Response) => {
+  try {
+    const fortuneId = parseInt(req.params.id, 10);
+    if (isNaN(fortuneId)) {
+      res.status(400).json({
+        success: false,
+        error: '签文ID无效',
+      });
+      return;
+    }
+    const fortune = getFortuneById(fortuneId);
+    if (!fortune) {
+      res.status(404).json({
+        success: false,
+        error: '签文不存在',
+      });
+      return;
+    }
+    const { nickname, content, emoji } = req.body as Omit<SubmitFortuneCommentRequest, 'fortuneId'>;
+    const comment = submitComment({ fortuneId, nickname, content, emoji });
+    res.json({
+      success: true,
+      data: comment,
+    });
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      error: error instanceof Error ? error.message : '发布留言失败',
+    });
+  }
+});
+
+router.get('/:id/comments', (req: Request, res: Response) => {
+  try {
+    const fortuneId = parseInt(req.params.id, 10);
+    if (isNaN(fortuneId)) {
+      res.status(400).json({
+        success: false,
+        error: '签文ID无效',
+      });
+      return;
+    }
+    const limit = parseInt(req.query.limit as string) || 50;
+    const offset = parseInt(req.query.offset as string) || 0;
+    const comments = getCommentsByFortuneId(fortuneId, limit, offset);
+    const totalCount = getCommentCountByFortuneId(fortuneId);
+    res.json({
+      success: true,
+      data: {
+        list: comments,
+        totalCount,
+      },
+    });
+  } catch (_error) {
+    res.status(500).json({
+      success: false,
+      error: '获取留言失败',
     });
   }
 });

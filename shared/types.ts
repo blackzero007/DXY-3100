@@ -67,3 +67,19 @@ export interface SubmitWishRequest {
   fortuneLevel?: FortuneLevel;
   color?: string;
 }
+
+export interface FortuneComment {
+  id: string;
+  fortuneId: number;
+  nickname: string;
+  content: string;
+  emoji: string;
+  createdAt: string;
+}
+
+export interface SubmitFortuneCommentRequest {
+  fortuneId: number;
+  nickname?: string;
+  content: string;
+  emoji?: string;
+}

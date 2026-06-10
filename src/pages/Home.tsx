@@ -7,6 +7,7 @@ import PosterModal from '../components/PosterModal';
 import InterpretationModal from '../components/InterpretationModal';
 import DailyFortuneCalendar from '../components/DailyFortuneCalendar';
 import DailyReminder from '../components/DailyReminder';
+import FortuneCommentBoard from '../components/FortuneCommentBoard';
 import useSoundStore from '../stores/useSoundStore';
 import { RefreshCw, Share2, Sparkles, ScrollText, X, Calendar, Scale } from 'lucide-react';
 import type { DrawHistoryItem } from '../../shared/types';
@@ -212,6 +213,10 @@ export default function Home() {
                 去许愿池许愿
               </button>
             </div>
+          )}
+
+          {showCard && currentFortune && (
+            <FortuneCommentBoard fortune={currentFortune} />
           )}
 
           {!showCard && isDrawing && (
