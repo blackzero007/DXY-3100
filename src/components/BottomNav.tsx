@@ -1,9 +1,10 @@
-import { Home, Heart, BarChart3, Sparkles, Scale } from 'lucide-react';
+import { Home, Heart, BarChart3, Sparkles, Scale, BookOpen } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 
 const navItems = [
   { path: '/', icon: Home, label: '求签' },
   { path: '/compare', icon: Scale, label: '对比' },
+  { path: '/encyclopedia', icon: BookOpen, label: '百科' },
   { path: '/wishing-pool', icon: Sparkles, label: '许愿' },
   { path: '/favorites', icon: Heart, label: '收藏' },
   { path: '/stats', icon: BarChart3, label: '统计' },

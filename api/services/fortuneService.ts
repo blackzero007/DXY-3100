@@ -133,10 +133,51 @@ function simulateInitialStats() {
 
 simulateInitialStats();
 
+function getAllFortunes(): Fortune[] {
+  return fortunes;
+}
+
+function getFortuneById(id: number): Fortune | undefined {
+  return fortunes.find(f => f.id === id);
+}
+
+function searchFortunes(keyword?: string, level?: FortuneLevel): Fortune[] {
+  let result = fortunes;
+
+  if (level) {
+    result = result.filter(f => f.level === level);
+  }
+
+  if (keyword && keyword.trim()) {
+    const query = keyword.trim().toLowerCase();
+    result = result.filter(f =>
+      f.fortune.toLowerCase().includes(query) ||
+      f.poem.toLowerCase().includes(query) ||
+      f.poemAuthor.toLowerCase().includes(query) ||
+      f.good.toLowerCase().includes(query) ||
+      f.bad.toLowerCase().includes(query) ||
+      f.luckyColor.toLowerCase().includes(query) ||
+      f.id.toString() === query
+    );
+  }
+
+  const levelOrder: Record<FortuneLevel, number> = {
+    '上上签': 0,
+    '上签': 1,
+    '中签': 2,
+    '下签': 3,
+  };
+
+  return result.sort((a, b) => levelOrder[a.level] - levelOrder[b.level] || a.id - b.id);
+}
+
 export {
   getRandomFortune,
   getRandomFortuneByCategory,
   compareFortunes,
   recordDraw,
   getStats,
+  getAllFortunes,
+  getFortuneById,
+  searchFortunes,
 };

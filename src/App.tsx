@@ -7,6 +7,7 @@ import Stats from "@/pages/Stats";
 import WishingPool from "@/pages/WishingPool";
 import WishWall from "@/pages/WishWall";
 import Compare from "@/pages/Compare";
+import FortuneEncyclopedia from "@/pages/FortuneEncyclopedia";
 import BottomNav from "@/components/BottomNav";
 import SoundToggle from "@/components/SoundToggle";
 import useSoundStore from "@/stores/useSoundStore";
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/wishing-pool" element={<WishingPool />} />
           <Route path="/wish-wall" element={<WishWall />} />
           <Route path="/compare" element={<Compare />} />
+          <Route path="/encyclopedia" element={<FortuneEncyclopedia />} />
         </Routes>
         <BottomNav />
       </div>
