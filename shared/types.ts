@@ -46,6 +46,15 @@ export interface StatsResponse {
   distribution: DistributionItem[];
 }
 
+export interface DailyStatsItem {
+  date: string;
+  totalDraws: number;
+}
+
+export interface StatsHistoryResponse {
+  dailyStats: DailyStatsItem[];
+}
+
 export interface Wish {
   id: string;
   content: string;

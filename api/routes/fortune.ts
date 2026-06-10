@@ -1,5 +1,5 @@
 import express, { type Request, type Response } from 'express';
-import { getRandomFortune, recordDraw, getStats, compareFortunes, getAllFortunes, getFortuneById, searchFortunes } from '../services/fortuneService.js';
+import { getRandomFortune, recordDraw, getStats, getStatsHistory, compareFortunes, getAllFortunes, getFortuneById, searchFortunes } from '../services/fortuneService.js';
 import { submitComment, getCommentsByFortuneId, getCommentCountByFortuneId } from '../services/fortuneCommentService.js';
 import type { FortuneLevel, SubmitFortuneCommentRequest } from '../../shared/types.js';
 
@@ -62,6 +62,21 @@ router.get('/stats', (_req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to get stats',
+    });
+  }
+});
+
+router.get('/stats/history', (_req: Request, res: Response) => {
+  try {
+    const history = getStatsHistory();
+    res.json({
+      success: true,
+      data: history,
+    });
+  } catch (_error) {
+    res.status(500).json({
+      success: false,
+      error: 'Failed to get stats history',
     });
   }
 });

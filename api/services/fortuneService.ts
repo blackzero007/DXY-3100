@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import type { Fortune, FortuneLevel, StatsResponse, FortuneCategory, CompareFortunesResponse } from '../../shared/types.js';
+import type { Fortune, FortuneLevel, StatsResponse, StatsHistoryResponse, DailyStatsItem, FortuneCategory, CompareFortunesResponse } from '../../shared/types.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -24,6 +24,8 @@ let dailyStats: {
   },
 };
 
+let historyStats: DailyStatsItem[] = [];
+
 function getTodayString(): string {
   return new Date().toISOString().split('T')[0];
 }
@@ -31,6 +33,13 @@ function getTodayString(): string {
 function checkAndResetDaily() {
   const today = getTodayString();
   if (dailyStats.date !== today) {
+    historyStats.push({
+      date: dailyStats.date,
+      totalDraws: dailyStats.totalDraws,
+    });
+    if (historyStats.length > 7) {
+      historyStats.shift();
+    }
     dailyStats = {
       date: today,
       totalDraws: 0,
@@ -42,6 +51,37 @@ function checkAndResetDaily() {
       },
     };
   }
+}
+
+function getDateStringDaysAgo(daysAgo: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  return date.toISOString().split('T')[0];
+}
+
+function getStatsHistory(): StatsHistoryResponse {
+  checkAndResetDaily();
+  
+  const result: DailyStatsItem[] = [];
+  for (let i = 6; i >= 0; i--) {
+    const date = getDateStringDaysAgo(i);
+    if (i === 0) {
+      result.push({
+        date,
+        totalDraws: dailyStats.totalDraws,
+      });
+    } else {
+      const historyItem = historyStats.find(item => item.date === date);
+      result.push({
+        date,
+        totalDraws: historyItem ? historyItem.totalDraws : 0,
+      });
+    }
+  }
+  
+  return {
+    dailyStats: result,
+  };
 }
 
 function loadFortunes() {
@@ -129,6 +169,17 @@ function simulateInitialStats() {
   levels.forEach((level) => {
     dailyStats.distribution[level] = Math.floor((weights[level] / totalWeight) * baseDraws);
   });
+  
+  historyStats = [];
+  for (let i = 6; i >= 1; i--) {
+    const date = getDateStringDaysAgo(i);
+    const variation = (Math.random() - 0.5) * 0.4;
+    const historicalDraws = Math.floor(baseDraws * (1 + variation));
+    historyStats.push({
+      date,
+      totalDraws: Math.max(50, historicalDraws),
+    });
+  }
 }
 
 simulateInitialStats();
@@ -177,6 +228,7 @@ export {
   compareFortunes,
   recordDraw,
   getStats,
+  getStatsHistory,
   getAllFortunes,
   getFortuneById,
   searchFortunes,

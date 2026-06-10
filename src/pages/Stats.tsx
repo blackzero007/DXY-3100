@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import useFortuneStore from '../stores/useFortuneStore';
 import { Users, TrendingUp, RefreshCw } from 'lucide-react';
-import type { DistributionItem } from '../../shared/types';
+import type { DistributionItem, DailyStatsItem } from '../../shared/types';
 
 const levelColors: Record<string, { fill: string; text: string; bg: string }> = {
   '上上签': { fill: '#F59E0B', text: 'text-amber-600', bg: 'bg-amber-100' },
@@ -99,13 +99,116 @@ function PieChart({ distribution }: { distribution: DistributionItem[] }) {
   );
 }
 
+function LineChart({ data }: { data: DailyStatsItem[] }) {
+  const width = 320;
+  const height = 180;
+  const padding = { top: 20, right: 20, bottom: 30, left: 40 };
+  const chartWidth = width - padding.left - padding.right;
+  const chartHeight = height - padding.top - padding.bottom;
+
+  if (data.length === 0) return null;
+
+  const maxValue = Math.max(...data.map((d) => d.totalDraws));
+  const minValue = Math.min(...data.map((d) => d.totalDraws));
+  const valueRange = maxValue - minValue || 1;
+
+  const points = data.map((item, index) => {
+    const x = padding.left + (index / (data.length - 1)) * chartWidth;
+    const y = padding.top + chartHeight - ((item.totalDraws - minValue) / valueRange) * chartHeight;
+    return { x, y, ...item };
+  });
+
+  const pathData = points
+    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`)
+    .join(' ');
+
+  const areaPath = `${pathData} L ${points[points.length - 1].x} ${padding.top + chartHeight} L ${points[0].x} ${padding.top + chartHeight} Z`;
+
+  const formatDate = (dateStr: string) => {
+    const date = new Date(dateStr);
+    return `${date.getMonth() + 1}/${date.getDate()}`;
+  };
+
+  const yTicks = 4;
+  const yTickValues = [];
+  for (let i = 0; i <= yTicks; i++) {
+    yTickValues.push(minValue + (valueRange * i) / yTicks);
+  }
+
+  return (
+    <div className="relative">
+      <svg width={width} height={height} className="mx-auto">
+        <defs>
+          <linearGradient id="lineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#DC2626" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#DC2626" stopOpacity="0.05" />
+          </linearGradient>
+        </defs>
+
+        {yTickValues.map((value, i) => {
+          const y = padding.top + chartHeight - ((value - minValue) / valueRange) * chartHeight;
+          return (
+            <g key={i}>
+              <line
+                x1={padding.left}
+                y1={y}
+                x2={width - padding.right}
+                y2={y}
+                stroke="#E5E7EB"
+                strokeWidth="1"
+                strokeDasharray="4,4"
+              />
+              <text
+                x={padding.left - 8}
+                y={y + 4}
+                textAnchor="end"
+                fontSize="10"
+                fill="#9CA3AF"
+              >
+                {Math.round(value)}
+              </text>
+            </g>
+          );
+        })}
+
+        <path d={areaPath} fill="url(#lineGradient)" />
+
+        <path
+          d={pathData}
+          fill="none"
+          stroke="#DC2626"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {points.map((point, i) => (
+          <g key={i}>
+            <circle cx={point.x} cy={point.y} r="5" fill="white" stroke="#DC2626" strokeWidth="2" />
+            <circle cx={point.x} cy={point.y} r="2" fill="#DC2626" />
+            <text
+              x={point.x}
+              y={height - padding.bottom + 18}
+              textAnchor="middle"
+              fontSize="11"
+              fill="#6B7280"
+            >
+              {formatDate(point.date)}
+            </text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 export default function Stats() {
-  const { stats, fetchStats } = useFortuneStore();
+  const { stats, statsHistory, fetchStats, fetchStatsHistory } = useFortuneStore();
   const [isLoading, setIsLoading] = useState(true);
 
   const loadStats = async () => {
     setIsLoading(true);
-    await fetchStats();
+    await Promise.all([fetchStats(), fetchStatsHistory()]);
     setIsLoading(false);
   };
 
@@ -185,6 +288,18 @@ export default function Stats() {
                 })}
               </div>
             </div>
+
+            {statsHistory && statsHistory.dailyStats.length > 0 && (
+              <div className="paper-texture gold-border rounded-lg p-6">
+                <h2 className="font-display text-xl text-center text-ink-800 mb-4">
+                  近7天抽签趋势
+                </h2>
+                <p className="text-center text-ink-500 text-sm mb-4">
+                  每日抽签总人数变化
+                </p>
+                <LineChart data={statsHistory.dailyStats} />
+              </div>
+            )}
 
             <div className="paper-texture rounded-lg border border-gold-200 p-4">
               <div className="flex items-center gap-2 text-gold-600 mb-2">
