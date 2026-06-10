@@ -5,6 +5,7 @@ import { getLocalDateString } from '../lib/utils';
 interface FortuneState {
   currentFortune: Fortune | null;
   compareFortunes: CompareFortunesResponse | null;
+  compareError: string | null;
   favorites: Favorite[];
   drawHistory: DrawHistoryItem[];
   stats: StatsResponse | null;
@@ -15,6 +16,7 @@ interface FortuneState {
   drawFortune: () => Promise<void>;
   compareFortunesDraw: () => Promise<void>;
   clearCompareFortunes: () => void;
+  clearCompareError: () => void;
   fetchStats: () => Promise<void>;
   addFavorite: (fortune: Fortune) => void;
   removeFavorite: (id: string) => void;
@@ -36,6 +38,7 @@ function getTodayString(): string {
 const useFortuneStore = create<FortuneState>((set, get) => ({
   currentFortune: null,
   compareFortunes: null,
+  compareError: null,
   favorites: [],
   drawHistory: [],
   stats: null,
@@ -47,6 +50,9 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
     set({ isDrawing: true });
     try {
       const response = await fetch('/api/fortune/draw');
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
       const result = await response.json();
       if (result.success) {
         set({
@@ -56,6 +62,8 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
         });
         localStorage.setItem(TODAY_DRAWN_KEY, getTodayString());
         get().addDrawHistory(result.data);
+      } else {
+        set({ isDrawing: false });
       }
     } catch (error) {
       console.error('Failed to draw fortune:', error);
@@ -64,26 +72,56 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
   },
 
   compareFortunesDraw: async () => {
-    set({ isComparing: true, compareFortunes: null });
+    set({ isComparing: true, compareFortunes: null, compareError: null });
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
     try {
-      const response = await fetch('/api/fortune/compare');
+      const response = await fetch('/api/fortune/compare', {
+        signal: controller.signal,
+      });
+      clearTimeout(timeoutId);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
       const result = await response.json();
       if (result.success) {
         set({
           compareFortunes: result.data,
           isComparing: false,
+          compareError: null,
         });
         get().addDrawHistory(result.data.career);
         get().addDrawHistory(result.data.relationship);
+      } else {
+        set({
+          isComparing: false,
+          compareError: result.error || '抽取签文失败，请重试',
+        });
       }
     } catch (error) {
       console.error('Failed to compare fortunes:', error);
-      set({ isComparing: false });
+      clearTimeout(timeoutId);
+      let errorMsg = '网络错误，请检查网络连接后重试';
+      if (error instanceof Error) {
+        if (error.name === 'AbortError') {
+          errorMsg = '请求超时，请稍后重试';
+        } else if (error.message.includes('HTTP')) {
+          errorMsg = '服务器错误，请稍后重试';
+        }
+      }
+      set({
+        isComparing: false,
+        compareError: errorMsg,
+      });
     }
   },
 
   clearCompareFortunes: () => {
     set({ compareFortunes: null });
+  },
+
+  clearCompareError: () => {
+    set({ compareError: null });
   },
 
   fetchStats: async () => {

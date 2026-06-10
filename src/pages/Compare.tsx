@@ -3,12 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import useFortuneStore from '../stores/useFortuneStore';
 import FortuneCard from '../components/FortuneCard';
 import InterpretationModal from '../components/InterpretationModal';
-import { RefreshCw, Briefcase, Heart, ArrowLeft, Sparkles, Scale } from 'lucide-react';
+import { RefreshCw, Briefcase, Heart, ArrowLeft, Sparkles, Scale, AlertTriangle, X } from 'lucide-react';
 import type { Fortune } from '../../shared/types';
 
 export default function Compare() {
   const navigate = useNavigate();
-  const { compareFortunes, isComparing, compareFortunesDraw, clearCompareFortunes, isFavorited, addFavorite, removeFavorite, loadFavorites } = useFortuneStore();
+  const { compareFortunes, isComparing, compareError, compareFortunesDraw, clearCompareFortunes, clearCompareError, isFavorited, addFavorite, removeFavorite, loadFavorites } = useFortuneStore();
   const [showCards, setShowCards] = useState(false);
   const [showInterpretation, setShowInterpretation] = useState(false);
   const [interpretationFortune, setInterpretationFortune] = useState<Fortune | null>(null);
@@ -27,6 +27,7 @@ export default function Compare() {
   const handleDraw = () => {
     setShowCards(false);
     clearCompareFortunes();
+    clearCompareError();
     compareFortunesDraw();
   };
 
@@ -96,30 +97,55 @@ export default function Compare() {
 
       {!compareFortunes ? (
         <div className="flex-1 flex flex-col items-center justify-center animate-fade-in">
-          <div className="text-center mb-8">
-            <div className="flex justify-center gap-8 mb-6">
-              <div className="text-center">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center mx-auto mb-3 shadow-lg">
-                  <Briefcase className="w-10 h-10 text-blue-600" />
+          {compareError && (
+            <div className="w-full max-w-md mb-6 animate-fade-in">
+              <div className="bg-red-50 border border-red-200 rounded-xl p-4 shadow-sm">
+                <div className="flex items-start gap-3">
+                  <div className="flex-shrink-0 mt-0.5">
+                    <AlertTriangle className="w-5 h-5 text-red-500" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-serif text-red-800 font-medium mb-1">抽取失败</h3>
+                    <p className="text-red-600 text-sm">{compareError}</p>
+                  </div>
+                  <button
+                    onClick={clearCompareError}
+                    className="flex-shrink-0 p-1 rounded-full hover:bg-red-100 transition-colors"
+                    title="关闭提示"
+                  >
+                    <X className="w-4 h-4 text-red-400" />
+                  </button>
                 </div>
-                <p className="font-serif text-ink-700">事业运势</p>
-              </div>
-              <div className="flex items-center">
-                <Sparkles className="w-8 h-8 text-gold-500 animate-pulse" />
-              </div>
-              <div className="text-center">
-                <div className="w-20 h-20 rounded-full bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mx-auto mb-3 shadow-lg">
-                  <Heart className="w-10 h-10 text-pink-600" />
-                </div>
-                <p className="font-serif text-ink-700">感情运势</p>
               </div>
             </div>
-            <p className="text-ink-500 font-serif max-w-md mx-auto">
-              心诚则灵，点击下方按钮同时抽取两支签文，
-              <br />
-              对比今日事业与感情的运势差异
-            </p>
-          </div>
+          )}
+
+          {!compareError && (
+            <div className="text-center mb-8">
+              <div className="flex justify-center gap-8 mb-6">
+                <div className="text-center">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <Briefcase className="w-10 h-10 text-blue-600" />
+                  </div>
+                  <p className="font-serif text-ink-700">事业运势</p>
+                </div>
+                <div className="flex items-center">
+                  <Sparkles className="w-8 h-8 text-gold-500 animate-pulse" />
+                </div>
+                <div className="text-center">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-br from-pink-100 to-pink-200 flex items-center justify-center mx-auto mb-3 shadow-lg">
+                    <Heart className="w-10 h-10 text-pink-600" />
+                  </div>
+                  <p className="font-serif text-ink-700">感情运势</p>
+                </div>
+              </div>
+              <p className="text-ink-500 font-serif max-w-md mx-auto">
+                心诚则灵，点击下方按钮同时抽取两支签文，
+                <br />
+                对比今日事业与感情的运势差异
+              </p>
+            </div>
+          )}
 
           {isComparing ? (
             <div className="text-center py-12">
@@ -138,8 +164,17 @@ export default function Compare() {
                 active:scale-95
               "
             >
-              <Sparkles className="w-5 h-5" />
-              同时抽取两支签
+              {compareError ? (
+                <>
+                  <RefreshCw className="w-5 h-5" />
+                  重新抽取
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-5 h-5" />
+                  同时抽取两支签
+                </>
+              )}
             </button>
           )}
         </div>
@@ -200,32 +235,30 @@ export default function Compare() {
             </div>
           </div>
 
-          {showCards && (
-            <div className="mt-8 flex flex-col items-center gap-4 animate-fade-in">
-              <button
-                onClick={handleDraw}
-                disabled={isComparing}
-                className="
-                  flex items-center gap-2 px-8 py-3
-                  bg-gradient-to-r from-gold-400 to-gold-500
-                  text-white rounded-full font-serif text-sm
-                  shadow-md hover:shadow-lg
-                  transition-all duration-300
-                  active:scale-95
-                  disabled:opacity-50 disabled:cursor-not-allowed
-                "
-              >
-                <RefreshCw className={`w-4 h-4 ${isComparing ? 'animate-spin' : ''}`} />
-                重新对比
-              </button>
-            </div>
-          )}
-
-          {!showCards && isComparing && (
+          {isComparing ? (
             <div className="text-center py-20">
               <div className="animate-spin w-12 h-12 border-4 border-gold-300 border-t-vermilion-500 rounded-full mx-auto mb-4" />
               <p className="text-ink-500 font-serif">正在求签...</p>
             </div>
+          ) : (
+            showCards && (
+              <div className="mt-8 flex flex-col items-center gap-4 animate-fade-in">
+                <button
+                  onClick={handleDraw}
+                  className="
+                    flex items-center gap-2 px-8 py-3
+                    bg-gradient-to-r from-gold-400 to-gold-500
+                    text-white rounded-full font-serif text-sm
+                    shadow-md hover:shadow-lg
+                    transition-all duration-300
+                    active:scale-95
+                  "
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  重新对比
+                </button>
+              </div>
+            )
           )}
         </div>
       )}
