@@ -6,6 +6,7 @@ import FortuneCard from '../components/FortuneCard';
 import PosterModal from '../components/PosterModal';
 import InterpretationModal from '../components/InterpretationModal';
 import DailyFortuneCalendar from '../components/DailyFortuneCalendar';
+import DailyReminder from '../components/DailyReminder';
 import useSoundStore from '../stores/useSoundStore';
 import { RefreshCw, Share2, Sparkles, ScrollText, X, Calendar, Scale } from 'lucide-react';
 import type { DrawHistoryItem } from '../../shared/types';
@@ -92,18 +93,21 @@ export default function Home() {
     <div className="min-h-screen pb-20 flex flex-col items-center justify-center px-4 py-8">
       <div className="w-full max-w-md mb-8 animate-fade-in">
         <div className="flex items-center justify-between mb-2">
-          <button
-            onClick={() => { playClick(); setShowCalendar(true); }}
-            className="
-              p-2 rounded-full bg-white/60 backdrop-blur-sm
-              text-ink-500 hover:text-vermilion-500 hover:bg-white/80
-              transition-all duration-300
-              shadow-sm hover:shadow
-            "
-            title="运势日历"
-          >
-            <Calendar className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => { playClick(); setShowCalendar(true); }}
+              className="
+                p-2 rounded-full bg-white/60 backdrop-blur-sm
+                text-ink-500 hover:text-vermilion-500 hover:bg-white/80
+                transition-all duration-300
+                shadow-sm hover:shadow
+              "
+              title="运势日历"
+            >
+              <Calendar className="w-5 h-5" />
+            </button>
+            <DailyReminder />
+          </div>
           <h1 className="font-display text-4xl md:text-5xl text-vermilion-600">
             每日幸运签
           </h1>
