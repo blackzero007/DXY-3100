@@ -15,8 +15,15 @@ const lanternColors = [
   '#FF9F43',
 ];
 
+function getLocalDateString(date: Date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 function getTodayString(): string {
-  return new Date().toISOString().split('T')[0];
+  return getLocalDateString();
 }
 
 function generateId(): string {
@@ -72,7 +79,7 @@ function addBlessing(wishId: string): Wish {
 
 function getStats(): WishingPoolStats {
   const today = getTodayString();
-  const todayWishes = wishes.filter(w => w.createdAt.split('T')[0] === today).length;
+  const todayWishes = wishes.filter(w => getLocalDateString(new Date(w.createdAt)) === today).length;
 
   return {
     totalWishes: wishes.length,
