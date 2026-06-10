@@ -14,18 +14,19 @@ import ThemeToggle from "@/components/ThemeToggle";
 import Toast from "@/components/Toast";
 import useSoundStore from "@/stores/useSoundStore";
 import useFortuneStore from "@/stores/useFortuneStore";
-import { useTheme } from "@/hooks/useTheme";
+import useThemeStore from "@/stores/useThemeStore";
 
 export default function App() {
   const { initSound } = useSoundStore();
   const { loadFavorites, checkStatsNewTip } = useFortuneStore();
-  useTheme();
+  const initTheme = useThemeStore(state => state.initTheme);
 
   useEffect(() => {
+    initTheme();
     initSound();
     loadFavorites();
     checkStatsNewTip();
-  }, [initSound, loadFavorites, checkStatsNewTip]);
+  }, [initTheme, initSound, loadFavorites, checkStatsNewTip]);
 
   return (
     <Router>

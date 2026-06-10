@@ -1,8 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import useFortuneStore from '../stores/useFortuneStore';
+import useThemeStore from '../stores/useThemeStore';
 import { Users, TrendingUp, RefreshCw, Trophy, Medal } from 'lucide-react';
 import type { DistributionItem, DailyStatsItem, HotFortuneItem } from '../../shared/types';
-import { useTheme } from '../hooks/useTheme';
 
 const levelColors: Record<string, { fill: string; text: string; bg: string }> = {
   '上上签': { fill: '#F59E0B', text: 'text-amber-600 dark:text-amber-300', bg: 'bg-amber-100 dark:bg-amber-900/30' },
@@ -12,7 +12,8 @@ const levelColors: Record<string, { fill: string; text: string; bg: string }> = 
 };
 
 function PieChart({ distribution }: { distribution: DistributionItem[] }) {
-  const { isDark } = useTheme();
+  const isDark = useThemeStore(state => state.isDark);
+  const theme = useThemeStore(state => state.theme);
   const size = 200;
   const center = size / 2;
   const radius = 80;
@@ -58,27 +59,24 @@ function PieChart({ distribution }: { distribution: DistributionItem[] }) {
   const strokeColor = isDark ? '#2a2218' : '#ffffff';
   const titleColor = isDark ? '#e8dcc8' : '#1A1A1A';
   const subtitleColor = isDark ? '#a39480' : '#6B7280';
+  const filterId = `pie-shadow-${theme}`;
 
   return (
     <div className="relative">
-      <svg width={size} height={size} className="mx-auto">
+      <svg key={theme} width={size} height={size} className="mx-auto">
         <defs>
-          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <filter id={filterId} x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="2" stdDeviation="4" floodOpacity={isDark ? "0.4" : "0.1"} />
           </filter>
         </defs>
         {paths.map((p, i) => (
           <path
-            key={i}
+            key={`${theme}-${i}`}
             d={p.path}
             fill={p.color}
             stroke={strokeColor}
             strokeWidth="2"
-            filter="url(#shadow)"
-            style={{
-              opacity: 0,
-              animation: `fadeIn 0.5s ease-out ${i * 0.1 + 0.2}s forwards`,
-            }}
+            filter={`url(#${filterId})`}
           />
         ))}
         <text
@@ -106,7 +104,8 @@ function PieChart({ distribution }: { distribution: DistributionItem[] }) {
 }
 
 function LineChart({ data }: { data: DailyStatsItem[] }) {
-  const { isDark } = useTheme();
+  const isDark = useThemeStore(state => state.isDark);
+  const theme = useThemeStore(state => state.theme);
   const width = 320;
   const height = 180;
   const padding = { top: 20, right: 20, bottom: 30, left: 40 };
@@ -144,23 +143,24 @@ function LineChart({ data }: { data: DailyStatsItem[] }) {
 
   const gridColor = isDark ? '#3a2e20' : '#E5E7EB';
   const textColor = isDark ? '#a39480' : '#9CA3AF';
-  const axisColor = isDark ? '#8E7B28' : '#DC2626';
+  const axisColor = isDark ? '#B8962F' : '#DC2626';
   const circleFill = isDark ? '#2a2218' : '#ffffff';
+  const gradientId = `line-gradient-${theme}`;
 
   return (
     <div className="relative">
-      <svg width={width} height={height} className="mx-auto">
+      <svg key={theme} width={width} height={height} className="mx-auto">
         <defs>
-          <linearGradient id="lineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor={isDark ? '#B8962F' : '#DC2626'} stopOpacity={isDark ? "0.35" : "0.3"} />
-            <stop offset="100%" stopColor={isDark ? '#B8962F' : '#DC2626'} stopOpacity={isDark ? "0.1" : "0.05"} />
+          <linearGradient id={gradientId} x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor={axisColor} stopOpacity={isDark ? "0.35" : "0.3"} />
+            <stop offset="100%" stopColor={axisColor} stopOpacity={isDark ? "0.1" : "0.05"} />
           </linearGradient>
         </defs>
 
         {yTickValues.map((value, i) => {
           const y = padding.top + chartHeight - ((value - minValue) / valueRange) * chartHeight;
           return (
-            <g key={i}>
+            <g key={`${theme}-tick-${i}`}>
               <line
                 x1={padding.left}
                 y1={y}
@@ -183,7 +183,7 @@ function LineChart({ data }: { data: DailyStatsItem[] }) {
           );
         })}
 
-        <path d={areaPath} fill="url(#lineGradient)" />
+        <path d={areaPath} fill={`url(#${gradientId})`} />
 
         <path
           d={pathData}
@@ -195,7 +195,7 @@ function LineChart({ data }: { data: DailyStatsItem[] }) {
         />
 
         {points.map((point, i) => (
-          <g key={i}>
+          <g key={`${theme}-point-${i}`}>
             <circle cx={point.x} cy={point.y} r="5" fill={circleFill} stroke={axisColor} strokeWidth="2" />
             <circle cx={point.x} cy={point.y} r="2" fill={axisColor} />
             <text
