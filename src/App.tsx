@@ -11,13 +11,17 @@ import FortuneEncyclopedia from "@/pages/FortuneEncyclopedia";
 import BottomNav from "@/components/BottomNav";
 import SoundToggle from "@/components/SoundToggle";
 import useSoundStore from "@/stores/useSoundStore";
+import useFortuneStore from "@/stores/useFortuneStore";
 
 export default function App() {
   const { initSound } = useSoundStore();
+  const { loadFavorites, checkStatsNewTip } = useFortuneStore();
 
   useEffect(() => {
     initSound();
-  }, [initSound]);
+    loadFavorites();
+    checkStatsNewTip();
+  }, [initSound, loadFavorites, checkStatsNewTip]);
 
   return (
     <Router>

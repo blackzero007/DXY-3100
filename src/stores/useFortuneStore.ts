@@ -15,6 +15,8 @@ interface FortuneState {
   todayDrawn: boolean;
   todayDrawTime: string | null;
   isTodayFortuneLoaded: boolean;
+  unreadFavoriteCount: number;
+  showStatsNewTip: boolean;
 
   drawFortune: () => Promise<void>;
   compareFortunesDraw: () => Promise<void>;
@@ -30,11 +32,16 @@ interface FortuneState {
   addDrawHistory: (fortune: Fortune, drawnAt?: string) => void;
   clearDrawHistory: () => void;
   loadTodayFortuneFromHistory: () => void;
+  clearUnreadFavorites: () => void;
+  markStatsVisited: () => void;
+  checkStatsNewTip: () => void;
 }
 
 const FAVORITES_KEY = 'fortune_favorites';
 const TODAY_DRAWN_KEY = 'fortune_today_drawn';
 const DRAW_HISTORY_KEY = 'fortune_draw_history';
+const UNREAD_FAVORITES_KEY = 'fortune_unread_favorites';
+const LAST_STATS_VISIT_KEY = 'fortune_last_stats_visit';
 
 function getTodayString(): string {
   return getLocalDateString();
@@ -53,6 +60,8 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
   todayDrawn: false,
   todayDrawTime: null,
   isTodayFortuneLoaded: false,
+  unreadFavoriteCount: 0,
+  showStatsNewTip: false,
 
   drawFortune: async () => {
     set({ isDrawing: true });
@@ -161,15 +170,17 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
   },
 
   addFavorite: (fortune: Fortune) => {
-    const { favorites } = get();
+    const { favorites, unreadFavoriteCount } = get();
     const newFavorite: Favorite = {
       id: `${fortune.id}-${Date.now()}`,
       fortune,
       date: getTodayString(),
     };
     const updated = [...favorites, newFavorite];
-    set({ favorites: updated });
+    const newUnreadCount = unreadFavoriteCount + 1;
+    set({ favorites: updated, unreadFavoriteCount: newUnreadCount });
     localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
+    localStorage.setItem(UNREAD_FAVORITES_KEY, String(newUnreadCount));
   },
 
   removeFavorite: (id: string) => {
@@ -193,6 +204,10 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
       const todayDrawnStr = localStorage.getItem(TODAY_DRAWN_KEY);
       if (todayDrawnStr === getTodayString()) {
         set({ todayDrawn: true });
+      }
+      const unreadStr = localStorage.getItem(UNREAD_FAVORITES_KEY);
+      if (unreadStr) {
+        set({ unreadFavoriteCount: parseInt(unreadStr, 10) || 0 });
       }
     } catch (error) {
       console.error('Failed to load favorites:', error);
@@ -257,6 +272,28 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
   clearDrawHistory: () => {
     set({ drawHistory: [] });
     localStorage.removeItem(DRAW_HISTORY_KEY);
+  },
+
+  clearUnreadFavorites: () => {
+    set({ unreadFavoriteCount: 0 });
+    localStorage.setItem(UNREAD_FAVORITES_KEY, '0');
+  },
+
+  markStatsVisited: () => {
+    set({ showStatsNewTip: false });
+    localStorage.setItem(LAST_STATS_VISIT_KEY, getTodayString());
+  },
+
+  checkStatsNewTip: () => {
+    try {
+      const lastVisit = localStorage.getItem(LAST_STATS_VISIT_KEY);
+      const today = getTodayString();
+      if (lastVisit !== today) {
+        set({ showStatsNewTip: true });
+      }
+    } catch (error) {
+      console.error('Failed to check stats new tip:', error);
+    }
   },
 }));
 

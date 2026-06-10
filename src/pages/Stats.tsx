@@ -203,7 +203,7 @@ function LineChart({ data }: { data: DailyStatsItem[] }) {
 }
 
 export default function Stats() {
-  const { stats, statsHistory, fetchStats, fetchStatsHistory } = useFortuneStore();
+  const { stats, statsHistory, fetchStats, fetchStatsHistory, markStatsVisited } = useFortuneStore();
   const [isLoading, setIsLoading] = useState(true);
 
   const loadStats = async () => {
@@ -214,7 +214,8 @@ export default function Stats() {
 
   useEffect(() => {
     loadStats();
-  }, []);
+    markStatsVisited();
+  }, [loadStats, markStatsVisited]);
 
   return (
     <div className="min-h-screen pb-20 px-4 py-6">

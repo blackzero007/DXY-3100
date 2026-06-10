@@ -23,7 +23,7 @@ const levelActiveColors: Record<string, string> = {
 const filterLevels: Array<'全部' | FortuneLevel> = ['全部', '上上签', '上签', '中签', '下签'];
 
 export default function Favorites() {
-  const { favorites, removeFavorite, loadFavorites } = useFortuneStore();
+  const { favorites, removeFavorite, loadFavorites, clearUnreadFavorites } = useFortuneStore();
   const [selectedFortune, setSelectedFortune] = useState<Favorite | null>(null);
   const [showPoster, setShowPoster] = useState(false);
   const [showInterpretation, setShowInterpretation] = useState(false);
@@ -38,7 +38,8 @@ export default function Favorites() {
 
   useEffect(() => {
     loadFavorites();
-  }, [loadFavorites]);
+    clearUnreadFavorites();
+  }, [loadFavorites, clearUnreadFavorites]);
 
   const handleDelete = (e: React.MouseEvent, fav: Favorite) => {
     e.stopPropagation();
