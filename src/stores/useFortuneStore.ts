@@ -1,16 +1,20 @@
 import { create } from 'zustand';
-import type { Fortune, Favorite, StatsResponse, DrawHistoryItem } from '../../shared/types';
+import type { Fortune, Favorite, StatsResponse, DrawHistoryItem, CompareFortunesResponse } from '../../shared/types';
 import { getLocalDateString } from '../lib/utils';
 
 interface FortuneState {
   currentFortune: Fortune | null;
+  compareFortunes: CompareFortunesResponse | null;
   favorites: Favorite[];
   drawHistory: DrawHistoryItem[];
   stats: StatsResponse | null;
   isDrawing: boolean;
+  isComparing: boolean;
   todayDrawn: boolean;
 
   drawFortune: () => Promise<void>;
+  compareFortunesDraw: () => Promise<void>;
+  clearCompareFortunes: () => void;
   fetchStats: () => Promise<void>;
   addFavorite: (fortune: Fortune) => void;
   removeFavorite: (id: string) => void;
@@ -31,10 +35,12 @@ function getTodayString(): string {
 
 const useFortuneStore = create<FortuneState>((set, get) => ({
   currentFortune: null,
+  compareFortunes: null,
   favorites: [],
   drawHistory: [],
   stats: null,
   isDrawing: false,
+  isComparing: false,
   todayDrawn: false,
 
   drawFortune: async () => {
@@ -55,6 +61,29 @@ const useFortuneStore = create<FortuneState>((set, get) => ({
       console.error('Failed to draw fortune:', error);
       set({ isDrawing: false });
     }
+  },
+
+  compareFortunesDraw: async () => {
+    set({ isComparing: true, compareFortunes: null });
+    try {
+      const response = await fetch('/api/fortune/compare');
+      const result = await response.json();
+      if (result.success) {
+        set({
+          compareFortunes: result.data,
+          isComparing: false,
+        });
+        get().addDrawHistory(result.data.career);
+        get().addDrawHistory(result.data.relationship);
+      }
+    } catch (error) {
+      console.error('Failed to compare fortunes:', error);
+      set({ isComparing: false });
+    }
+  },
+
+  clearCompareFortunes: () => {
+    set({ compareFortunes: null });
   },
 
   fetchStats: async () => {

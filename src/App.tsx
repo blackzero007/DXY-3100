@@ -5,6 +5,7 @@ import History from "@/pages/History";
 import Stats from "@/pages/Stats";
 import WishingPool from "@/pages/WishingPool";
 import WishWall from "@/pages/WishWall";
+import Compare from "@/pages/Compare";
 import BottomNav from "@/components/BottomNav";
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/stats" element={<Stats />} />
           <Route path="/wishing-pool" element={<WishingPool />} />
           <Route path="/wish-wall" element={<WishWall />} />
+          <Route path="/compare" element={<Compare />} />
         </Routes>
         <BottomNav />
       </div>

@@ -6,9 +6,8 @@ import FortuneCard from '../components/FortuneCard';
 import PosterModal from '../components/PosterModal';
 import InterpretationModal from '../components/InterpretationModal';
 import DailyFortuneCalendar from '../components/DailyFortuneCalendar';
-import { RefreshCw, Share2, Sparkles, ScrollText, X, Calendar } from 'lucide-react';
+import { RefreshCw, Share2, Sparkles, ScrollText, X, Calendar, Scale } from 'lucide-react';
 import type { DrawHistoryItem } from '../../shared/types';
-import { getLocalDateString } from '../lib/utils';
 
 export default function Home() {
   const navigate = useNavigate();
@@ -115,6 +114,22 @@ export default function Home() {
             isDrawing={isDrawing}
             disabled={false}
           />
+          <div className="mt-8 text-center">
+            <button
+              onClick={() => navigate('/compare')}
+              className="
+                inline-flex items-center gap-2 px-6 py-3
+                bg-white border-2 border-gold-300 text-gold-600
+                rounded-full font-serif text-sm
+                hover:bg-gold-50 hover:border-gold-400
+                transition-all duration-300
+                active:scale-95
+              "
+            >
+              <Scale className="w-4 h-4" />
+              签文对比：事业 vs 感情
+            </button>
+          </div>
         </div>
       ) : (
         <div className="w-full max-w-md">

@@ -9,7 +9,8 @@
     "poemAuthor": "李白《行路难》",
     "luckyNumber": 8,
     "luckyColor": "赤金",
-    "luckyColorHex": "#D4AF37"
+    "luckyColorHex": "#D4AF37",
+    "category": "career"
   },
   {
     "id": 2,
@@ -21,7 +22,8 @@
     "poemAuthor": "孟郊《登科后》",
     "luckyNumber": 6,
     "luckyColor": "桃红",
-    "luckyColorHex": "#F5B7B1"
+    "luckyColorHex": "#F5B7B1",
+    "category": "general"
   },
   {
     "id": 3,
@@ -33,7 +35,8 @@
     "poemAuthor": "李白《将进酒》",
     "luckyNumber": 9,
     "luckyColor": "琥珀",
-    "luckyColorHex": "#FFBF00"
+    "luckyColorHex": "#FFBF00",
+    "category": "career"
   },
   {
     "id": 4,
@@ -45,7 +48,8 @@
     "poemAuthor": "李商隐《无题》",
     "luckyNumber": 2,
     "luckyColor": "胭脂",
-    "luckyColorHex": "#9B2335"
+    "luckyColorHex": "#9B2335",
+    "category": "relationship"
   },
   {
     "id": 5,
@@ -57,7 +61,8 @@
     "poemAuthor": "杜甫《望岳》",
     "luckyNumber": 7,
     "luckyColor": "藏青",
-    "luckyColorHex": "#2E4A62"
+    "luckyColorHex": "#2E4A62",
+    "category": "career"
   },
   {
     "id": 6,
@@ -69,7 +74,8 @@
     "poemAuthor": "陶渊明《饮酒》",
     "luckyNumber": 3,
     "luckyColor": "松绿",
-    "luckyColorHex": "#50C878"
+    "luckyColorHex": "#50C878",
+    "category": "general"
   },
   {
     "id": 7,
@@ -81,7 +87,8 @@
     "poemAuthor": "王勃《送杜少府之任蜀州》",
     "luckyNumber": 5,
     "luckyColor": "月白",
-    "luckyColorHex": "#D6ECF0"
+    "luckyColorHex": "#D6ECF0",
+    "category": "general"
   },
   {
     "id": 8,
@@ -93,7 +100,8 @@
     "poemAuthor": "韩愈《古今贤文》",
     "luckyNumber": 1,
     "luckyColor": "靛蓝",
-    "luckyColorHex": "#3F51B5"
+    "luckyColorHex": "#3F51B5",
+    "category": "career"
   },
   {
     "id": 9,
@@ -105,7 +113,8 @@
     "poemAuthor": "李白《早发白帝城》",
     "luckyNumber": 18,
     "luckyColor": "天青",
-    "luckyColorHex": "#8FD6E1"
+    "luckyColorHex": "#8FD6E1",
+    "category": "general"
   },
   {
     "id": 10,
@@ -117,7 +126,8 @@
     "poemAuthor": "刘禹锡《酬乐天扬州初逢席上见赠》",
     "luckyNumber": 24,
     "luckyColor": "嫩绿",
-    "luckyColorHex": "#90EE90"
+    "luckyColorHex": "#90EE90",
+    "category": "general"
   },
   {
     "id": 11,
@@ -129,7 +139,8 @@
     "poemAuthor": "《孟子·公孙丑下》",
     "luckyNumber": 12,
     "luckyColor": "藕粉",
-    "luckyColorHex": "#E6C1C1"
+    "luckyColorHex": "#E6C1C1",
+    "category": "career"
   },
   {
     "id": 12,
@@ -141,7 +152,8 @@
     "poemAuthor": "《庄子·渔父》",
     "luckyNumber": 33,
     "luckyColor": "青莲",
-    "luckyColorHex": "#7FFFD4"
+    "luckyColorHex": "#7FFFD4",
+    "category": "general"
   },
   {
     "id": 13,
@@ -153,7 +165,8 @@
     "poemAuthor": "《荀子·劝学》",
     "luckyNumber": 21,
     "luckyColor": "橘黄",
-    "luckyColorHex": "#FFA500"
+    "luckyColorHex": "#FFA500",
+    "category": "career"
   },
   {
     "id": 14,
@@ -165,7 +178,8 @@
     "poemAuthor": "李涉《题鹤林寺僧舍》",
     "luckyNumber": 15,
     "luckyColor": "米白",
-    "luckyColorHex": "#F5F5DC"
+    "luckyColorHex": "#F5F5DC",
+    "category": "relationship"
   },
   {
     "id": 15,
@@ -177,7 +191,8 @@
     "poemAuthor": "《警世贤文》",
     "luckyNumber": 27,
     "luckyColor": "银灰",
-    "luckyColorHex": "#A9A9A9"
+    "luckyColorHex": "#A9A9A9",
+    "category": "career"
   },
   {
     "id": 16,
@@ -189,7 +204,8 @@
     "poemAuthor": "陆游《游山西村》",
     "luckyNumber": 36,
     "luckyColor": "曙红",
-    "luckyColorHex": "#FFE4E1"
+    "luckyColorHex": "#FFE4E1",
+    "category": "general"
   },
   {
     "id": 17,
@@ -201,7 +217,8 @@
     "poemAuthor": "《老子》",
     "luckyNumber": 42,
     "luckyColor": "赭石",
-    "luckyColorHex": "#8E4585"
+    "luckyColorHex": "#8E4585",
+    "category": "career"
   },
   {
     "id": 18,
@@ -213,7 +230,8 @@
     "poemAuthor": "纪晓岚",
     "luckyNumber": 16,
     "luckyColor": "豆绿",
-    "luckyColorHex": "#6B8E23"
+    "luckyColorHex": "#6B8E23",
+    "category": "general"
   },
   {
     "id": 19,
@@ -225,7 +243,8 @@
     "poemAuthor": "《论语·述而》",
     "luckyNumber": 3,
     "luckyColor": "黛蓝",
-    "luckyColorHex": "#3A5F8B"
+    "luckyColorHex": "#3A5F8B",
+    "category": "career"
   },
   {
     "id": 20,
@@ -237,7 +256,8 @@
     "poemAuthor": "李绅《悯农》",
     "luckyNumber": 28,
     "luckyColor": "金黄",
-    "luckyColorHex": "#FFD700"
+    "luckyColorHex": "#FFD700",
+    "category": "career"
   },
   {
     "id": 21,
@@ -249,7 +269,8 @@
     "poemAuthor": "苏轼《浣溪沙》",
     "luckyNumber": 45,
     "luckyColor": "素色",
-    "luckyColorHex": "#C0C0C0"
+    "luckyColorHex": "#C0C0C0",
+    "category": "general"
   },
   {
     "id": 22,
@@ -261,7 +282,8 @@
     "poemAuthor": "苏轼《定风波》",
     "luckyNumber": 52,
     "luckyColor": "月灰",
-    "luckyColorHex": "#8B8B83"
+    "luckyColorHex": "#8B8B83",
+    "category": "general"
   },
   {
     "id": 23,
@@ -273,7 +295,8 @@
     "poemAuthor": "《礼记·杂记下》",
     "luckyNumber": 38,
     "luckyColor": "驼色",
-    "luckyColorHex": "#C19A6B"
+    "luckyColorHex": "#C19A6B",
+    "category": "general"
   },
   {
     "id": 24,
@@ -285,7 +308,8 @@
     "poemAuthor": "《老子》",
     "luckyNumber": 63,
     "luckyColor": "灰蓝",
-    "luckyColorHex": "#6699CC"
+    "luckyColorHex": "#6699CC",
+    "category": "general"
   },
   {
     "id": 25,
@@ -297,7 +321,8 @@
     "poemAuthor": "《论语·雍也》",
     "luckyNumber": 50,
     "luckyColor": "米色",
-    "luckyColorHex": "#F5DEB3"
+    "luckyColorHex": "#F5DEB3",
+    "category": "general"
   },
   {
     "id": 26,
@@ -309,7 +334,8 @@
     "poemAuthor": "《礼记·中庸》",
     "luckyNumber": 34,
     "luckyColor": "墨灰",
-    "luckyColorHex": "#5C5C5C"
+    "luckyColorHex": "#5C5C5C",
+    "category": "career"
   },
   {
     "id": 27,
@@ -321,7 +347,8 @@
     "poemAuthor": "《老子》",
     "luckyNumber": 29,
     "luckyColor": "水绿",
-    "luckyColorHex": "#A8E6CF"
+    "luckyColorHex": "#A8E6CF",
+    "category": "general"
   },
   {
     "id": 28,
@@ -333,7 +360,8 @@
     "poemAuthor": "《孟子·尽心上》",
     "luckyNumber": 41,
     "luckyColor": "竹青",
-    "luckyColorHex": "#789262"
+    "luckyColorHex": "#789262",
+    "category": "general"
   },
   {
     "id": 29,
@@ -345,7 +373,8 @@
     "poemAuthor": "《老子》",
     "luckyNumber": 55,
     "luckyColor": "茶色",
-    "luckyColorHex": "#B5651D"
+    "luckyColorHex": "#B5651D",
+    "category": "general"
   },
   {
     "id": 30,
@@ -357,7 +386,8 @@
     "poemAuthor": "王维《终南别业》",
     "luckyNumber": 17,
     "luckyColor": "云白",
-    "luckyColorHex": "#F0F8FF"
+    "luckyColorHex": "#F0F8FF",
+    "category": "general"
   },
   {
     "id": 31,
@@ -369,7 +399,8 @@
     "poemAuthor": "郑板桥",
     "luckyNumber": 66,
     "luckyColor": "瓦灰",
-    "luckyColorHex": "#757575"
+    "luckyColorHex": "#757575",
+    "category": "general"
   },
   {
     "id": 32,
@@ -381,7 +412,8 @@
     "poemAuthor": "《庄子·山木》",
     "luckyNumber": 11,
     "luckyColor": "冰蓝",
-    "luckyColorHex": "#87CEEB"
+    "luckyColorHex": "#87CEEB",
+    "category": "relationship"
   },
   {
     "id": 33,
@@ -393,7 +425,8 @@
     "poemAuthor": "诸葛亮《诫子书》",
     "luckyNumber": 77,
     "luckyColor": "月白",
-    "luckyColorHex": "#E6E6FA"
+    "luckyColorHex": "#E6E6FA",
+    "category": "general"
   },
   {
     "id": 34,
@@ -405,7 +438,8 @@
     "poemAuthor": "《论语·微子》",
     "luckyNumber": 37,
     "luckyColor": "晚霞橙",
-    "luckyColorHex": "#FF8C00"
+    "luckyColorHex": "#FF8C00",
+    "category": "general"
   },
   {
     "id": 35,
@@ -417,7 +451,8 @@
     "poemAuthor": "韩愈《进学解》",
     "luckyNumber": 49,
     "luckyColor": "土黄",
-    "luckyColorHex": "#C9B37B"
+    "luckyColorHex": "#C9B37B",
+    "category": "career"
   },
   {
     "id": 36,
@@ -429,7 +464,8 @@
     "poemAuthor": "许浑《咸阳城东楼》",
     "luckyNumber": 13,
     "luckyColor": "铅灰",
-    "luckyColorHex": "#606060"
+    "luckyColorHex": "#606060",
+    "category": "general"
   },
   {
     "id": 37,
@@ -441,7 +477,8 @@
     "poemAuthor": "董必武",
     "luckyNumber": 58,
     "luckyColor": "深蓝灰",
-    "luckyColorHex": "#2C3E50"
+    "luckyColorHex": "#2C3E50",
+    "category": "career"
   },
   {
     "id": 38,
@@ -453,7 +490,8 @@
     "poemAuthor": "王安石《登飞来峰》",
     "luckyNumber": 69,
     "luckyColor": "雾灰",
-    "luckyColorHex": "#808080"
+    "luckyColorHex": "#808080",
+    "category": "general"
   },
   {
     "id": 39,
@@ -465,7 +503,8 @@
     "poemAuthor": "《增广贤文》",
     "luckyNumber": 72,
     "luckyColor": "暗褐",
-    "luckyColorHex": "#3D2914"
+    "luckyColorHex": "#3D2914",
+    "category": "general"
   },
   {
     "id": 40,
@@ -477,7 +516,8 @@
     "poemAuthor": "《论语·子路》",
     "luckyNumber": 81,
     "luckyColor": "土褐",
-    "luckyColorHex": "#8B4513"
+    "luckyColorHex": "#8B4513",
+    "category": "career"
   },
   {
     "id": 41,
@@ -489,7 +529,8 @@
     "poemAuthor": "《增广贤文》",
     "luckyNumber": 47,
     "luckyColor": "墨色",
-    "luckyColorHex": "#1A1A1A"
+    "luckyColorHex": "#1A1A1A",
+    "category": "general"
   },
   {
     "id": 42,
@@ -501,7 +542,8 @@
     "poemAuthor": "《增广贤文》",
     "luckyNumber": 53,
     "luckyColor": "深灰",
-    "luckyColorHex": "#4A4A4A"
+    "luckyColorHex": "#4A4A4A",
+    "category": "general"
   },
   {
     "id": 43,
@@ -513,7 +555,8 @@
     "poemAuthor": "李白《将进酒》",
     "luckyNumber": 94,
     "luckyColor": "暗金",
-    "luckyColorHex": "#B8860B"
+    "luckyColorHex": "#B8860B",
+    "category": "general"
   },
   {
     "id": 44,
@@ -525,7 +568,8 @@
     "poemAuthor": "李白《宣州谢朓楼饯别校书叔云》",
     "luckyNumber": 22,
     "luckyColor": "灰紫",
-    "luckyColorHex": "#8B7D8B"
+    "luckyColorHex": "#8B7D8B",
+    "category": "relationship"
   },
   {
     "id": 45,
@@ -537,7 +581,8 @@
     "poemAuthor": "《孝经·开宗明义章》",
     "luckyNumber": 65,
     "luckyColor": "病色黄",
-    "luckyColorHex": "#BDB76B"
+    "luckyColorHex": "#BDB76B",
+    "category": "general"
   },
   {
     "id": 46,
@@ -549,7 +594,8 @@
     "poemAuthor": "《论语·子路》",
     "luckyNumber": 7,
     "luckyColor": "桃粉",
-    "luckyColorHex": "#FFC0CB"
+    "luckyColorHex": "#FFC0CB",
+    "category": "career"
   },
   {
     "id": 47,
@@ -561,7 +607,8 @@
     "poemAuthor": "《论语·为政》",
     "luckyNumber": 19,
     "luckyColor": "秋香色",
-    "luckyColorHex": "#B6B448"
+    "luckyColorHex": "#B6B448",
+    "category": "career"
   },
   {
     "id": 48,
@@ -573,7 +620,8 @@
     "poemAuthor": "陶渊明《杂诗》",
     "luckyNumber": 1,
     "luckyColor": "朝霞红",
-    "luckyColorHex": "#FF6347"
+    "luckyColorHex": "#FF6347",
+    "category": "career"
   },
   {
     "id": 49,
@@ -585,7 +633,8 @@
     "poemAuthor": "卢梅坡《雪梅》",
     "luckyNumber": 31,
     "luckyColor": "雪青",
-    "luckyColorHex": "#B0A8E0"
+    "luckyColorHex": "#B0A8E0",
+    "category": "general"
   },
   {
     "id": 50,
@@ -597,7 +646,8 @@
     "poemAuthor": "《荀子·劝学》",
     "luckyNumber": 10,
     "luckyColor": "石青",
-    "luckyColorHex": "#4682B4"
+    "luckyColorHex": "#4682B4",
+    "category": "career"
   },
   {
     "id": 51,
@@ -609,7 +659,8 @@
     "poemAuthor": "李白《上李邕》",
     "luckyNumber": 9,
     "luckyColor": "天蓝色",
-    "luckyColorHex": "#1E90FF"
+    "luckyColorHex": "#1E90FF",
+    "category": "career"
   },
   {
     "id": 52,
@@ -621,7 +672,8 @@
     "poemAuthor": "《孟子·告子下》",
     "luckyNumber": 57,
     "luckyColor": "深青",
-    "luckyColorHex": "#003366"
+    "luckyColorHex": "#003366",
+    "category": "career"
   },
   {
     "id": 53,
@@ -633,7 +685,8 @@
     "poemAuthor": "《礼记·中庸》",
     "luckyNumber": 23,
     "luckyColor": "绛红",
-    "luckyColorHex": "#8B0000"
+    "luckyColorHex": "#8B0000",
+    "category": "general"
   },
   {
     "id": 54,
@@ -645,7 +698,8 @@
     "poemAuthor": "《左传·隐公元年》",
     "luckyNumber": 88,
     "luckyColor": "暗紫",
-    "luckyColorHex": "#4B0082"
+    "luckyColorHex": "#4B0082",
+    "category": "general"
   },
   {
     "id": 55,
@@ -657,7 +711,8 @@
     "poemAuthor": "蒲松龄自勉联",
     "luckyNumber": 6,
     "luckyColor": "赤红",
-    "luckyColorHex": "#DC143C"
+    "luckyColorHex": "#DC143C",
+    "category": "career"
   },
   {
     "id": 56,
@@ -669,6 +724,7 @@
     "poemAuthor": "《论语·颜渊》",
     "luckyNumber": 44,
     "luckyColor": "柔粉",
-    "luckyColorHex": "#E8B4B8"
+    "luckyColorHex": "#E8B4B8",
+    "category": "relationship"
   }
 ]

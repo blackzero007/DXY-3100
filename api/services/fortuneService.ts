@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import type { Fortune, FortuneLevel, StatsResponse } from '../../shared/types.js';
+import type { Fortune, FortuneLevel, StatsResponse, FortuneCategory, CompareFortunesResponse } from '../../shared/types.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -64,6 +64,28 @@ function getRandomFortune(): Fortune {
   return fortunes[randomIndex];
 }
 
+function getRandomFortuneByCategory(category: FortuneCategory): Fortune {
+  const filteredFortunes = fortunes.filter(f => f.category === category);
+  if (filteredFortunes.length === 0) {
+    throw new Error(`No fortunes available for category: ${category}`);
+  }
+  const randomIndex = Math.floor(Math.random() * filteredFortunes.length);
+  return filteredFortunes[randomIndex];
+}
+
+function compareFortunes(): CompareFortunesResponse {
+  const careerFortune = getRandomFortuneByCategory('career');
+  const relationshipFortune = getRandomFortuneByCategory('relationship');
+  
+  recordDraw(careerFortune.level as FortuneLevel);
+  recordDraw(relationshipFortune.level as FortuneLevel);
+  
+  return {
+    career: careerFortune,
+    relationship: relationshipFortune,
+  };
+}
+
 function recordDraw(level: FortuneLevel) {
   checkAndResetDaily();
   dailyStats.totalDraws++;
@@ -113,6 +135,8 @@ simulateInitialStats();
 
 export {
   getRandomFortune,
+  getRandomFortuneByCategory,
+  compareFortunes,
   recordDraw,
   getStats,
 };

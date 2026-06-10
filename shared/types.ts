@@ -1,5 +1,7 @@
 export type FortuneLevel = '上上签' | '上签' | '中签' | '下签';
 
+export type FortuneCategory = 'career' | 'relationship' | 'general';
+
 export interface Fortune {
   id: number;
   level: FortuneLevel;
@@ -11,6 +13,12 @@ export interface Fortune {
   luckyNumber: number;
   luckyColor: string;
   luckyColorHex: string;
+  category: FortuneCategory;
+}
+
+export interface CompareFortunesResponse {
+  career: Fortune;
+  relationship: Fortune;
 }
 
 export interface Favorite {

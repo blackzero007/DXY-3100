@@ -1,5 +1,5 @@
 import express, { type Request, type Response } from 'express';
-import { getRandomFortune, recordDraw, getStats } from '../services/fortuneService.js';
+import { getRandomFortune, recordDraw, getStats, compareFortunes } from '../services/fortuneService.js';
 import type { FortuneLevel } from '../../shared/types.js';
 
 const router = express.Router();
@@ -31,6 +31,21 @@ router.post('/draw', (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       error: 'Failed to record draw',
+    });
+  }
+});
+
+router.get('/compare', (_req: Request, res: Response) => {
+  try {
+    const result = compareFortunes();
+    res.json({
+      success: true,
+      data: result,
+    });
+  } catch {
+    res.status(500).json({
+      success: false,
+      error: 'Failed to compare fortunes',
     });
   }
 });
